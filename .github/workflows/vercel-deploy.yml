@@ -1,0 +1,41 @@
+# Deploys this repo to the Vercel project mad-gambit-datahouse (team MAD-MPP).
+#
+# Why a workflow and not Vercel's own Git integration: the MAD-MPP team is on the Hobby plan,
+# and Hobby cannot connect a private repository owned by a GitHub organization
+# ("vercel git connect" returns 409). Upgrading the team to Pro removes the need for this file.
+#
+# Needs one repository secret, VERCEL_TOKEN (Vercel -> Account Settings -> Tokens, scope MAD-MPP).
+# VERCEL_ORG_ID and VERCEL_PROJECT_ID are repository variables. Without the token the job
+# logs "skipped" and passes, so a missing secret never reads as a deploy.
+#
+# The repository root is the site (no build step). .vercelignore keeps docs/, README.md and
+# .github/ out of the upload.
+name: Deploy to Vercel
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Deploy to production
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "Vercel deploy skipped: add the VERCEL_TOKEN repository secret."
+            exit 0
+          fi
+          npx --yes vercel@65.2.0 deploy --prod --yes --token "$VERCEL_TOKEN"
