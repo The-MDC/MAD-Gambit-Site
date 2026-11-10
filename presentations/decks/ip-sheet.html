@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html{color-scheme:dark}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>MΛĐ Gambit IP Sheet</title>
+<style>
+  :root{
+    --obsidian:#05070c; --carbon:#0a0d16; --ink:#0e1220;
+    --porcelain:#f2efe6; --mute:#a8b0c6; --faint:#6b7490;
+    --gold:#e8c66a; --gold-hi:#f7ecc4; --gold-lo:#9c7a24;
+    --cyan:#22d3ee; --pink:#ff3ea5; --ion:#7c5cff;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{background:#02040a;color:var(--porcelain);font-family:var(--sans);margin:0;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  .toolbar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    padding:9px 16px;background:rgba(2,4,10,.94);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(232,198,106,.22)}
+  .toolbar b{font-size:12px;letter-spacing:.02em;
+    background:linear-gradient(92deg,var(--gold-hi),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .toolbar span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .toolbar button{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;padding:6px 12px;border-radius:6px;cursor:pointer;color:#02040a;font-weight:700;
+    background:linear-gradient(96deg,var(--gold-hi),var(--gold));border:none}
+
+  .sheetwrap{padding:20px 14px 60px;display:flex;flex-direction:column;align-items:center;gap:22px}
+  .page{width:8.5in;min-height:11in;background:
+      radial-gradient(760px 420px at 8% -6%, rgba(124,92,255,.17), transparent 62%),
+      radial-gradient(620px 360px at 96% 2%, rgba(34,211,238,.13), transparent 60%),
+      radial-gradient(560px 340px at 50% 106%, rgba(255,62,165,.10), transparent 62%),
+      var(--obsidian);
+    border:1px solid rgba(232,198,106,.34);border-radius:6px;padding:0.44in 0.5in 0.4in;
+    display:flex;flex-direction:column}
+  @media(max-width:940px){.page{width:100%;min-height:0}}
+
+  /* masthead */
+  .top{display:flex;align-items:flex-start;gap:16px;padding-bottom:11px;
+    border-bottom:1.5px solid;border-image:linear-gradient(90deg,var(--gold-lo),var(--gold-hi),var(--gold-lo)) 1}
+  .logo{font-size:23px;font-weight:800;letter-spacing:-.015em;line-height:1;
+    background:linear-gradient(96deg,var(--gold-hi),var(--gold),var(--gold-lo));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{font-family:var(--mono);font-size:8px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--cyan);margin-top:5px}
+  .top .r{margin-left:auto;text-align:right;font-family:var(--mono);font-size:7.6px;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--faint);line-height:1.85}
+  .top .r b{color:var(--gold);font-weight:600}
+  .sheetno{font-family:var(--mono);font-size:8px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--faint);text-align:right;padding-top:7px}
+
+  .head1{font-size:16.5px;font-weight:800;letter-spacing:-.01em;margin:14px 0 4px;line-height:1.22}
+  .head1 em{font-style:normal;background:linear-gradient(96deg,var(--gold-hi),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .dek{font-size:9.6px;line-height:1.58;color:#c2cade;margin:0 0 12px;max-width:70ch}
+  .dek b{color:var(--porcelain)}
+
+  h2{font-family:var(--mono);font-size:8.4px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--gold);margin:15px 0 8px;font-weight:700;
+    padding-bottom:5px;border-bottom:1px solid rgba(232,198,106,.24);display:flex;gap:8px;align-items:baseline}
+  h2 i{font-style:normal;color:var(--faint);letter-spacing:.14em;font-size:7.4px;margin-left:auto;text-transform:none}
+
+  /* number band */
+  .band{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:11px 0 4px}
+  .band div{background:rgba(232,198,106,.055);border:1px solid rgba(232,198,106,.26);
+    border-radius:5px;padding:7px 8px;text-align:center}
+  .band .v{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--gold-hi);line-height:1.15}
+  .band .v.c{color:var(--cyan)} .band .v.p{color:var(--pink)}
+  .band .k{font-family:var(--mono);font-size:6.6px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--faint);margin-top:4px;line-height:1.4}
+
+  /* feature cards */
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .f{border-left:2px solid var(--cyan);background:rgba(34,211,238,.045);padding:8px 10px;border-radius:0 5px 5px 0}
+  .f:nth-child(2n){border-left-color:var(--pink);background:rgba(255,62,165,.045)}
+  .f:nth-child(3n){border-left-color:var(--ion);background:rgba(124,92,255,.05)}
+  .f .t{font-size:9.6px;font-weight:700;color:var(--porcelain);margin-bottom:3px;line-height:1.3}
+  .f .d{font-size:8.6px;line-height:1.52;color:#b3bbd0}
+  .f .d b{color:var(--gold-hi);font-weight:600}
+
+  table{width:100%;border-collapse:collapse;font-size:8.5px}
+  th{font-family:var(--mono);font-size:6.8px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
+    text-align:left;padding:5px 6px;border-bottom:1px solid rgba(232,198,106,.3);font-weight:600}
+  td{padding:5.2px 6px;border-bottom:1px solid rgba(255,255,255,.055);color:#bcc4d8;
+    vertical-align:top;line-height:1.46}
+  tr:last-child td{border-bottom:none}
+  td.nm{color:var(--porcelain);font-weight:600;white-space:nowrap}
+  td.mn{font-family:var(--mono);color:var(--cyan);font-size:7.6px}
+  td.g{font-family:var(--mono);color:var(--gold);white-space:nowrap}
+
+  .ev{display:inline-block;font-family:var(--mono);font-size:6.2px;letter-spacing:.14em;text-transform:uppercase;
+    padding:1.5px 5px;border-radius:99px;border:1px solid;white-space:nowrap}
+  .im{color:var(--cyan);border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.1)}
+  .dm{color:#a794ff;border-color:rgba(124,92,255,.5);background:rgba(124,92,255,.11)}
+  .vl{color:var(--gold);border-color:rgba(232,198,106,.5);background:rgba(232,198,106,.1)}
+  .cn{color:#98a1bb;border-color:rgba(154,163,189,.4);background:rgba(154,163,189,.07)}
+  .nb{color:#ff7a7a;border-color:rgba(255,122,122,.5);background:rgba(255,122,122,.1)}
+
+  .eq{font-family:var(--mono);font-size:7.9px;line-height:1.72;color:var(--cyan);
+    background:rgba(34,211,238,.05);border-left:2px solid rgba(34,211,238,.5);
+    padding:7px 9px;border-radius:0 4px 4px 0;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+  .eq b{color:var(--gold-hi);font-weight:600}
+
+  .note{border-left:2px solid var(--gold);background:rgba(232,198,106,.06);padding:7px 10px;
+    border-radius:0 5px 5px 0;font-size:8.5px;line-height:1.55;color:#e2d9c4;margin:9px 0}
+  .note b{color:var(--gold-hi)}
+  .neg{border-left-color:#ff7a7a;background:rgba(255,122,122,.07);color:#f2d8d8}
+  .neg b{color:#ff7a7a}
+
+  ul.t{margin:0;padding-left:13px;font-size:8.6px;line-height:1.62;color:#b8c0d4}
+  ul.t li{margin-bottom:2.5px}
+  ul.t b{color:var(--porcelain)}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .mile{border:1px solid rgba(232,198,106,.24);border-radius:5px;padding:8px 9px;background:rgba(232,198,106,.035)}
+  .mile .w{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--gold-hi);letter-spacing:-.01em}
+  .mile .h{font-size:8.8px;font-weight:700;color:var(--porcelain);margin:4px 0 4px;line-height:1.3}
+
+  .foot{margin-top:auto;padding-top:9px;border-top:1px solid rgba(232,198,106,.2);
+    font-family:var(--mono);font-size:6.6px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--faint);display:flex;gap:12px;flex-wrap:wrap;line-height:1.7}
+  .foot b{color:var(--gold)}
+  .key{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+
+  @media print{
+    .toolbar{display:none}
+    .sheetwrap{padding:0;gap:0}
+    .page{width:auto;min-height:auto;border:none;border-radius:0;padding:0.34in 0.4in;
+      page-break-after:always;break-after:page}
+    .page:last-child{page-break-after:auto;break-after:auto}
+    @page{size:letter;margin:0}
+  }
+</style>
+</head>
+<body>
+
+
+<div class="toolbar">
+  <b>MΛĐ Gambit — IP &amp; Milestones</b>
+  <span>Front / back · letter · 4 Sep 2026</span>
+  <button onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<div class="sheetwrap">
+
+<!-- ===================== FRONT ===================== -->
+<div class="page">
+  <div class="top">
+    <div>
+      <div class="logo">MΛĐ Gambit</div>
+      <div class="tag">Prediction · Conviction · Affliction</div>
+    </div>
+    <div class="r">
+      <b>MΛĐ Gambit LLC</b> · New Mexico, filed Mar 2026<br>
+      Nick J. McLeod · Founder<br>
+      nicholasjmcleod@gmail.com · madgambit.fun<br>
+      <span style="color:var(--cyan)">MADHAT's Gambit</span> — card game line
+    </div>
+  </div>
+  <div class="sheetno">Sheet 1 of 2 — the IP</div>
+
+  <h1 class="head1">An EVM-native <em>conviction market</em> for entertainment and creator economies.</h1>
+  <p class="dek">A creator turns a live headline into a market. People take a position. The market prices <b>continuously</b> — it does not wait for an outcome to settle. Binary prediction markets are one supporting format, not the product. Thirteen sections of maths ship today; the code is the implementation authority and the published data room is the tie-breaker.</p>
+
+  <div class="band">
+    <div><div class="v">1.88%</div><div class="k">Flat rake · ALL<br>surfaces · FEE_BPS 188</div></div>
+    <div><div class="v c">28.8&rarr;40%</div><div class="k">Creator ladder ON NET<br>60% CreatorVIP only</div></div>
+    <div><div class="v p">5 / 4</div><div class="k">Market types /<br>perpetual families</div></div>
+    <div><div class="v">0.09–0.68</div><div class="k">GARCH σ clamp<br>arousal governor</div></div>
+    <div><div class="v c">888,888,888</div><div class="k">$MADx fixed<br>supply</div></div>
+  </div>
+
+  <h2>Category-defining <i>what does not exist elsewhere</i></h2>
+  <div class="feat">
+    <div class="f"><div class="t">01 · The market never has to close</div><div class="d">Conviction is continuous, so a storyline with no clean terminal date is still priceable. Truth machines settle a fact and end. <b>There is no event-fatigue cliff</b> because there is no event.</div></div>
+    <div class="f"><div class="t">02 · The creator is the counterparty economics</div><div class="d">A traction-gated ladder — <b>28.8% default rising to a 40% standard maximum</b>, lifetime and on-chain, with <b>60% offered only to ultra-exclusive CreatorVIPs</b>. Not an affiliate fee: a different counterparty, not a better price.</div></div>
+    <div class="f"><div class="t">03 · A market whose subject is a belief</div><div class="d">Perpetual Epiphanies prices mental models, adages and urban legends — Murphy, Peter, Hofstadter, Littlewood; Sai Weng Shi Ma, Nana korobi ya oki, "no smoke without fire." <b>They resolve never, by construction.</b></div></div>
+    <div class="f"><div class="t">04 · A decision layer that can decline to trade</div><div class="d"><code>propagateTree → voiEstimate → shouldAct</code>. Kelly is never called on a branch the tree has not cleared. <b>The only layer in the stack whose output is a verb</b> — and the least copyable thing in it.</div></div>
+    <div class="f"><div class="t">05 · Loss mitigation priced off the book</div><div class="d">Shield premium is a function of P(win) and √volatility, not a flat rate — <b>the price of protection moves with the market it protects.</b> Opt-in, fee-funded, capped recovery. Never insurance.</div></div>
+    <div class="f"><div class="t">06 · Deterministic, auditable classification</div><div class="d">No ML in the taxonomy. A priority cascade where the first matching rule wins, so <b>every split is a sentence a user can read</b> — which is what legible odds require and what a black box cannot give.</div></div>
+    <div class="f"><div class="t">07 · Emotion-weighted origination</div><div class="d">Scandal velocity weights shame 1.8, anger 1.4, disgust 1.3, fear 1.2, sadness 1.0, <b>joy −0.5</b>. A happy story is a bad perpetual. Markets are opened by a signal, not by hand.</div></div>
+    <div class="f"><div class="t">08 · A loss you choose to keep</div><div class="d">Wear and <b>Affliction</b> evolution give a losing position a permanent artefact with a visible history. The one mechanism that turns a loss into an object rather than an exit — and the one the Sotheby's-style consignment track monetises. Named deliberately: it is also the product's sharpest ethical edge.</div></div>
+    <div class="f"><div class="t">09 · Exposure capped by design, not by policy</div><div class="d">σ ceiling 0.68 and half-Kelly with a δ-limit cap exposure <b>below what a rational bettor would stake.</b> Stated as a product decision, so future work moves those numbers down.</div></div>
+  </div>
+
+  <h2>Platform IP register <i>state · evidence · where it lives</i></h2>
+  <table>
+    <thead><tr><th style="width:20%">IP</th><th style="width:44%">What it does</th><th style="width:22%">Implementation home</th><th style="width:14%">State</th></tr></thead>
+    <tbody>
+      <tr><td class="nm">MADConv</td><td>Cobb-Douglas conviction engine — tenure, capital, depth, psych, odds, meme, satire, liar and volatility amplification compose into one score</td><td class="mn">gambit-game-math.ts<br>#calculateConviction</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">DL-LMSR maker</td><td>Continuous market making; liquidity <code>b</code> scales with volume. Half-Kelly sizing with position cap and δ-limit</td><td class="mn">#calculateDLLMSRCost<br>#calculateDLLMSRPrice</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">GARCH governor</td><td>Volatility with σ clamped 0.09–0.68. The clamp is the IP: conviction is amplified, never detonated</td><td class="mn">#garchUpdate · eGARCH<br>and cGARCH extensions</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Bayesian layer</td><td>Log-odds beliefs, value-of-information per branch, edge, shouldAct, Brier and log scoring. Depth-bounded 64 (a gas ceiling, not a statistical one)</td><td class="mn">bayesian-conviction.ts<br>#propagateTree</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Z-Liar Meter</td><td>LieScore from four weighted signals — linguistic deception .35, contextual contradiction .30, sentiment shift .20, vocal anomaly .15. Carries between legs as LieImpact</td><td class="mn">#zLiarMeter</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Perp trigger</td><td>Prices the probability a storyline has no clean terminal date, from GDELT match count, theme weight and emotion-weighted scandal velocity</td><td class="mn">gdelt.ts · sentiment.ts<br>VADER lexicon, not a transformer</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Open-Market Perp</td><td>Fourth perpetual family. Shares the gdelt trigger, DL-LMSR maker, Shield, optimistic oracle and roll mechanic &mdash; gate, leg length and enum treatment pending</td><td class="mn">In design</td><td><span class="ev vl" style="color:#2fd98a;border-color:rgba(47,217,138,.5);background:rgba(47,217,138,.1)">New</span></td></tr>
+      <tr><td class="nm">Market classifier</td><td>Deterministic cascade into progression · saga · zliar · perp · gossipcop. Writes the market title and resolution criteria</td><td class="mn">market-classifier.ts</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">MAD Shield</td><td>Opt-in, fee-funded stop-loss. Premium clamped to a 2–4% band; recovery 28.8% standard rising to a 40% maximum; φ-weighted ratio</td><td class="mn">#calculateShieldPremium<br>Shield vault + Foundry tests</td><td><span class="ev im">Maths</span> <span class="ev dm">Vault</span></td></tr>
+      <tr><td class="nm">Fee architecture</td><td>1.88% global rake; 40% creator on creator-made markets; platform side splits 35 ops / 25 Shield / 10 burn / 30 community. Furnace capped ≤4.9% per 30 days</td><td class="mn">#splitFee<br>revenue-engine.ts</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Morpho-pattern contracts</td><td>Minimal immutable core, permissionless market creation, <b>risk isolated per market rather than pooled</b> — so one manipulated market cannot reach the rest of the venue</td><td class="mn">Architecture pattern · Morpho Blue</td><td><span class="ev cn">Design</span></td></tr>
+      <tr><td class="nm">Market+ / P2P escrow</td><td>Venue for all digital assets, and a decentralised non-custodial escrow for token and digital-asset swaps — both on the same 1.88% rake</td><td class="mn">Planned</td><td><span class="ev cn">Planned</span></td></tr>
+      <tr><td class="nm">Micro-loans</td><td>Sourced through Morpho's isolated lending markets rather than a bespoke pool — risk stays in Morpho's market, not on the balance sheet</td><td class="mn">Integration — no agreement</td><td><span class="ev cn">Conceptual</span></td></tr>
+      <tr><td class="nm">MADHAT's Gambit deck</td><td><b>992 cards, closed taxonomy</b> — 112 base across 8 factions, 784 crossovers (112 × 7), 56 chaos fusions, 32 legendary crossovers, 8 Golden Panderverse. Sums exactly to the engine's <code>deck size</code> constant. Plus unbounded Scandal Scraper cards generated from live news</td><td class="mn">deck 992 · seed 8888</td><td><span class="ev vl">Verified</span></td></tr>
+      <tr><td class="nm">Card loop</td><td>Rarity Common 88 → Mythic 99,999 one-of-one (1,136× span); Dutch-decay booster pricing at 4.88 $MADx / 5 cards; wear accrual per rarity; <b>Affliction on a loss, Golden Aura on a win</b> — outcome-driven evolution</td><td class="mn">Pricing + evolution in code</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Card staking</td><td><code>yield = baseTierAPY × (1 + clout/200)</code> — clout 0–200, multiplier 1.00×–2.00×, APY capped 68%. Rewards from a separately funded reserve; a stake never funds another's</td><td class="mn">#calculateStakingYield · MADStaking.sol does not exist</td><td><span class="ev im">TS only</span></td></tr>
+      <tr><td class="nm">Staking ladder</td><td>Six stake-amount conviction tiers, clout multiplier 1 + clout/200, APY capped 68%. Rewards from a separately-funded reserve</td><td class="mn">#calculateStakingYield</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Governance</td><td>Quadratic funding (Σ√cᵢ)²; voting power √stake capped 24×; futarchy pools execute above 80% pass probability sustained 24h. The rake and creator share are never on the board</td><td class="mn">mpp-math.ts<br>#calculateGovernanceThreshold</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Temporal layer</td><td>Lunar-phase multiplier (0–15% lunacy tilt on the thematic layer only, never the fee or the Shield); φ-weighted shield ratio; EigenTrust across the graph</td><td class="mn">#getLunarPhaseMultiplier<br>#assignTrustScore</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Triple-Threat Oracle</td><td>Proposed settlement for subjective markets — social scan, staked delegate vote, creator veto under slashing</td><td class="mn">Specification only</td><td><span class="ev cn">Conceptual</span></td></tr>
+      <tr><td class="nm">Statement-only disclosure</td><td>The Z-Liar Meter prices <b>the claim, never the claimant</b> — no name, handle, photo or identifying descriptor anywhere &mdash; market, resolution record or settlement event &mdash; even where the speaker is known. Corroboration is stored as a source pointer plus a content hash</td><td class="mn">Policy · enforcement test not yet in market-classifier.ts</td><td><span class="ev vl">Canon</span></td></tr>
+      <tr><td class="nm">Virality &amp; decay</td><td>Virality ODE and effective-time integral — ship as discrete approximations; the closed forms are unimplemented</td><td class="mn">#viralityIndex · #attentionDecay</td><td><span class="ev cn">Spec only</span></td></tr>
+      <tr><td class="nm">Liar-impact projections</td><td>Projected brand move, ad-revenue loss — both require a named entity, which the disclosure rule forbids</td><td class="mn">§12b — internal or category-level only</td><td><span class="ev nb">Retired at surface</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Disclosure rule &mdash; the meter prices a statement, never a speaker.</b> Z-Liar markets carry the claim and only the claim. No name, handle, photograph or identifying descriptor on the surface, <b>even where the speaker is known with certainty</b>. This is the code's own architecture enforced at the surface &mdash; Z-Liar is the one family whose subject is a <i>claim</i> rather than a storyline. Corroborating evidence may identify; the market never does.</div>
+
+      <div class="note"><b>Partnership track &mdash; a Sotheby&rsquo;s-style play.</b> In discussion with <b>Superluxe on Solana</b>: curated, auction-house treatment for the top of the card economy &mdash; Mythic 99,999 one-of-ones and evolved Golden Aura / Affliction artefacts sold as consigned lots with provenance, rather than listed flat on a marketplace. The card economy already produces what an auction house needs: scarcity by construction, a public evolution history, and an outcome-linked reason each artefact exists. <span class="ev cn">In discussion &middot; not contracted</span>
+      <br><br><b>The structural note:</b> MΛĐ Gambit settles on EVM (Arbitrum), Superluxe on Solana. That is a <b>cross-chain</b> arrangement &mdash; custody, provenance attestation and settlement finality all need defining before it is presentable as a partnership rather than a conversation.</div>
+  <h2>Market position <i>sourced &middot; no TAM claim</i></h2>
+  <table style="margin-bottom:6px">
+    <thead><tr><th>Line</th><th style="text-align:right">Figure</th><th>Source / derivation</th></tr></thead>
+    <tbody>
+      <tr><td class="nm">Category volume</td><td class="g" style="text-align:right">~$21B / mo</td><td>Third-party reported, 2026 — annualising near $252B</td></tr>
+      <tr><td class="nm">World Cup week</td><td class="g" style="text-align:right">$50B+</td><td>Beat traditional sportsbooks, Jul 2026</td></tr>
+      <tr><td class="nm">MΛĐ Gambit Y3 target</td><td class="g" style="text-align:right">$3B / yr</td><td>§13.06 — $250M / month at 750K DAU</td></tr>
+      <tr><td class="nm">Implied category share</td><td class="g" style="text-align:right">1.19%</td><td>$250M ÷ $21B</td></tr>
+      <tr><td class="nm">Fee revenue at that volume</td><td class="g" style="text-align:right">$56.4M</td><td>$3B × 1.88%</td></tr>
+      <tr><td class="nm">Incumbent valuations</td><td class="g" style="text-align:right">$21B / $40B</td><td>Polymarket in talks Aug 2026 · Kalshi sought Jun 2026 — vs a $12M pre</td></tr>
+    </tbody>
+  </table>
+  <div class="note neg"><b>No TAM is claimed.</b> The $192.1B and $167B figures in circulation are uncited and both now sit <b>below</b> the category's own run rate. A share derivation survives a follow-up; a TAM does not. <b>Caveat:</b> incumbent volume is binary event contracts — continuous conviction on culture is adjacent, not identical, and the Phase-3 pilot is what bridges it.</div>
+
+  
+  <div class="note"><b>Read this sheet honestly.</b> Twelve of fifteen entries are in code today. The last two are not, and are labelled so on purpose — a register that claims everything is shipped is worth less than one that tells you where the edge of the build is.</div>
+
+  <div class="foot">
+    <span><b>Authority order</b> code → published data room → founder canon</span>
+    <span class="key">
+      <span class="ev im">Implemented</span><span class="ev dm">Demonstrated</span>
+      <span class="ev vl">Validated</span><span class="ev cn">Conceptual</span><span class="ev nb">Not built</span>
+    </span>
+  </div>
+</div>
+
+<!-- ===================== BACK ===================== -->
+<div class="page">
+  <div class="top">
+    <div>
+      <div class="logo">MΛĐ Gambit</div>
+      <div class="tag">The engine · the plan · the ask</div>
+    </div>
+    <div class="r">
+      <b>Sourced from</b> MADdegen/MAD-MPP-2.23 @ main<br>
+      docs/MASTER_MATHS_AND_ALGORITHMS.md §1–§13<br>
+      cross-checked vs verify/lib/gambit-game-math.ts<br>
+      On-chain read: Blockscout · Arbitrum One · 4 Sep 2026
+    </div>
+  </div>
+  <div class="sheetno">Sheet 2 of 2 — the proof</div>
+
+  <h2>The engine in five equations <i>plain English beneath each</i></h2>
+  <div class="eq"><b>Conviction</b>   M = t^1.35 · c^0.75 · d^1.45 · ψ^1.15 · (1+π^0.9) · m_meme · satire · liar · garch_amp
+             How much a position means, not how large it is. Exponents fixed by canon; coefficients server-side.
+
+<b>Volatility</b>   σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁      ω 0.0001 · α 0.05 · β 0.90 · clamp 0.09 ≤ σ ≤ 0.68
+             Today's turbulence from yesterday's. The clamp keeps a market interesting without becoming a casino.
+
+<b>Price</b>        C(q) = b·ln Σ e^(qᵢ/b)      P(i) = e^(qᵢ/b) / Σ e^(qⱼ/b)
+             A continuous book. Buying moves the price along a curve instead of matching an order.
+
+<b>Trigger</b>      P = 1 − e^(−0.25 · matches · themeWeight · (1+velocity))     joy weighted −0.5
+             The odds a story never ends. Above the gate it opens as a perpetual, not a binary.
+
+<b>Protection</b>   Premium = Stake × P(win) × √Volatility × SafetyMargin        clamped 2–4%
+             What loss mitigation costs, priced off the same book that prices the bet.</div>
+
+  <h2>Milestones <i>owners and measurable outputs · from 4 Sep 2026</i></h2>
+  <div class="three">
+    <div class="mile"><div class="w">0–30d</div>
+      <div class="h">Close the reconciliations</div>
+      <ul class="t"><li>Fee-split 28.8% — gross vs platform-net</li><li>Revenue decomposition by driver</li><li>$MADx contract address</li><li>Team structure vs the ask</li></ul>
+      <div style="font-family:var(--mono);font-size:6.6px;color:var(--faint);margin-top:5px;letter-spacing:.1em">MEASURE — one canonical assumptions file; every number traces to a source and a state</div></div>
+    <div class="mile"><div class="w">30–60d</div>
+      <div class="h">Ship to public testnet</div>
+      <ul class="t"><li>Market factory + Shield vault deployed</li><li>Verified contracts, published addresses</li><li>Foundry suite green in CI</li><li>Technical partner engaged on milestones</li></ul>
+      <div style="font-family:var(--mono);font-size:6.6px;color:var(--faint);margin-top:5px;letter-spacing:.1em">MEASURE — signed schedule, equity vesting tied to outputs not time</div></div>
+    <div class="mile"><div class="w">60–90d</div>
+      <div class="h">Run the thesis test</div>
+      <ul class="t"><li>First creator cohort on testnet</li><li>One embedded widget with a non-crypto channel</li><li>Shield solvency model published</li><li>Monte Carlo assumptions reproducible</li></ul>
+      <div style="font-family:var(--mono);font-size:6.6px;color:var(--faint);margin-top:5px;letter-spacing:.1em">MEASURE — markets created, positions taken, repeat unpaid participation</div></div>
+  </div>
+
+  <div class="note"><b>What would disprove the thesis.</b> If a creator cohort will not originate markets without being paid to, the wedge fails and this is a house product with an expensive engine. That test costs a testnet and ninety days — the cheapest disproof available, and it runs before the bridge closes rather than after.</div>
+
+  <div class="two">
+    <div>
+      <h2>Revenue surfaces <i>flat 1.88% rake · plus two non-rake lines</i></h2>
+      <table>
+        <tbody>
+          <tr><td class="nm">Conviction &amp; prediction markets</td><td class="g">1.88%</td><td><span class="ev im">Engine live</span></td></tr>
+          <tr><td class="nm">Crypto swaps</td><td class="g">1.88%</td><td><span class="ev cn">Planned</span></td></tr>
+          <tr><td class="nm">P2P market</td><td class="g">1.88%</td><td><span class="ev cn">Planned</span></td></tr>
+          <tr><td class="nm">Market+ · all digital assets</td><td class="g">1.88%</td><td><span class="ev cn">Planned</span></td></tr>
+          <tr><td class="nm">P2P escrow · token &amp; asset swaps</td><td class="g">1.88%</td><td><span class="ev cn">Planned</span></td></tr>
+          <tr><td class="nm">Card &amp; pack sales · MADHAT's Gambit</td><td class="g">Direct</td><td><span class="ev im">Pricing live</span></td></tr>
+          <tr><td class="nm">Micro-loans via Morpho</td><td class="g">TBD</td><td><span class="ev cn">Conceptual</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="margin-top:7px"><b>One rake, six venues.</b> Gross fee is $18.80 per $1,000 on every surface. Community + DAO takes 28.8%. The creator ladder runs 28.8% → 40%, with 60% for invitation-only CreatorVIPs — <b>applied to net</b>. <b>Escrow and swaps have demand whether or not culture markets work</b> — a second leg, not a feature.</div>
+      <div class="note neg" style="margin-top:5px"><b>"Net" is not yet defined — no creator-dollar figure can be quoted.</b> Net of community only? Of Shield and burn too? Of true opex? Each gives a different answer at every rung, and the spread is wide enough to change the business. The published CREATOR_LADDER table computes off <b>gross</b> and must be corrected either way. <b>Highest-priority open item.</b></div>
+
+    <h2>Token &amp; chain <i>§13 canon</i></h2>
+      <table>
+        <tbody>
+          <tr><td class="nm">Supply</td><td class="g">888,888,888 $MADx</td></tr>
+          <tr><td class="nm">Community &amp; Gameplay</td><td class="g">45% · 60mo</td></tr>
+          <tr><td class="nm">DAO Treasury</td><td class="g">15% · 6mo cliff, 36mo</td></tr>
+          <tr><td class="nm">Liquidity</td><td class="g">15% · 48mo</td></tr>
+          <tr><td class="nm">Team &amp; Advisors</td><td class="g">15% · 12mo cliff, 36mo</td></tr>
+          <tr><td class="nm">Seed &amp; Private</td><td class="g">10% · 6mo cliff, 24mo</td></tr>
+          <tr><td class="nm">Gameplay</td><td class="mn">Arbitrum Nova</td></tr>
+          <tr><td class="nm">Liquidity, vaults, $MADx</td><td class="mn">Arbitrum One</td></tr>
+          <tr><td class="nm">Governance anchor</td><td class="mn">Ethereum L1</td></tr>
+          <tr><td class="nm">Phase 3 expansion</td><td class="mn">Base L2</td></tr>
+          <tr><td class="nm">AI-agent settlement</td><td class="mn">HyperEVM</td></tr>
+        </tbody>
+      </table>
+      <div class="note neg" style="margin-top:7px"><b>$MADx is designed, not deployed.</b> The address previously cited resolves on Arbitrum One to an unrelated unverified ERC-20 with 2 holders and no transfers. No contract address is presented until it is redeployed and verified.</div>
+    </div>
+  </div>
+
+  <h2>Validation pass <i>every number re-derived · 4 Sep 2026</i></h2>
+  <div class="two" style="margin-bottom:4px">
+    <ul class="t">
+      <li><b>Ladder residuals</b> reconcile to the cent at all four tiers ✓ — protocol keeps 42.4 / 31.2 / 11.2 / 71.2%</li>
+      <li><b>GARCH</b> stationary, α+β = 0.95 ✓ — but unconditional σ = <b>0.0447</b>, below the 0.09 floor: the clamp binds at rest</li>
+      <li><b>garch_amp</b> effective range 1.072–1.544, a 44% swing ✓</li>
+      <li><b>Perp trigger</b> saturates as claimed — P = 0.865 at 8 matches, 0.950 at 12 ✓</li>
+      <li><b>Lunar</b> cycle 29.530588854 d and epoch 1979-12-08 both exact ✓</li>
+    </ul>
+    <ul class="t">
+      <li><b>φ</b> correct to 15 places · <b>VRS</b> [5,8,13,21,34] consecutive Fibonacci ✓</li>
+      <li><b>Kelly</b> f* = (p(b+1)−1)/b algebraically correct ✓</li>
+      <li><b>Furnace cap</b> 4.9%/30d compounds to <b>45.3%/yr</b> — a governance ceiling, never a rate</li>
+      <li><b>Y3 model</b> implies a 4.05% blended take vs a 1.88% rake — <b>$65.0M unexplained</b></li>
+      <li><b>Staking</b> three conflicting ladders in one document; §13.03 canon wins</li>
+    </ul>
+  </div>
+
+  <h2>Known gaps <i>stated before you find them</i></h2>
+  <div class="two" style="margin-bottom:4px">
+    <div>
+      <div style="font-family:var(--mono);font-size:6.8px;letter-spacing:.16em;text-transform:uppercase;color:#ff7a7a;margin-bottom:4px">Not built</div>
+      <ul class="t">
+        <li><b>On-chain settlement cascade</b> — specified, not built</li>
+        <li><b>Deployed market contracts</b> — testnet is a 30–60d milestone</li>
+        <li><b>Security audit</b> — none commissioned; a bridge line item</li>
+        <li><b>MADCard1155 / MADCard721</b> — zero Foundry coverage; MADStaking.sol doesn't exist</li>
+        <li><b>Subjective-market resolution</b> — the open problem, openly</li>
+        <li><b>Shield solvency model</b> — assumptions not yet publishable</li>
+        <li><b>Low-volume liquidity</b> — what <code>b</code> should be is unmodelled</li>
+        <li><b>§12b brand-move / ad-revenue-loss</b> — retired: both need a named entity</li>
+        <li><b>De-identification test</b> — no coded check that quote + context doesn't identify</li>
+        <li><b>Gossip-Cop disclosure policy</b> — the family that names people has none</li>
+        <li><b>15,000 pre-registered</b> — a waitlist. Not users, not retention</li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-family:var(--mono);font-size:6.8px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Diligence — complete before the next VC call</div>
+      <ul class="t">
+        <li><b>Monthly burn</b> — no figure exists in any artifact</li>
+        <li><b>Cash on hand &amp; runway</b> — the $15–20K ask has no denominator</li>
+        <li><b>Prior funding</b> — "self-funded" is strong if true; state the amount</li>
+        <li><b>Cap table</b> — operating agreement not executed</li>
+        <li><b>Use of proceeds</b> — line items, not categories</li>
+        <li><b>Revenue decomposition</b> — $65.0M of Y3 unattributed</li>
+        <li><b>Definition of "net"</b> — blocks every creator and protocol figure</li>
+        <li><b>Rung-mix &amp; surface-mix</b> — the model's missing anchor</li>
+        <li><b>Morpho integration terms</b> — no agreement, spread undefined</li>
+        <li><b>Escrow legal treatment</b> — different profile from a market</li>
+        <li><b>IP assignment</b> — who owns the engine, in writing</li>
+        <li><b>GDELT data rights</b> — commercial licence unconfirmed</li>
+        <li><b>KPI definitions</b> — set them before an investor does</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Partnership tracks <i>in discussion &middot; none contracted</i></h2>
+  <div class="two" style="margin-bottom:10px">
+    <div class="mile"><div class="w">01</div><div class="h">Superluxe &middot; Solana &mdash; Sotheby&rsquo;s-style auction play</div>
+      <div style="font-size:8.6px;line-height:1.56;color:#b8c0d4">Curated consignment for the top of the card economy: Mythic one-of-ones and evolved Golden Aura / Affliction artefacts sold as lots with provenance, not listed flat. Monetises the scarcest end of the deck without touching the rake, and gives a losing position a second market. <b style="color:#ff7a7a">Open:</b> cross-chain custody (EVM &rarr; Solana), provenance attestation, settlement finality, fee treatment. <span class="ev cn">In discussion</span></div></div>
+    <div class="mile"><div class="w">02</div><div class="h">Distribution &mdash; non-crypto channels</div>
+      <div style="font-size:8.6px;line-height:1.56;color:#b8c0d4">One drama channel or streamer running an embedded conviction widget for a month. The cheapest available test of whether &ldquo;culture is the asset&rdquo; holds outside a crypto audience &mdash; and the 60&ndash;90 day thesis test on the milestone track. <span class="ev cn">Planned</span></div></div>
+  </div>
+
+  <h2>The ask <i>two tranches, kept separate</i></h2>
+  <div class="two">
+    <div class="mile"><div class="w">$15–20K</div><div class="h">Infrastructure tranche</div>
+      <div class="d" style="font-size:8.6px;line-height:1.56;color:#b8c0d4">Three to six months of build infrastructure, frontier-model usage, cloud and platform costs, and a capable development machine. Personal living expenses excluded. <b style="color:var(--gold-hi)">This keeps the engine running.</b></div></div>
+    <div class="mile"><div class="w">$300–500K</div><div class="h">Bridge</div>
+      <div class="d" style="font-size:8.6px;line-height:1.56;color:#b8c0d4">Product, testing, security audit, ecosystem work, and an accountable technical partner against explicit milestones — with equity vesting on deliverables, <b style="color:var(--gold-hi)">not a dev shop on retainer.</b></div></div>
+  </div>
+  <div class="note" style="margin-top:8px"><b>Seed layer — separate, and later.</b> $1.24M–$2.48M at $12M pre-money (9.4%–17.1%), SAFE or equity, 10% token allocation — the 1 July 2026 correction, which overrides the older $1–2M framing. <b>Not looking for passive capital</b> — an operator or studio who can pressure-test the market design.</div>
+
+  <div class="foot">
+    <span><b>MΛĐ Gambit LLC</b> · New Mexico, filed March 2026</span>
+    <span>Nick J. McLeod · nicholasjmcleod@gmail.com</span>
+    <span class="key"><b>The code is the implementation authority</b></span>
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>

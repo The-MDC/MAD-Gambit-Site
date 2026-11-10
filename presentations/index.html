@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MΛĐ Gambit — Investor Data House</title>
+<style>
+  :root{
+    --obsidian:#05070c; --carbon:#0a0d16; --ink:#0e1220;
+    --porcelain:#f2efe6; --mute:#a8b0c6; --faint:#6b7490;
+    --gold:#e8c66a; --gold-hi:#f7ecc4; --gold-lo:#9c7a24; --dopamine:#ffd700;
+    --cyan:#22d3ee; --pink:#ff3ea5; --ion:#7c5cff;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --rail:64px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:
+      radial-gradient(900px 500px at 10% -8%, rgba(124,92,255,.16), transparent 62%),
+      radial-gradient(760px 420px at 96% 4%, rgba(34,211,238,.12), transparent 60%),
+      radial-gradient(680px 400px at 50% 108%, rgba(255,62,165,.09), transparent 62%),
+      var(--obsidian);
+    color:var(--porcelain);font-family:var(--sans);overflow-x:hidden}
+
+  /* ---------- stage ---------- */
+  .stage{min-height:100%;padding:48px calc(var(--rail) + 34px) 60px 34px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+  .lockup{text-align:center}
+  .logo{font-size:clamp(30px,5.2vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1;
+    background:linear-gradient(96deg,var(--gold-hi),var(--gold),var(--gold-lo));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--cyan);margin-top:10px}
+  .sub{font-size:13px;color:var(--mute);margin-top:14px;max-width:60ch;line-height:1.65;text-align:center}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:12px;
+    width:100%;max-width:1080px;margin-top:8px}
+  .card{background:rgba(232,198,106,.05);border:1px solid rgba(232,198,106,.26);
+    border-radius:12px;padding:16px 16px 14px;cursor:pointer;text-align:left;
+    color:inherit;font:inherit;transition:transform .22s cubic-bezier(.22,1,.36,1),
+      box-shadow .22s ease,border-color .22s ease,background .22s ease}
+  .card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--gold);
+    background:rgba(232,198,106,.1);box-shadow:0 16px 40px -16px rgba(0,0,0,.8),0 0 34px -12px rgba(255,215,0,.3);
+    outline:none}
+  .card .n{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
+  .card .t{font-size:15px;font-weight:700;margin:7px 0 5px;line-height:1.25}
+  .card .d{font-size:11.5px;line-height:1.5;color:#b3bbd0}
+  .card .a{font-family:var(--mono);font-size:8.4px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--cyan);margin-top:9px}
+
+  .foot{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--faint);text-align:center;line-height:1.9;margin-top:6px}
+  .foot b{color:var(--gold)}
+
+  /* ---------- far-right rail ---------- */
+  .rail{position:fixed;top:0;right:0;height:100%;width:var(--rail);z-index:40;
+    background:rgba(5,7,12,.92);backdrop-filter:blur(12px);
+    border-left:1px solid rgba(232,198,106,.28);
+    display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:8px}
+  .rail .mark{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--dopamine);
+    letter-spacing:.04em;margin-bottom:6px}
+  .rtab{writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;
+    background:transparent;border:1px solid rgba(232,198,106,.24);border-radius:8px;
+    color:var(--mute);cursor:pointer;padding:14px 7px;min-height:44px;min-width:44px;
+    transition:color .2s,border-color .2s,background .2s}
+  .rtab:hover,.rtab:focus-visible{color:var(--gold-hi);border-color:var(--gold);
+    background:rgba(232,198,106,.1);outline:none}
+  .rtab[aria-expanded="true"]{color:#05070c;background:linear-gradient(180deg,var(--gold-hi),var(--gold));
+    border-color:var(--gold)}
+  .rail .spacer{flex:1}
+  .rail .hint{font-family:var(--mono);font-size:7.4px;letter-spacing:.16em;color:var(--faint);
+    writing-mode:vertical-rl;transform:rotate(180deg);text-transform:uppercase}
+
+  /* ---------- popup ---------- */
+  .ov{position:fixed;inset:0;z-index:60;display:none;background:rgba(2,4,10,.82);
+    backdrop-filter:blur(6px)}
+  .ov[data-open="true"]{display:block}
+  .win{position:absolute;inset:22px calc(var(--rail) + 22px) 22px 22px;
+    background:var(--obsidian);border:1px solid rgba(232,198,106,.42);border-radius:14px;
+    box-shadow:0 40px 120px -30px rgba(0,0,0,.9);display:flex;flex-direction:column;overflow:hidden}
+  .wbar{display:flex;align-items:center;gap:12px;padding:10px 14px;
+    border-bottom:1px solid rgba(232,198,106,.24);background:rgba(10,13,22,.9);flex:0 0 auto}
+  .wbar .wt{font-size:12.5px;font-weight:700;color:var(--gold-hi);letter-spacing:.01em}
+  .wbar .ws{font-family:var(--mono);font-size:8.4px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .wbar .grow{flex:1}
+  .wbtn{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+    background:transparent;border:1px solid rgba(232,198,106,.34);border-radius:7px;
+    color:var(--mute);cursor:pointer;padding:7px 11px;min-height:44px;transition:.2s}
+  .wbtn:hover,.wbtn:focus-visible{color:var(--gold-hi);border-color:var(--gold);
+    background:rgba(232,198,106,.1);outline:none}
+  .wbtn.close{color:#05070c;background:linear-gradient(96deg,var(--gold-hi),var(--gold));border:none;font-weight:700}
+  .win iframe{flex:1;width:100%;border:0;background:var(--obsidian)}
+
+  @media (max-width:820px){
+    :root{--rail:0px}
+    .rail{display:none}
+    .stage{padding:36px 18px 56px}
+    .win{inset:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card{transition:none}
+    .card:hover,.card:focus-visible{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<main class="stage">
+  <div class="lockup">
+    <a href="/" style="display:inline-block;margin-bottom:14px;color:#a8b0c6;font-size:13px;text-decoration:none">← Back to madgambit.io</a>
+    <div class="logo">MΛĐ Gambit</div>
+    <div class="tag">Prediction · Conviction · Affliction</div>
+    <p class="sub">Investor data house. Four documents, each for a different room —
+      open any of them from the rail on the right, or from the cards below.</p>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="foot">
+    <b>MAD Gambit LLC</b> · New Mexico, filed March 2026 · Nick J. McLeod<br>
+    Platform fee <b>1.88%</b> flat · Community <b>28.8%</b> · Creator ladder <b>28.8% → 40%</b> on net · Seed <b>$1.24M–$2.48M</b> at <b>$12M</b> pre
+  </div>
+</main>
+
+<nav class="rail" aria-label="Presentations">
+  <div class="mark">MΛĐ</div>
+  <div id="tabs" style="display:flex;flex-direction:column;gap:8px;align-items:center"></div>
+  <div class="spacer"></div>
+  <div class="hint">Esc closes</div>
+</nav>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="wt">
+  <div class="win">
+    <div class="wbar">
+      <div>
+        <div class="wt" id="wt">—</div>
+        <div class="ws" id="ws">—</div>
+      </div>
+      <div class="grow"></div>
+      <button class="wbtn" id="prev" aria-label="Previous document">‹ Prev</button>
+      <button class="wbtn" id="next" aria-label="Next document">Next ›</button>
+      <button class="wbtn" id="newtab">Open in tab</button>
+      <button class="wbtn close" id="close" aria-label="Close">Close ✕</button>
+    </div>
+    <iframe id="fr" title="Presentation" src="about:blank"></iframe>
+  </div>
+</div>
+
+<script>
+const DOCS = [
+  { id:"data-room",       tab:"Data Room",  title:"MΛDHAT's Gambit — Data Room",
+    sub:"General investors · full pitch", file:"decks/data-room.html",
+    desc:"Platform overview, tokenomics, financial model, cap table, contract status, seed terms." },
+  { id:"conviction-deck", tab:"Conviction", title:"MΛĐ Gambit Conviction Deck",
+    sub:"22 slides · the core narrative", file:"decks/conviction-deck.html",
+    desc:"The conviction-market thesis end to end — the deck to walk an investor through live." },
+  { id:"engine-room",     tab:"Engine Room",title:"MΛĐ Gambit — Engine Room",
+    sub:"Technical diligence · the maths", file:"decks/engine-room.html",
+    desc:"Fee distribution, 36-month P&L, revenue stream breakdown, the algorithms behind it." },
+  { id:"ip-sheet",        tab:"IP Sheet",   title:"MΛĐ Gambit IP Sheet",
+    sub:"Front / back · letter · printable", file:"decks/ip-sheet.html",
+    desc:"IP register with implementation state, five equations, milestones, known gaps, the ask." },
+];
+
+const ov=document.getElementById("ov"), fr=document.getElementById("fr"),
+      wt=document.getElementById("wt"), ws=document.getElementById("ws");
+let idx=-1, lastFocus=null;
+
+function build(){
+  const g=document.getElementById("grid"), tb=document.getElementById("tabs");
+  DOCS.forEach((d,i)=>{
+    const c=document.createElement("button");
+    c.className="card"; c.type="button";
+    c.innerHTML=`<div class="n">${String(i+1).padStart(2,"0")}</div>
+      <div class="t">${d.title}</div><div class="d">${d.desc}</div><div class="a">${d.sub}</div>`;
+    c.addEventListener("click",()=>open(i));
+    g.appendChild(c);
+
+    const t=document.createElement("button");
+    t.className="rtab"; t.type="button"; t.textContent=d.tab;
+    t.setAttribute("aria-expanded","false"); t.dataset.i=i;
+    t.addEventListener("click",()=>open(i));
+    tb.appendChild(t);
+  });
+}
+function open(i){
+  idx=(i+DOCS.length)%DOCS.length;
+  const d=DOCS[idx];
+  if(!ov.dataset.open) lastFocus=document.activeElement;
+  fr.src=d.file; wt.textContent=d.title; ws.textContent=d.sub;
+  ov.dataset.open="true";
+  document.body.style.overflow="hidden";
+  document.querySelectorAll(".rtab").forEach(t=>
+    t.setAttribute("aria-expanded", String(Number(t.dataset.i)===idx)));
+  document.getElementById("close").focus();
+}
+function close(){
+  ov.removeAttribute("data-open"); fr.src="about:blank";
+  document.body.style.overflow="";
+  document.querySelectorAll(".rtab").forEach(t=>t.setAttribute("aria-expanded","false"));
+  if(lastFocus) lastFocus.focus();
+}
+document.getElementById("close").addEventListener("click",close);
+document.getElementById("prev").addEventListener("click",()=>open(idx-1));
+document.getElementById("next").addEventListener("click",()=>open(idx+1));
+document.getElementById("newtab").addEventListener("click",()=>window.open(DOCS[idx].file,"_blank","noopener"));
+ov.addEventListener("click",e=>{ if(e.target===ov) close(); });
+document.addEventListener("keydown",e=>{
+  if(!ov.dataset.open) return;
+  if(e.key==="Escape"){ e.preventDefault(); close(); }
+  if(e.key==="ArrowRight"){ e.preventDefault(); open(idx+1); }
+  if(e.key==="ArrowLeft"){ e.preventDefault(); open(idx-1); }
+});
+build();
+</script>
+</body>
+</html>
