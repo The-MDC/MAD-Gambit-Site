@@ -164,7 +164,7 @@
   <div class="sheetno">Sheet 1 of 2 — the IP</div>
 
   <h1 class="head1">An EVM-native <em>conviction market</em> for entertainment and creator economies.</h1>
-  <p class="dek">A creator turns a live headline into a market. People take a position. The market prices <b>continuously</b> — it does not wait for an outcome to settle. Binary prediction markets are one supporting format, not the product. Twenty sections of maths ship today; the code is the implementation authority and the published data room is the tie-breaker.</p>
+  <p class="dek">A creator turns a live headline into a market. People take a position. The market prices <b>continuously</b> — it does not wait for an outcome to settle. Binary prediction markets are one supporting format, not the product. Twenty sections of maths: thirteen ship today and seven are tested libraries not yet wired; the code is the implementation authority and the published data room is the tie-breaker.</p>
 
   <div class="band">
     <div><div class="v">1.88%</div><div class="k">Flat rake · ALL<br>surfaces · FEE_BPS 188</div></div>
@@ -193,12 +193,12 @@
     <tbody>
       <tr><td class="nm">MADConv</td><td>Cobb-Douglas conviction engine — tenure, capital, depth, psych, odds, meme, satire, liar and volatility amplification compose into one score</td><td class="mn">gambit-game-math.ts<br>#calculateConviction</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">DL-LMSR maker</td><td>Continuous market making; liquidity <code>b</code> scales with volume. Half-Kelly sizing with position cap and δ-limit</td><td class="mn">#calculateDLLMSRCost<br>#calculateDLLMSRPrice</td><td><span class="ev im">Implemented</span></td></tr>
-      <tr><td class="nm">GARCH governor</td><td>Volatility with σ clamped 0.09–0.68. The clamp is the IP: conviction is amplified, never detonated</td><td class="mn">#garchUpdate · eGARCH<br>and cGARCH extensions</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">GARCH governor</td><td>Volatility with σ bounded softly inside 0.09–0.68, with no hard edge to trade. The bound is the IP: conviction is amplified, never detonated</td><td class="mn">#garchUpdate · eGARCH<br>and cGARCH extensions</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Bayesian layer</td><td>Log-odds beliefs, value-of-information per branch, edge, shouldAct, Brier and log scoring. Depth-bounded 64 (a gas ceiling, not a statistical one)</td><td class="mn">bayesian-conviction.ts<br>#propagateTree</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Z-Liar Meter</td><td>LieScore from four weighted signals — linguistic deception .35, contextual contradiction .30, sentiment shift .20, vocal anomaly .15. Carries between legs as LieImpact</td><td class="mn">#zLiarMeter</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Perp trigger</td><td>Prices the probability a storyline has no clean terminal date, from GDELT match count, theme weight and emotion-weighted scandal velocity</td><td class="mn">gdelt.ts · sentiment.ts<br>VADER lexicon, not a transformer</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Open-Market Perp</td><td>Fourth perpetual family. Shares the gdelt trigger, DL-LMSR maker, Shield, optimistic oracle and roll mechanic &mdash; gate, leg length and enum treatment pending</td><td class="mn">In design</td><td><span class="ev vl" style="color:#2fd98a;border-color:rgba(47,217,138,.5);background:rgba(47,217,138,.1)">New</span></td></tr>
-      <tr><td class="nm">Market classifier</td><td>Deterministic cascade into progression · saga · zliar · perp · gossipcop. Writes the market title and resolution criteria</td><td class="mn">market-classifier.ts</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Market classifier</td><td>Deterministic cascade into eight types: progression · saga · zliar · perp · gossipcop · faces · zeitgeist · epiphany. Writes the market title and resolution criteria</td><td class="mn">market-classifier.ts</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">MAD Shield</td><td>Opt-in, fee-funded stop-loss. Premium clamped to a 2–4% band; recovery 28.8% standard rising to a 40% maximum; φ-weighted ratio</td><td class="mn">#calculateShieldPremium<br>Shield vault + Foundry tests</td><td><span class="ev im">Maths</span> <span class="ev dm">Vault</span></td></tr>
       <tr><td class="nm">Fee architecture</td><td>1.88% global rake; 40% creator on creator-made markets; platform side splits 35 ops / 25 Shield / 10 burn / 30 community. Furnace capped ≤4.9% per 30 days</td><td class="mn">#splitFee<br>revenue-engine.ts</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Morpho-pattern contracts</td><td>Minimal immutable core, permissionless market creation, <b>risk isolated per market rather than pooled</b> — so one manipulated market cannot reach the rest of the venue</td><td class="mn">Architecture pattern · Morpho Blue</td><td><span class="ev cn">Design</span></td></tr>
@@ -206,8 +206,8 @@
       <tr><td class="nm">Micro-loans</td><td>Sourced through Morpho's isolated lending markets rather than a bespoke pool — risk stays in Morpho's market, not on the balance sheet</td><td class="mn">Integration — no agreement</td><td><span class="ev cn">Conceptual</span></td></tr>
       <tr><td class="nm">MADHAT's Gambit deck</td><td><b>992 cards, closed taxonomy</b> — 112 base across 8 factions, 784 crossovers (112 × 7), 56 chaos fusions, 32 legendary crossovers, 8 Golden Panderverse. Sums exactly to the engine's <code>deck size</code> constant. Plus unbounded Scandal Scraper cards generated from live news</td><td class="mn">deck 992 · seed 8888</td><td><span class="ev vl">Verified</span></td></tr>
       <tr><td class="nm">Card loop</td><td>Rarity Common 88 → Mythic 99,999 one-of-one (1,136× span); Dutch-decay booster pricing at 4.88 $MADx / 5 cards; wear accrual per rarity; <b>Affliction on a loss, Golden Aura on a win</b> — outcome-driven evolution</td><td class="mn">Pricing + evolution in code</td><td><span class="ev im">Implemented</span></td></tr>
-      <tr><td class="nm">Card staking</td><td><code>yield = baseTierAPY × (1 + clout/200)</code> — clout 0–200, multiplier 1.00×–2.00×, APY capped 68%. Rewards from a separately funded reserve; a stake never funds another's</td><td class="mn">#calculateStakingYield · MADStaking.sol does not exist</td><td><span class="ev im">TS only</span></td></tr>
-      <tr><td class="nm">Staking ladder</td><td>Six stake-amount conviction tiers, clout multiplier 1 + clout/200, APY capped 68%. Rewards from a separately-funded reserve</td><td class="mn">#calculateStakingYield</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Card staking</td><td><code>yield = baseTierAPY × (1 + clout/200)</code> — clout 0–200, multiplier 1.00×–2.00×, base APY 8.8% to 38.8% by tier (77.6% at full clout). Rewards from a separately funded reserve; a stake never funds another's</td><td class="mn">#calculateStakingYield · MADStaking.sol mirrors the ladder on-chain</td><td><span class="ev im">TS only</span></td></tr>
+      <tr><td class="nm">Staking ladder</td><td>Four stake-amount conviction tiers (the eights ladder, Bronze 8.8% to MAD Tier 38.8%), clout multiplier 1 + clout/200. Rewards from a separately-funded reserve</td><td class="mn">#calculateStakingYield</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Governance</td><td>Quadratic funding (Σ√cᵢ)²; voting power √stake capped 24×; futarchy pools execute above 80% pass probability sustained 24h. The rake and creator share are never on the board</td><td class="mn">mpp-math.ts<br>#calculateGovernanceThreshold</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Temporal layer</td><td>Lunar-phase multiplier (0–15% lunacy tilt on the thematic layer only, never the fee or the Shield); φ-weighted shield ratio; EigenTrust across the graph</td><td class="mn">#getLunarPhaseMultiplier<br>#assignTrustScore</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Triple-Threat Oracle</td><td>Proposed settlement for subjective markets — social scan, staked delegate vote, creator veto under slashing</td><td class="mn">Specification only</td><td><span class="ev cn">Conceptual</span></td></tr>
@@ -256,7 +256,7 @@
     </div>
     <div class="r">
       <b>Sourced from</b> MADdegen/MAD-MPP-2.23 @ main<br>
-      docs/MASTER_MATHS_AND_ALGORITHMS.md §1–§13<br>
+      docs/maths/MAD_GAMBIT_MATHS_ENGINE.html §1–§20<br>
       cross-checked vs verify/lib/gambit-game-math.ts<br>
       On-chain read: Blockscout · Arbitrum One · 4 Sep 2026
     </div>
@@ -360,7 +360,7 @@
         <li><b>On-chain settlement cascade</b> — specified, not built</li>
         <li><b>Deployed market contracts</b> — testnet is a 30–60d milestone</li>
         <li><b>Security audit</b> — none commissioned; a bridge line item</li>
-        <li><b>MADCard1155 / MADCard721</b> — zero Foundry coverage; MADStaking.sol doesn't exist</li>
+        <li><b>MADCard1155 / MADCard721</b> — zero Foundry coverage; MADStaking.sol mirrors the ladder on-chain</li>
         <li><b>Subjective-market resolution</b> — the open problem, openly</li>
         <li><b>Shield solvency model</b> — assumptions not yet publishable</li>
         <li><b>Low-volume liquidity</b> — what <code>b</code> should be is unmodelled</li>
