@@ -152,9 +152,9 @@
     </div>
     <div class="panel" role="tabpanel" id="p-vol" aria-labelledby="t-vol" hidden>
       <div class="row"><h3>Volatility</h3><span class="chip s-impl">Implemented</span></div>
-      <p>GARCH(1,1) lets yesterday's turbulence inform today's. A clamp keeps a market interesting without turning it into a casino: conviction is amplified, never detonated.</p>
-      <div class="eq">σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁ &nbsp;·&nbsp; σ clamped to [0.09, 0.68]</div>
-      <p class="fine" style="margin-top:10px">The floor sits above the unconditional level, so the clamp binds even at rest.</p>
+      <p>GARCH(1,1) lets yesterday's turbulence inform today's. A soft bound keeps a market interesting without turning it into a casino: conviction is amplified, never detonated.</p>
+      <div class="eq">σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁ &nbsp;·&nbsp; σ softly bounded to [0.09, 0.68]</div>
+      <p class="fine" style="margin-top:10px">The floor sits above the unconditional level, so the bound applies even at rest. It is soft, with no hard edge.</p>
     </div>
     <div class="panel" role="tabpanel" id="p-prc" aria-labelledby="t-prc" hidden>
       <div class="row"><h3>Price</h3><span class="chip s-impl">Implemented</span></div>
@@ -299,21 +299,21 @@
   <div class="wrap">
     <div class="head rv">
       <p class="eyebrow">MADDEX · $MADx</p>
-      <h2>888,888,888 <span class="gold">design supply.</span></h2>
-      <p class="lede">The $MADx fair launch is planned, not started. The token contract exists and is verified; nothing has been minted.</p>
+      <h2>888.8M <span class="gold">total supply.</span></h2>
+      <p class="lede">A $MADx token sale is planned and has not started. Total supply is 888.8M by design; the limited sale supply is 224.6M, minted on purchase. The token contract exists and is verified; nothing has been minted.</p>
     </div>
     <div class="donut-wrap rv">
-      <div class="donut"><svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Allocation: 45% Community and Gameplay, 15% DAO Treasury, 15% Liquidity, 15% Team and Advisors, 10% Seed and Private."><text x="100" y="108">888M</text></svg></div>
+      <div class="donut"><svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Allocation: 45% Community and Gameplay, 15% DAO Treasury, 15% Liquidity, 15% Team and Advisors, 10% Seed and Private."><text x="100" y="108">888.8M</text></svg></div>
       <div>
         <ul class="legend" id="alloc"></ul>
-        <p class="fine" style="margin-top:10px">Planned distribution and vesting. Utility is designed: governance, staking, fee share, discounted trading fees and buy-and-burn.</p>
+        <p class="fine" style="margin-top:10px">Design allocation of the 888.8M total supply, with vesting. Utility is designed: governance, staking, fee share, discounted trading fees and buy-and-burn.</p>
       </div>
     </div>
 
     <div class="card rv" style="margin-top:26px">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:12px"><h3 style="margin:0">On-chain: Arbitrum One</h3><span class="chip s-impl">Contract verified</span></div>
       <code class="addr">0x6972370e1caAA3624F37D7e87C28e1089D00151f</code>
-      <p class="fine" style="margin-top:10px">Read directly from the chain on 2026-11-01: <b>name</b> MADDEX · <b>symbol</b> MADx · <b>total supply</b> 0. The fair launch has not started. Check it yourself on <a href="https://arbiscan.io/address/0x6972370e1caAA3624F37D7e87C28e1089D00151f" rel="noopener">Arbiscan</a>.</p>
+      <p class="fine" style="margin-top:10px">Read directly from the chain on 2026-11-01: <b>name</b> MADDEX · <b>symbol</b> MADx · <b>minted to date</b> 0. The token sale has not started. Check it yourself on <a href="https://arbiscan.io/address/0x6972370e1caAA3624F37D7e87C28e1089D00151f" rel="noopener">Arbiscan</a>.</p>
     </div>
   </div>
 </section>
@@ -329,7 +329,7 @@
     <ol class="road rv">
       <li class="now"><div><h3>Closed Beta</h3><p>Closed-Alpha is complete. The self-funded app is ready for the first creators and an invited cohort.</p></div><span class="chip s-impl">Now</span></li>
       <li><div><h3>Open Beta · Golden Ticket event</h3><p>A pre-launch event opens access to the sign-up list and builds the first market activity.</p></div><span class="chip s-plan">Planned</span></li>
-      <li><div><h3>Fair-launch build-up</h3><p>Community and creator momentum builds toward the MADDEX ($MADx) fair-launch event.</p></div><span class="chip s-plan">Planned</span></li>
+      <li><div><h3>Token-sale build-up</h3><p>Community and creator momentum builds toward the planned MADDEX ($MADx) token sale. Nothing is minted yet.</p></div><span class="chip s-plan">Planned</span></li>
       <li><div><h3>Open Markets reveal</h3><p>A creator crowdfund event or limited TGE: markets open to creators and the community.</p></div><span class="chip s-plan">Planned</span></li>
       <li><div><h3>MADHAT's Gambit card game</h3><p>The full official launch of the card game on the card economy.</p></div><span class="chip s-plan">Planned</span></li>
       <li><div><h3>MADHAT'r Concierge</h3><p>Reveal of the concierge experience.</p></div><span class="chip s-plan">Planned</span></li>
@@ -445,10 +445,11 @@
       <div class="card">
         <h3>What's inside today</h3>
         <ul class="ticks">
-          <li><span>Engine Room §1–§13 — the interactive maths reference</span></li>
+          <li><span>Engine Room §1–§20 — the interactive maths reference</span></li>
           <li><span>The master maths and algorithms sheet</span></li>
           <li><span>The conviction deck with its validation pass and corrections ledger</span></li>
           <li><span>The executive brief, infographic and IP hot sheet</span></li>
+          <li><span>The financial model, Years 1 to 4: a sourced range with every assumption stated</span></li>
         </ul>
         <div class="actions"><a class="btn primary" href="presentations/">Open the presentations</a> <a class="btn" href="mailto:nick@madgambit.fun?subject=MAD%20Gambit%20data%20room%20request">Request access</a></div>
       </div>
@@ -456,8 +457,8 @@
         <h3>Open items we state ourselves</h3>
         <ul class="ticks no">
           <li><span>Cap table and operating agreement: not yet executed.</span></li>
-          <li><span>Financial model with a driver-by-driver revenue decomposition.</span></li>
-          <li><span>Shield solvency model: assumptions unpublished.</span></li>
+          <li><span>Financial model: a benchmark range for Years 1 to 4 is in the data room; a bottom-up model from beta data is still to come.</span></li>
+          <li><span>Shield solvency policy: being designed; the current analysis is in the data room.</span></li>
           <li><span>Legal opinion on perpetuals: not commissioned.</span></li>
         </ul>
       </div>

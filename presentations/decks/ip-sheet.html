@@ -164,14 +164,14 @@
   <div class="sheetno">Sheet 1 of 2 — the IP</div>
 
   <h1 class="head1">An EVM-native <em>conviction market</em> for entertainment and creator economies.</h1>
-  <p class="dek">A creator turns a live headline into a market. People take a position. The market prices <b>continuously</b> — it does not wait for an outcome to settle. Binary prediction markets are one supporting format, not the product. Thirteen sections of maths ship today; the code is the implementation authority and the published data room is the tie-breaker.</p>
+  <p class="dek">A creator turns a live headline into a market. People take a position. The market prices <b>continuously</b> — it does not wait for an outcome to settle. Binary prediction markets are one supporting format, not the product. Twenty sections of maths: thirteen ship today and seven are tested libraries not yet wired; the code is the implementation authority and the published data room is the tie-breaker.</p>
 
   <div class="band">
     <div><div class="v">1.88%</div><div class="k">Flat rake · ALL<br>surfaces · FEE_BPS 188</div></div>
-    <div><div class="v c">28.8&rarr;40%</div><div class="k">Creator ladder ON NET<br>60% CreatorVIP only</div></div>
-    <div><div class="v p">5 / 4</div><div class="k">Market types /<br>perpetual families</div></div>
-    <div><div class="v">0.09–0.68</div><div class="k">GARCH σ clamp<br>arousal governor</div></div>
-    <div><div class="v c">888,888,888</div><div class="k">$MADx fixed<br>supply</div></div>
+    <div><div class="v c">28.8&rarr;40%</div><div class="k">Creator ladder OF GROSS<br>60% CreatorVIP only</div></div>
+    <div><div class="v p">8 / 6</div><div class="k">Market types /<br>continuous families</div></div>
+    <div><div class="v">0.09–0.68</div><div class="k">GARCH σ bound (soft)<br>arousal governor</div></div>
+    <div><div class="v c">888.8M</div><div class="k">$MADx total supply<br>224.6M sale supply</div></div>
   </div>
 
   <h2>Category-defining <i>what does not exist elsewhere</i></h2>
@@ -193,12 +193,12 @@
     <tbody>
       <tr><td class="nm">MADConv</td><td>Cobb-Douglas conviction engine — tenure, capital, depth, psych, odds, meme, satire, liar and volatility amplification compose into one score</td><td class="mn">gambit-game-math.ts<br>#calculateConviction</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">DL-LMSR maker</td><td>Continuous market making; liquidity <code>b</code> scales with volume. Half-Kelly sizing with position cap and δ-limit</td><td class="mn">#calculateDLLMSRCost<br>#calculateDLLMSRPrice</td><td><span class="ev im">Implemented</span></td></tr>
-      <tr><td class="nm">GARCH governor</td><td>Volatility with σ clamped 0.09–0.68. The clamp is the IP: conviction is amplified, never detonated</td><td class="mn">#garchUpdate · eGARCH<br>and cGARCH extensions</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">GARCH governor</td><td>Volatility with σ bounded softly inside 0.09–0.68, with no hard edge to trade. The bound is the IP: conviction is amplified, never detonated</td><td class="mn">#garchUpdate · eGARCH<br>and cGARCH extensions</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Bayesian layer</td><td>Log-odds beliefs, value-of-information per branch, edge, shouldAct, Brier and log scoring. Depth-bounded 64 (a gas ceiling, not a statistical one)</td><td class="mn">bayesian-conviction.ts<br>#propagateTree</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Z-Liar Meter</td><td>LieScore from four weighted signals — linguistic deception .35, contextual contradiction .30, sentiment shift .20, vocal anomaly .15. Carries between legs as LieImpact</td><td class="mn">#zLiarMeter</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Perp trigger</td><td>Prices the probability a storyline has no clean terminal date, from GDELT match count, theme weight and emotion-weighted scandal velocity</td><td class="mn">gdelt.ts · sentiment.ts<br>VADER lexicon, not a transformer</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Open-Market Perp</td><td>Fourth perpetual family. Shares the gdelt trigger, DL-LMSR maker, Shield, optimistic oracle and roll mechanic &mdash; gate, leg length and enum treatment pending</td><td class="mn">In design</td><td><span class="ev vl" style="color:#2fd98a;border-color:rgba(47,217,138,.5);background:rgba(47,217,138,.1)">New</span></td></tr>
-      <tr><td class="nm">Market classifier</td><td>Deterministic cascade into progression · saga · zliar · perp · gossipcop. Writes the market title and resolution criteria</td><td class="mn">market-classifier.ts</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Market classifier</td><td>Deterministic cascade into eight types: progression · saga · zliar · perp · gossipcop · faces · zeitgeist · epiphany. Writes the market title and resolution criteria</td><td class="mn">market-classifier.ts</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">MAD Shield</td><td>Opt-in, fee-funded stop-loss. Premium clamped to a 2–4% band; recovery 28.8% standard rising to a 40% maximum; φ-weighted ratio</td><td class="mn">#calculateShieldPremium<br>Shield vault + Foundry tests</td><td><span class="ev im">Maths</span> <span class="ev dm">Vault</span></td></tr>
       <tr><td class="nm">Fee architecture</td><td>1.88% global rake; 40% creator on creator-made markets; platform side splits 35 ops / 25 Shield / 10 burn / 30 community. Furnace capped ≤4.9% per 30 days</td><td class="mn">#splitFee<br>revenue-engine.ts</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Morpho-pattern contracts</td><td>Minimal immutable core, permissionless market creation, <b>risk isolated per market rather than pooled</b> — so one manipulated market cannot reach the rest of the venue</td><td class="mn">Architecture pattern · Morpho Blue</td><td><span class="ev cn">Design</span></td></tr>
@@ -206,8 +206,8 @@
       <tr><td class="nm">Micro-loans</td><td>Sourced through Morpho's isolated lending markets rather than a bespoke pool — risk stays in Morpho's market, not on the balance sheet</td><td class="mn">Integration — no agreement</td><td><span class="ev cn">Conceptual</span></td></tr>
       <tr><td class="nm">MADHAT's Gambit deck</td><td><b>992 cards, closed taxonomy</b> — 112 base across 8 factions, 784 crossovers (112 × 7), 56 chaos fusions, 32 legendary crossovers, 8 Golden Panderverse. Sums exactly to the engine's <code>deck size</code> constant. Plus unbounded Scandal Scraper cards generated from live news</td><td class="mn">deck 992 · seed 8888</td><td><span class="ev vl">Verified</span></td></tr>
       <tr><td class="nm">Card loop</td><td>Rarity Common 88 → Mythic 99,999 one-of-one (1,136× span); Dutch-decay booster pricing at 4.88 $MADx / 5 cards; wear accrual per rarity; <b>Affliction on a loss, Golden Aura on a win</b> — outcome-driven evolution</td><td class="mn">Pricing + evolution in code</td><td><span class="ev im">Implemented</span></td></tr>
-      <tr><td class="nm">Card staking</td><td><code>yield = baseTierAPY × (1 + clout/200)</code> — clout 0–200, multiplier 1.00×–2.00×, APY capped 68%. Rewards from a separately funded reserve; a stake never funds another's</td><td class="mn">#calculateStakingYield · MADStaking.sol does not exist</td><td><span class="ev im">TS only</span></td></tr>
-      <tr><td class="nm">Staking ladder</td><td>Six stake-amount conviction tiers, clout multiplier 1 + clout/200, APY capped 68%. Rewards from a separately-funded reserve</td><td class="mn">#calculateStakingYield</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Card staking</td><td><code>yield = baseTierAPY × (1 + clout/200)</code> — clout 0–200, multiplier 1.00×–2.00×, base APY 8.8% to 38.8% by tier (77.6% at full clout). Rewards from a separately funded reserve; a stake never funds another's</td><td class="mn">#calculateStakingYield · MADStaking.sol mirrors the ladder on-chain</td><td><span class="ev im">TS only</span></td></tr>
+      <tr><td class="nm">Staking ladder</td><td>Four stake-amount conviction tiers (the eights ladder, Bronze 8.8% to MAD Tier 38.8%), clout multiplier 1 + clout/200. Rewards from a separately-funded reserve</td><td class="mn">#calculateStakingYield</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Governance</td><td>Quadratic funding (Σ√cᵢ)²; voting power √stake capped 24×; futarchy pools execute above 80% pass probability sustained 24h. The rake and creator share are never on the board</td><td class="mn">mpp-math.ts<br>#calculateGovernanceThreshold</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Temporal layer</td><td>Lunar-phase multiplier (0–15% lunacy tilt on the thematic layer only, never the fee or the Shield); φ-weighted shield ratio; EigenTrust across the graph</td><td class="mn">#getLunarPhaseMultiplier<br>#assignTrustScore</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Triple-Threat Oracle</td><td>Proposed settlement for subjective markets — social scan, staked delegate vote, creator veto under slashing</td><td class="mn">Specification only</td><td><span class="ev cn">Conceptual</span></td></tr>
@@ -227,9 +227,10 @@
     <tbody>
       <tr><td class="nm">Category volume</td><td class="g" style="text-align:right">~$21B / mo</td><td>Third-party reported, 2026 — annualising near $252B</td></tr>
       <tr><td class="nm">World Cup week</td><td class="g" style="text-align:right">$50B+</td><td>Beat traditional sportsbooks, Jul 2026</td></tr>
-      <tr><td class="nm">MΛĐ Gambit Y3 target</td><td class="g" style="text-align:right">$3B / yr</td><td>§13.06 — $250M / month at 750K DAU</td></tr>
-      <tr><td class="nm">Implied category share</td><td class="g" style="text-align:right">1.19%</td><td>$250M ÷ $21B</td></tr>
-      <tr><td class="nm">Fee revenue at that volume</td><td class="g" style="text-align:right">$56.4M</td><td>$3B × 1.88%</td></tr>
+      <tr><td class="nm">MΛĐ Gambit Y3 founder target</td><td class="g" style="text-align:right">$3B / yr</td><td>Founder target, not a forecast — $250M / month at 750K DAU. No Year-3 revenue figure is canon (Engine Room §13 item 07)</td></tr>
+      <tr><td class="nm">Implied category share</td><td class="g" style="text-align:right">1.19%</td><td>$250M ÷ $21B — arithmetic on the founder target, not a forecast</td></tr>
+      <tr><td class="nm">Fee revenue at that volume</td><td class="g" style="text-align:right">$56.4M</td><td>$3B × 1.88% — founder target, not a forecast</td></tr>
+      <tr><td class="nm">Modelled base case</td><td class="g" style="text-align:right">$0.46M → $16.46M</td><td>A model, not a forecast. Gross fees, Years 1–4 (US$M): 0.46 · 2.32 · 7.12 · 16.46. Year 4 range 1.83 to 100.66; Year 4 volume about $0.88B (Engine Room §13 item 07)</td></tr>
       <tr><td class="nm">Incumbent valuations</td><td class="g" style="text-align:right">$21B / $40B</td><td>Polymarket in talks Aug 2026 · Kalshi sought Jun 2026 — vs a $12M pre</td></tr>
     </tbody>
   </table>
@@ -256,7 +257,7 @@
     </div>
     <div class="r">
       <b>Sourced from</b> MADdegen/MAD-MPP-2.23 @ main<br>
-      docs/MASTER_MATHS_AND_ALGORITHMS.md §1–§13<br>
+      docs/maths/MAD_GAMBIT_MATHS_ENGINE.html §1–§20<br>
       cross-checked vs verify/lib/gambit-game-math.ts<br>
       On-chain read: Blockscout · Arbitrum One · 4 Sep 2026
     </div>
@@ -267,8 +268,8 @@
   <div class="eq"><b>Conviction</b>   M = t^1.35 · c^0.75 · d^1.45 · ψ^1.15 · (1+π^0.9) · m_meme · satire · liar · garch_amp
              How much a position means, not how large it is. Exponents fixed by canon; coefficients server-side.
 
-<b>Volatility</b>   σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁      ω 0.0001 · α 0.05 · β 0.90 · clamp 0.09 ≤ σ ≤ 0.68
-             Today's turbulence from yesterday's. The clamp keeps a market interesting without becoming a casino.
+<b>Volatility</b>   σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁      ω 0.0001 · α 0.05 · β 0.90 · soft bound 0.09 ≤ σ ≤ 0.68
+             Today's turbulence from yesterday's. The soft bound keeps a market interesting without becoming a casino.
 
 <b>Price</b>        C(q) = b·ln Σ e^(qᵢ/b)      P(i) = e^(qᵢ/b) / Σ e^(qⱼ/b)
              A continuous book. Buying moves the price along a curve instead of matching an order.
@@ -295,7 +296,7 @@
       <div style="font-family:var(--mono);font-size:6.6px;color:var(--faint);margin-top:5px;letter-spacing:.1em">MEASURE — markets created, positions taken, repeat unpaid participation</div></div>
   </div>
 
-  <div class="note"><b>What would disprove the thesis.</b> If a creator cohort will not originate markets without being paid to, the wedge fails and this is a house product with an expensive engine. That test costs a testnet and ninety days — the cheapest disproof available, and it runs before the bridge closes rather than after.</div>
+  <div class="note"><b>What would disprove the thesis.</b> If a creator cohort will not originate markets without being paid to, the wedge fails and this is a house product with an expensive engine. That test costs a testnet and ninety days — the cheapest disproof available, and it runs before the first close is released rather than after.</div>
 
   <div class="two">
     <div>
@@ -311,13 +312,13 @@
           <tr><td class="nm">Micro-loans via Morpho</td><td class="g">TBD</td><td><span class="ev cn">Conceptual</span></td></tr>
         </tbody>
       </table>
-      <div class="note" style="margin-top:7px"><b>One rake, six venues.</b> Gross fee is $18.80 per $1,000 on every surface. Community + DAO takes 28.8%. The creator ladder runs 28.8% → 40%, with 60% for invitation-only CreatorVIPs — <b>applied to net</b>. <b>Escrow and swaps have demand whether or not culture markets work</b> — a second leg, not a feature.</div>
-      <div class="note neg" style="margin-top:5px"><b>"Net" is not yet defined — no creator-dollar figure can be quoted.</b> Net of community only? Of Shield and burn too? Of true opex? Each gives a different answer at every rung, and the spread is wide enough to change the business. The published CREATOR_LADDER table computes off <b>gross</b> and must be corrected either way. <b>Highest-priority open item.</b></div>
+      <div class="note" style="margin-top:7px"><b>One rake, six venues.</b> Gross fee is $18.80 per $1,000 on every surface. Community + DAO takes 28.8% of platform net. The creator ladder runs 28.8% → 40% <b>of gross on creator markets</b>, with 60% for invitation-only CreatorVIPs. <b>Escrow and swaps have demand whether or not culture markets work</b> — a second leg, not a feature.</div>
+      <div class="note neg" style="margin-top:5px"><b>Creator share is of gross; community share is of platform net.</b> The creator ladder (28.8% → 40%) is taken on the gross fee of a creator&rsquo;s own market. The community&rsquo;s 28.8% is of platform net, the fee after the creator share as the engine computes it (fee waterfall: Engine Room §13 item 08). A final founder definition of platform net is still an open item, so no creator-dollar figure is quoted.</div>
 
-    <h2>Token &amp; chain <i>§13 canon</i></h2>
+    <h2>Token &amp; chain <i>Engine Room §13 items 01–03 and 05</i></h2>
       <table>
         <tbody>
-          <tr><td class="nm">Supply</td><td class="g">888,888,888 $MADx</td></tr>
+          <tr><td class="nm">Supply</td><td class="g">888.8M total by design · 224.6M sale ($MADx) · nothing minted</td></tr>
           <tr><td class="nm">Community &amp; Gameplay</td><td class="g">45% · 60mo</td></tr>
           <tr><td class="nm">DAO Treasury</td><td class="g">15% · 6mo cliff, 36mo</td></tr>
           <tr><td class="nm">Liquidity</td><td class="g">15% · 48mo</td></tr>
@@ -330,7 +331,7 @@
           <tr><td class="nm">AI-agent settlement</td><td class="mn">HyperEVM</td></tr>
         </tbody>
       </table>
-      <div class="note neg" style="margin-top:7px"><b>$MADx is designed, not deployed.</b> The address previously cited resolves on Arbitrum One to an unrelated unverified ERC-20 with 2 holders and no transfers. No contract address is presented until it is redeployed and verified.</div>
+      <div class="note neg" style="margin-top:7px"><b>Nothing is minted.</b> The $MADx contract is <code style="word-break:break-all">0x6972370e1caAA3624F37D7e87C28e1089D00151f</code> on Arbitrum One (Engine Room §13 item 03). Total supply of 888.8M (888,888,888) is by design; sale supply is 224.6M (224,573,096). The address <code style="word-break:break-all">0xb61ae7727579e3781ca0ec4902b6ba21d335fd18</code> is a different token, not $MADx.</div>
     </div>
   </div>
 
@@ -338,7 +339,7 @@
   <div class="two" style="margin-bottom:4px">
     <ul class="t">
       <li><b>Ladder residuals</b> reconcile to the cent at all four tiers ✓ — protocol keeps 42.4 / 31.2 / 11.2 / 71.2%</li>
-      <li><b>GARCH</b> stationary, α+β = 0.95 ✓ — but unconditional σ = <b>0.0447</b>, below the 0.09 floor: the clamp binds at rest</li>
+      <li><b>GARCH</b> stationary, α+β = 0.95 ✓ — but unconditional σ = <b>0.0447</b>, below the 0.09 floor: the bound is soft, with no hard edge, and applies at rest</li>
       <li><b>garch_amp</b> effective range 1.072–1.544, a 44% swing ✓</li>
       <li><b>Perp trigger</b> saturates as claimed — P = 0.865 at 8 matches, 0.950 at 12 ✓</li>
       <li><b>Lunar</b> cycle 29.530588854 d and epoch 1979-12-08 both exact ✓</li>
@@ -347,8 +348,8 @@
       <li><b>φ</b> correct to 15 places · <b>VRS</b> [5,8,13,21,34] consecutive Fibonacci ✓</li>
       <li><b>Kelly</b> f* = (p(b+1)−1)/b algebraically correct ✓</li>
       <li><b>Furnace cap</b> 4.9%/30d compounds to <b>45.3%/yr</b> — a governance ceiling, never a rate</li>
-      <li><b>Y3 model</b> implies a 4.05% blended take vs a 1.88% rake — <b>$65.0M unexplained</b></li>
-      <li><b>Staking</b> three conflicting ladders in one document; §13.03 canon wins</li>
+      <li><b>Y3 model</b> (not canon) implies a 4.05% blended take vs a 1.88% rake — <b>$65.0M unexplained</b></li>
+      <li><b>Staking</b> three conflicting ladders in one document; Engine Room §13 item 04 canon wins</li>
     </ul>
   </div>
 
@@ -359,8 +360,8 @@
       <ul class="t">
         <li><b>On-chain settlement cascade</b> — specified, not built</li>
         <li><b>Deployed market contracts</b> — testnet is a 30–60d milestone</li>
-        <li><b>Security audit</b> — none commissioned; a bridge line item</li>
-        <li><b>MADCard1155 / MADCard721</b> — zero Foundry coverage; MADStaking.sol doesn't exist</li>
+        <li><b>Security audit</b> — none commissioned; a first-close line item</li>
+        <li><b>MADCard1155 / MADCard721</b> — zero Foundry coverage; MADStaking.sol mirrors the ladder on-chain</li>
         <li><b>Subjective-market resolution</b> — the open problem, openly</li>
         <li><b>Shield solvency model</b> — assumptions not yet publishable</li>
         <li><b>Low-volume liquidity</b> — what <code>b</code> should be is unmodelled</li>
@@ -374,12 +375,12 @@
       <div style="font-family:var(--mono);font-size:6.8px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px">Diligence — complete before the next VC call</div>
       <ul class="t">
         <li><b>Monthly burn</b> — no figure exists in any artifact</li>
-        <li><b>Cash on hand &amp; runway</b> — the $15–20K ask has no denominator</li>
+        <li><b>Cash on hand &amp; runway</b> — the $25K–$35K infrastructure ask has no denominator</li>
         <li><b>Prior funding</b> — "self-funded" is strong if true; state the amount</li>
         <li><b>Cap table</b> — operating agreement not executed</li>
         <li><b>Use of proceeds</b> — line items, not categories</li>
-        <li><b>Revenue decomposition</b> — $65.0M of Y3 unattributed</li>
-        <li><b>Definition of "net"</b> — blocks every creator and protocol figure</li>
+        <li><b>Revenue decomposition</b> — $65.0M of the Y3 model unattributed (not canon)</li>
+        <li><b>Definition of "platform net"</b> — blocks every protocol figure</li>
         <li><b>Rung-mix &amp; surface-mix</b> — the model's missing anchor</li>
         <li><b>Morpho integration terms</b> — no agreement, spread undefined</li>
         <li><b>Escrow legal treatment</b> — different profile from a market</li>
@@ -400,12 +401,12 @@
 
   <h2>The ask <i>two tranches, kept separate</i></h2>
   <div class="two">
-    <div class="mile"><div class="w">$15–20K</div><div class="h">Infrastructure tranche</div>
+    <div class="mile"><div class="w">$25–35K</div><div class="h">Infrastructure tranche · $50K ideal</div>
       <div class="d" style="font-size:8.6px;line-height:1.56;color:#b8c0d4">Three to six months of build infrastructure, frontier-model usage, cloud and platform costs, and a capable development machine. Personal living expenses excluded. <b style="color:var(--gold-hi)">This keeps the engine running.</b></div></div>
-    <div class="mile"><div class="w">$300–500K</div><div class="h">Bridge</div>
+    <div class="mile"><div class="w">$250–300K</div><div class="h">First close · released against pilot milestones</div>
       <div class="d" style="font-size:8.6px;line-height:1.56;color:#b8c0d4">Product, testing, security audit, ecosystem work, and an accountable technical partner against explicit milestones — with equity vesting on deliverables, <b style="color:var(--gold-hi)">not a dev shop on retainer.</b></div></div>
   </div>
-  <div class="note" style="margin-top:8px"><b>Seed layer — separate, and later.</b> $1.24M–$2.48M at $12M pre-money (9.4%–17.1%), SAFE or equity, 10% token allocation — the 1 July 2026 correction, which overrides the older $1–2M framing. <b>Not looking for passive capital</b> — an operator or studio who can pressure-test the market design.</div>
+  <div class="note" style="margin-top:8px"><b>The seed.</b> $1.48M at $12M pre-money (about 11.0%), SAFE or equity, 10% token allocation — the 1 July 2026 correction, which overrides the older $1–2M framing. The first close above is the first part of it, released against pilot milestones. <b>Not looking for passive capital</b> — an operator or studio who can pressure-test the market design.</div>
 
   <div class="foot">
     <span><b>MΛĐ Gambit LLC</b> · New Mexico, filed March 2026</span>
