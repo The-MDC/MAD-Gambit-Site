@@ -1098,7 +1098,7 @@ nav {
 /* ═══════════════════════════════════════════════════
    STAKING TIERS
 ═══════════════════════════════════════════════════ */
-.staking-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: var(--gap-md); }
+.staking-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: var(--gap-md); }
 
 .tier-card {
   background: var(--bg-panel); border: 1px solid rgba(214,157,65,0.10);
@@ -1125,16 +1125,6 @@ nav {
 .tier-gold:hover { border-color: rgba(214,157,65,.6); box-shadow: 0 8px 24px rgba(214,157,65,.15); }
 .tier-gold .tier-name { color: var(--brand-gold); }
 .tier-gold .tier-apy { color: var(--brand-gold); text-shadow: 0 0 8px rgba(214,157,65,.4); }
-
-.tier-diamond { border-color: rgba(0,217,255,.3); }
-.tier-diamond:hover { border-color: rgba(0,217,255,.6); box-shadow: 0 8px 24px rgba(0,217,255,.15); }
-.tier-diamond .tier-name { color: var(--neon-cyan); }
-.tier-diamond .tier-apy { color: var(--neon-cyan); text-shadow: 0 0 8px rgba(0,217,255,.4); }
-
-.tier-obsidian { border-color: rgba(157,78,221,.3); }
-.tier-obsidian:hover { border-color: rgba(157,78,221,.6); box-shadow: 0 8px 24px rgba(157,78,221,.18); }
-.tier-obsidian .tier-name { color: var(--neon-purple); }
-.tier-obsidian .tier-apy { color: var(--neon-purple); text-shadow: 0 0 8px rgba(157,78,221,.5); }
 
 .tier-mad {
   border-color: rgba(245,36,42,.4);
@@ -1358,7 +1348,7 @@ footer {
   .hero-inner { grid-template-columns: 1fr; }
   .hero-visual { display: none; }
   .metrics-grid { grid-template-columns: repeat(3,1fr); }
-  .staking-grid { grid-template-columns: repeat(3,1fr); }
+  .staking-grid { grid-template-columns: repeat(2,1fr); }
   .footer-inner { grid-template-columns: 1fr 1fr; }
   .grid-4 { grid-template-columns: repeat(2,1fr); }
   .cards-two-rows { grid-template-columns: repeat(3, 1fr); }
@@ -2607,7 +2597,7 @@ a[href^="http"]:hover {
   <div class="ticker-track" id="tickerTrack">
     <div class="ticker-item"><span class="label">$MADx</span> $0.00888 <span class="up">Minted on purchase*</span></div>
     <div class="ticker-item ticker-sep">◆</div>
-    <div class="ticker-item"><span class="label">MAD Shield</span> 28.8% Recovery <span class="up">✓ Funded</span></div>
+    <div class="ticker-item"><span class="label">MAD Shield</span> 28.8% → 40% Recovery <span class="up">Design · premium-funded</span></div>
     <div class="ticker-item ticker-sep">◆</div>
     <div class="ticker-item"><span class="label">Creator Share</span> 28.8–40% <span class="up">Lifetime On-Chain</span></div>
     <div class="ticker-item ticker-sep">◆</div>
@@ -2620,7 +2610,7 @@ a[href^="http"]:hover {
     <!-- Duplicate for seamless loop -->
     <div class="ticker-item"><span class="label">$MADx</span> $0.00888 <span class="up">Minted on purchase*</span></div>
     <div class="ticker-item ticker-sep">◆</div>
-    <div class="ticker-item"><span class="label">MAD Shield</span> 28.8% Recovery <span class="up">✓ Funded</span></div>
+    <div class="ticker-item"><span class="label">MAD Shield</span> 28.8% → 40% Recovery <span class="up">Design · premium-funded</span></div>
     <div class="ticker-item ticker-sep">◆</div>
     <div class="ticker-item"><span class="label">Creator Share</span> 28.8–40% <span class="up">Lifetime On-Chain</span></div>
     <div class="ticker-item ticker-sep">◆</div>
@@ -2916,7 +2906,7 @@ a[href^="http"]:hover {
           </p>
           <p style="font-family:Georgia,serif;font-size:.95rem;line-height:1.75;color:rgba(245,240,232,.88);margin:0;padding:24px;background:rgba(12,14,22,.7);border:1px solid rgba(214,157,65,0.18);border-radius:8px;border-left:3px solid rgba(214,157,65,0.55);">
             <strong style="color:#00D9FF;font-family:'Courier New',monospace;font-size:.6rem;letter-spacing:.15em;display:block;margin-bottom:10px;text-transform:uppercase;">Investment Case & Traction</strong>
-            We are raising $1.48M at a $12M pre-money valuation via SAFE/Equity, with 10% of the 888.8M total supply (88,888,888 $MADx design allocation, 6-month cliff, 24-month linear vest) as part of the Serpentine Genesis TGE launch in Q2 2026. The MADDAO circular economy — anchored by five revenue-generating pillars (prediction markets, Golden Hand Casino, ∑•N+ Marketplace+, MADforge MoonPad, and AI micro-loan products) — is modelled from Pew and The Block market data at base-case gross fees of $0.5M in Year 1 rising to $16.5M in Year 4 (a range of $1.8M to $100.7M), on about $0.88B of Year 4 volume and 168,000 active traders. It is a range, not a forecast: earlier figures ($154.5M by Year 3) depended on streams not yet built and on a volume about ten times this path. The founding team brings 14+ years of startup experience (3x founder, 1 exit), 5+ years deep in Web3/AI/ML, and institutional-grade tokenomics modeled via GARCH volatility simulation, DL-LMSR dynamic market pricing, and quadratic voting governance now live through DAAO.ai.
+            We are raising $1.48M at a $12M pre-money valuation via SAFE/Equity, with 10% of the 888.8M total supply (88,888,888 $MADx design allocation, 6-month cliff, 24-month linear vest) as part of the Serpentine Genesis TGE launch in Q2 2026. The MADDAO circular economy — anchored by five revenue-generating pillars (prediction markets, Golden Hand Casino, ∑•N+ Marketplace+, MADforge MoonPad, and AI micro-loan products) — is modelled from Pew and The Block market data at base-case gross fees of $0.5M in Year 1 rising to $16.5M in Year 4 (a range of $1.8M to $100.7M), on about $0.88B of Year 4 volume and 168,000 active traders. It is a range, not a forecast: the earlier $154.5M Year 3 figure is retired (it depended on streams not yet built and on a volume about ten times this path). The founding team brings 14+ years of startup experience (3x founder, 1 exit), 5+ years deep in Web3/AI/ML, and institutional-grade tokenomics modeled via GARCH volatility simulation, DL-LMSR dynamic market pricing, and quadratic voting governance now live through DAAO.ai.
           </p>
         </div>
       </div>
@@ -2931,7 +2921,7 @@ a[href^="http"]:hover {
           </div>
           <div style="display:flex;flex-direction:column;gap:9px;">
             <div style="display:flex;align-items:flex-start;gap:8px;"><span style="color:#d69d41;font-size:.75rem;line-height:1.4;flex-shrink:0;">◆</span><span style="font-size:.78rem;color:rgba(245,240,232,.78);line-height:1.45;">Scandal Scraper AI — autonomous market generation pipeline</span></div>
-            <div style="display:flex;align-items:flex-start;gap:8px;"><span style="color:#d69d41;font-size:.75rem;line-height:1.4;flex-shrink:0;">◆</span><span style="font-size:.78rem;color:rgba(245,240,232,.78);line-height:1.45;">MAD Shield™ 28.8% loss-mitigation — unique player retention mechanic</span></div>
+            <div style="display:flex;align-items:flex-start;gap:8px;"><span style="color:#d69d41;font-size:.75rem;line-height:1.4;flex-shrink:0;">◆</span><span style="font-size:.78rem;color:rgba(245,240,232,.78);line-height:1.45;">MAD Shield™ 28.8% → 40% loss-mitigation (design) — unique player retention mechanic</span></div>
             <div style="display:flex;align-items:flex-start;gap:8px;"><span style="color:#d69d41;font-size:.75rem;line-height:1.4;flex-shrink:0;">◆</span><span style="font-size:.78rem;color:rgba(245,240,232,.78);line-height:1.45;">DL-LMSR dynamic pricing + GARCH volatility model (institutional-grade)</span></div>
             <div style="display:flex;align-items:flex-start;gap:8px;"><span style="color:#d69d41;font-size:.75rem;line-height:1.4;flex-shrink:0;">◆</span><span style="font-size:.78rem;color:rgba(245,240,232,.78);line-height:1.45;">28.8–40% creator lifetime profit-share — on-chain, automatic, composable</span></div>
             <div style="display:flex;align-items:flex-start;gap:8px;"><span style="color:#d69d41;font-size:.75rem;line-height:1.4;flex-shrink:0;">◆</span><span style="font-size:.78rem;color:rgba(245,240,232,.78);line-height:1.45;">992+ satirical NFT cards — 8 factions × 7 rarities × evolution system</span></div>
@@ -3576,12 +3566,10 @@ body {
             <span class="hero-stat-label">Total Addressable Market</span>
           </div>
           <div class="hero-stat animate-in d2">
-            <span class="hero-stat-val">28.8%</span>
-            <span class="hero-stat-label">MAD Shield Recovery</span>
+            <span class="hero-stat-val">28.8–40%</span> <span class="hero-stat-label">MAD Shield Recovery</span>
           </div>
           <div class="hero-stat animate-in d3">
-            <span class="hero-stat-val">40%</span>
-            <span class="hero-stat-label">Creator Lifetime Share</span>
+            <span class="hero-stat-val">28.8–40%</span> <span class="hero-stat-label">Creator Lifetime Share</span>
           </div>
         </div>
       </div>
@@ -3659,7 +3647,7 @@ body {
         <div class="step-num">03</div>
         <span class="step-icon">🛡️</span>
         <div class="step-title">Activate MAD Shield</div>
-        <div class="step-desc">Optional 2–4% premium activates MAD Shield Loss Mitigation Pool — recover up to 28.8% of losses. Max loss capped at 71.2%. Funded via 25% fee allocation + Lido yield.</div>
+        <div class="step-desc">Optional 2–4% premium activates MAD Shield Loss Mitigation Pool — recovery runs on a 28.8% → 40% scale, capped by staking tier (a design under review). Max loss runs 71.2% down to 60% of the stake. Funded by the premiums.</div>
       </div>
       <div class="step-card animate-in d4">
         <div class="step-num">04</div>
@@ -3671,7 +3659,7 @@ body {
         <div class="step-num">05</div>
         <span class="step-icon">🧬</span>
         <div class="step-title">Evolve Your Cards</div>
-        <div class="step-desc">Cards are living yield assets. Win streaks trigger evolution — Common → Uncommon → Rare → Super Rare → Legendary. Higher rarity = better fee multipliers, exclusive market access, and boosted staking yield up to 68% APY.</div>
+        <div class="step-desc">Cards are living yield assets. Win streaks trigger evolution — Common → Uncommon → Rare → Super Rare → Legendary. Higher rarity = better fee multipliers, exclusive market access, and boosted staking yield, up to 77.6% effective APY at clout 200 on the top tier.</div>
       </div>
       <div class="step-card animate-in d6">
         <div class="step-num">06</div>
@@ -3683,7 +3671,7 @@ body {
         <div class="step-num">07</div>
         <span class="step-icon">🏦</span>
         <div class="step-title">Stake & Govern</div>
-        <div class="step-desc">Lock $MADx in 6 conviction tiers (Bronze 12% → MAD Tier 68% APY). Real yield only — funded from protocol fees + MAD Shield premiums + Lido/Aave yield. No token printing. Obsidian+ holders gain governance voting power and dispute arbitration rights.</div>
+        <div class="step-desc">Lock $MADx in 4 conviction tiers on the eights ladder (Bronze 8.8% → MAD Tier 38.8% base APY, times 1 + clout/200). Rewards come from a separately funded reserve. No token printing. Higher-tier holders gain governance voting power and dispute arbitration rights (tier thresholds under review).</div>
       </div>
     </div>
   </div>
@@ -3867,17 +3855,17 @@ body {
         <!-- ── LEAF NODES — Tokenomics ── -->
         <g class="mmap-leaf branch-5" style="opacity:0;transition:opacity .4s;">
           <rect x="0" y="448" width="216" height="28" rx="6" fill="rgba(214,157,65,.07)" stroke="rgba(214,157,65,.3)" stroke-width="1"/>
-          <text x="10" y="461" font-family="Rajdhani,sans-serif" font-size="9.5" fill="rgba(245,240,232,.7)">888.89M $MADx · burns · staking</text>
+          <text x="10" y="461" font-family="Rajdhani,sans-serif" font-size="9.5" fill="rgba(245,240,232,.7)">888.8M $MADx · burns · staking</text>
           <text x="10" y="473" font-family="Rajdhani,sans-serif" font-size="9.5" fill="rgba(245,240,232,.7)">DAO governance on-chain</text>
         </g>
         <g class="mmap-leaf branch-5" style="opacity:0;transition:opacity .4s .05s;">
           <rect x="0" y="523" width="202" height="28" rx="6" fill="rgba(214,157,65,.07)" stroke="rgba(214,157,65,.3)" stroke-width="1"/>
           <text x="10" y="536" font-family="Rajdhani,sans-serif" font-size="9.5" fill="rgba(245,240,232,.7)">EVM-native: Arbitrum Nova/One</text>
-          <text x="10" y="548" font-family="Rajdhani,sans-serif" font-size="9.5" fill="rgba(245,240,232,.7)">Base L2 · HyperEVM</text>
+          <text x="10" y="548" font-family="Rajdhani,sans-serif" font-size="9.5" fill="rgba(245,240,232,.7)">HyperEVM secondary venue</text>
         </g>
         <g class="mmap-leaf branch-5" style="opacity:0;transition:opacity .4s .1s;">
           <rect x="0" y="598" width="218" height="28" rx="6" fill="rgba(214,157,65,.07)" stroke="rgba(214,157,65,.3)" stroke-width="1"/>
-          <text x="10" y="611" font-family="Rajdhani,sans-serif" font-size="9.5" fill="rgba(245,240,232,.7)">DeFi: Uniswap + Aave + Lido yield</text>
+          <text x="10" y="611" font-family="Rajdhani,sans-serif" font-size="9.5" fill="rgba(245,240,232,.7)">DeFi: Uniswap + Aave integrations</text>
           <text x="10" y="623" font-family="Rajdhani,sans-serif" font-size="9.5" fill="rgba(245,240,232,.7)">Q2 2026 TGE · Q4 2026 Mobile</text>
         </g>
 
@@ -3915,7 +3903,7 @@ body {
   <div class="container">
     <div class="section-label">Conviction · Dutch · Prediction · Chaos Markets</div>
     <h2 class="section-title">Price the <span>Culture</span></h2>
-    <p class="section-subtitle">Five market types: Conviction Binary · Dutch Auction Packs · Multi-Outcome Prediction · PvP Chaos · Over/Under. Creator-made markets earn 28.8–40% lifetime fees on-chain.</p>
+    <p class="section-subtitle">Eight classifier market types: progression, saga, Z-Liar, perpetual, Gossip-Cop, Five Faces, Zeitgeist and Epiphany; everything after Saga is a continuous family. The cards below show launch formats (Conviction Binary · Dutch Auction Packs · Multi-Outcome Prediction · PvP Chaos · Over/Under), a product view rather than the classifier. Creator-made markets earn 28.8–40% lifetime fees on-chain.</p>
 
     <!-- Market Type Tabs -->
     <div class="market-types-grid ip-shield" style="margin-bottom:var(--gap-xl)">
@@ -3926,7 +3914,7 @@ body {
             <div class="mtype-name" style="color:var(--neon-cyan)">Conviction Binary</div>
           </div>
         </div>
-        <div class="mtype-desc">YES / NO on verifiable cultural events. CPMM pricing with dynamic implied probability. 1.88% rake · 25% burned · 50% treasury · 25% staking rewards. Min bet $0.88, max 5% pool depth.</div>
+        <div class="mtype-desc">YES / NO on verifiable cultural events. CPMM pricing with dynamic implied probability. 1.88% flat fee · platform-side split under review. Min bet $0.88, max 5% pool depth.</div>
         <div class="mtype-tags">
           <span class="mtype-tag">CPMM</span><span class="mtype-tag">On-Chain</span><span class="mtype-tag">VRF-Resolved</span>
         </div>
@@ -4072,7 +4060,7 @@ body {
   <div class="container">
     <div class="section-label">992+ Cards · 8 Factions · 7 Rarities · ERC-1155/721 Hybrid · Chainlink VRF Evolution</div>
     <h2 class="section-title">Satirical <span>NFT Cards</span></h2>
-    <p class="section-subtitle">ERC-1155/721 hybrid with dynamic on-chain metadata. Cards evolve or degenerate based on real-world outcomes. Chainlink VRF near-miss mechanics deliver 2× dopamine spikes. Each card is a yield-bearing asset — not just cosmetic.</p>
+    <p class="section-subtitle">ERC-1155/721 hybrid with dynamic on-chain metadata. Cards evolve or degenerate based on real-world outcomes. Chainlink VRF near-miss mechanics deliver 2× dopamine spikes. Each card is a yield-bearing asset — not just cosmetic. Card APY figures are illustrative: effective APY is the stake-tier base APY × (1 + clout/200), at most 77.6%.</p>
 
     <!-- Rarity distribution bar -->
     <div class="rarity-dist-bar animate-in" style="margin-bottom:var(--gap-md)">
@@ -4418,7 +4406,7 @@ body {
           <div class="cv4-stats">
             <div class="cv4-stat"><span class="cv4-sval" style="color:#FF6B35">8.8×</span><span class="cv4-skey">Clout</span></div>
             <div class="cv4-stat"><span class="cv4-sval" style="color:#FF6B35">7.2×</span><span class="cv4-skey">Edge</span></div>
-            <div class="cv4-stat"><span class="cv4-sval" style="color:#FF6B35">68%</span><span class="cv4-skey">APY</span></div>
+            <div class="cv4-stat"><span class="cv4-sval" style="color:#FF6B35">77.6%</span><span class="cv4-skey">APY</span></div>
           </div>
           <div class="cv4-evo"><div class="cv4-evo-fill" style="width:95%;background:linear-gradient(90deg,#FF6B35,#d69d41)"></div></div>
           <div class="cv4-footer">
@@ -4501,7 +4489,7 @@ body {
           <div class="cv4-stats">
             <div class="cv4-stat"><span class="cv4-sval" style="color:#f5242a;text-shadow:0 0 10px rgba(245,36,42,.6)">∞</span><span class="cv4-skey">Clout</span></div>
             <div class="cv4-stat"><span class="cv4-sval" style="color:#9D4EDD">∞</span><span class="cv4-skey">Edge</span></div>
-            <div class="cv4-stat"><span class="cv4-sval" style="color:#f5242a;text-shadow:0 0 10px rgba(245,36,42,.6)">88%</span><span class="cv4-skey">APY</span></div>
+            <div class="cv4-stat"><span class="cv4-sval" style="color:#f5242a;text-shadow:0 0 10px rgba(245,36,42,.6)">77.6%</span><span class="cv4-skey">APY</span></div>
           </div>
           <div class="cv4-evo"><div class="cv4-evo-fill" style="width:100%;background:linear-gradient(90deg,#f5242a,#9D4EDD,#f5242a);animation:foilShift4 2s linear infinite;background-size:200% 100%"></div></div>
           <div class="cv4-footer">
@@ -4571,10 +4559,10 @@ body {
         </div>
         <div class="shield-recovery-display">
           <span class="shield-pct">28.8%</span>
-          <span class="shield-pct-label">Maximum Recovery on Losses</span>
+          <span class="shield-pct-label">Recovery on Losses · 28.8% → 40% scale</span>
         </div>
         <div>
-          <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--text-muted);margin-bottom:8px;letter-spacing:.1em">LOSS BREAKDOWN PER BET</div>
+          <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--text-muted);margin-bottom:8px;letter-spacing:.1em">LOSS BREAKDOWN PER BET · BASE RUNG</div>
           <div class="shield-bar">
             <div class="shield-bar-fill">71.2% Max Loss</div>
             <div class="shield-bar-recovery">+28.8% Recovered</div>
@@ -4600,12 +4588,12 @@ body {
       <!-- Info -->
       <div class="shield-info animate-in d2">
         <h3 class="shield-info-title">The industry's first sustainable <span class="text-cyan">conviction insurance</span></h3>
-        <p style="font-size:.95rem;color:var(--text-secondary);line-height:1.7;margin-bottom:var(--gap-lg)">MAD Shield is not a subsidy — it's a premium-funded, yield-augmented loss mitigation mechanism. Optional opt-in at 2–4% extra fee. Funds pooled in Morpho Blue adapter with Lido yield (6% on float). No house required. No VC subsidy. No unsustainable promises.</p>
+        <p style="font-size:.95rem;color:var(--text-secondary);line-height:1.7;margin-bottom:var(--gap-lg)">MAD Shield is not a subsidy — it's a premium-funded loss mitigation mechanism (a design under review; a book-priced alternative is a proposal only). Optional opt-in at a 2–4% premium on stake; recovery runs on a 28.8% → 40% scale, capped by staking tier. No house required. No VC subsidy. No unsustainable promises.</p>
         <div class="shield-feature">
           <span class="shield-feature-icon">💰</span>
           <div class="shield-feature-text">
             <h4>Funding Sources</h4>
-            <p>25% platform fee allocation + optional 2–4% user premium (30% uptake assumed) + 6% Lido yield on pool float (10% of annual volume)</p>
+            <p>Optional 2–4% user premium on stake (30% uptake assumed). Any platform fee allocation to the pool is under review; yield on pool float is not part of the design.</p>
           </div>
         </div>
         <div class="shield-feature">
@@ -4749,7 +4737,7 @@ body {
   <div class="container">
     <div class="section-label">$MADx Token</div>
     <h2 class="section-title"><span>$MADx</span> Tokenomics</h2>
-    <p class="section-subtitle">888.8M total supply; 224.6M of it is the limited sale supply (minted on purchase) — no inflation beyond the cap. The donut shows the design allocation of the 888.8M. Real-yield only. Deflationary mechanics baked in.</p>
+    <p class="section-subtitle">888.8M total supply; 224.6M of it is the limited sale supply (minted on purchase) — no inflation beyond the cap. The donut shows the design allocation of the 888.8M. Staking rewards come from a separately funded reserve. Deflationary mechanics baked in.</p>
     <div class="token-grid">
       <!-- Distribution donut + legend -->
       <div class="animate-in d1">
@@ -4865,48 +4853,31 @@ body {
   <div class="container">
     <div class="section-label">Conviction Staking</div>
     <h2 class="section-title">Stake <span>Deeper</span>, Earn <span>More</span></h2>
-    <p class="section-subtitle">Six staking tiers rewarding deeper conviction. Real yield from platform fees + MAD Shield pool participation. Top MAD Tier APY now fixed at 68%.</p>
+    <p class="section-subtitle">Four stake-amount tiers on the eights ladder, rewarding deeper conviction. Base APY runs 8.8% → 38.8%, multiplied by (1 + clout/200): at most 77.6% effective at clout 200. A design: the staking contract is not yet built.</p>
     <div class="staking-grid">
       <div class="tier-card tier-bronze animate-in d1">
         <span class="tier-icon">🥉</span>
         <div class="tier-name">Bronze</div>
-        <div class="tier-req">100 $MADx</div>
-        <span class="tier-apy">12% APY</span>
+        <div class="tier-req">88 $MADx</div> <span class="tier-apy">8.8% APY</span>
       </div>
       <div class="tier-card tier-silver animate-in d2">
         <span class="tier-icon">🥈</span>
         <div class="tier-name">Silver</div>
-        <div class="tier-req">500 $MADx</div>
-        <span class="tier-apy">18% APY</span>
+        <div class="tier-req">888 $MADx</div> <span class="tier-apy">18.8% APY</span>
       </div>
       <div class="tier-card tier-gold animate-in d3">
         <span class="tier-icon">🥇</span>
         <div class="tier-name">Gold</div>
-        <div class="tier-req">2K $MADx</div>
-        <span class="tier-apy">26% APY</span>
+        <div class="tier-req">8,888 $MADx</div> <span class="tier-apy">28.8% APY</span>
       </div>
-      <div class="tier-card tier-diamond animate-in d4">
-        <span class="tier-icon">💎</span>
-        <div class="tier-name">Diamond</div>
-        <div class="tier-req">10K $MADx</div>
-        <span class="tier-apy">35% APY</span>
-      </div>
-      <div class="tier-card tier-obsidian animate-in d5">
-        <span class="tier-icon">⚡</span>
-        <div class="tier-name">Obsidian</div>
-        <div class="tier-req">50K $MADx</div>
-        <span class="tier-apy">50% APY</span>
-      </div>
-      <div class="tier-card tier-mad animate-in d6">
+      <div class="tier-card tier-mad animate-in d4">
         <span class="tier-icon">🎰</span>
         <div class="tier-name">MAD Tier</div>
-        <div class="tier-req">100K $MADx</div>
-        <span class="tier-apy">68% APY</span>
+        <div class="tier-req">88,888 $MADx</div> <span class="tier-apy">38.8% APY</span>
       </div>
     </div>
     <div style="margin-top:var(--gap-lg);font-family:var(--font-mono);font-size:.68rem;color:var(--text-muted);text-align:center;line-height:1.8">
-      APY funded from platform fees + MAD Shield pool participation yield · Real-yield only · No inflation subsidy<br>
-      Staking absorption rate 82–85% · Loyalty bonuses applied at Diamond+ · Governance voting power boosted at Obsidian+
+      Base APY shown; effective APY = base × (1 + clout/200) · Rewards come from a separately funded reserve · A funded-share proposal of 8.88% of net revenue exists as a tested library but is not applied and needs founder sign-off<br> Staking absorption rate 82–85% · Each tier caps MAD Shield recovery at 28.8% / 32.8% / 36.8% / 40% · Loyalty and governance weighting by tier is under review
     </div>
   </div>
 </section>
@@ -4981,7 +4952,7 @@ body {
         <tbody>
           <tr><td>Transaction Fees</td><td class="highlight">51% overall</td><td>28.8–40% on creator markets</td><td>Primary driver, GARCH-priced (1.88% of dollars staked; $0.38B in Year 3, base)</td></tr>
           <tr><td>NFT/In-Game Sales</td><td class="highlight">31%</td><td>ERC-2981 royalties (7–15%)</td><td>Dutch auctions + secondary</td></tr>
-          <tr><td>Staking/Treasury Yield</td><td class="highlight">12%</td><td>Real-yield only</td><td>Morpho Blue + Lido</td></tr>
+          <tr><td>Staking/Treasury Yield</td><td class="highlight">12%</td><td>None</td><td>Planned, not modelled; yield sources under review</td></tr>
           <tr><td>MAD Shield Premiums</td><td class="highlight">6%</td><td>Funds pool float</td><td>2–4% opt-in fee</td></tr>
         </tbody>
       </table>
@@ -5010,8 +4981,8 @@ body {
         <tbody>
           <tr class="mad-row">
             <td>🎩 MAD Gambit</td>
-            <td><span class="check">✓ 40%</span></td>
-            <td><span class="check">✓ 28.8%</span></td>
+            <td><span class="check">✓ 28.8–40%</span></td>
+            <td><span class="check">✓ 28.8–40%</span></td>
             <td><span class="check">✓ 992+</span></td>
             <td><span class="check">✓ Arbitrum</span></td>
             <td><span class="check">✓ First</span></td>
@@ -5091,7 +5062,7 @@ body {
               <span class="rm-chip">10 launch markets</span>
               <span class="rm-chip">Core oracle infrastructure</span>
               <span class="rm-chip">Bond Curve live</span>
-              <span class="rm-chip">MAD Shield pool active</span>
+              <span class="rm-chip">MAD Shield pool: designed, not yet built</span>
             </div>
           </div>
         </div>
@@ -5102,7 +5073,7 @@ body {
             <div class="rm-title">Open Beta + Creator Markets</div>
             <div class="rm-items">
               <span class="rm-chip">First creator markets live</span>
-              <span class="rm-chip">40% auto-pay contracts</span>
+              <span class="rm-chip">28.8–40% auto-pay contracts</span>
               <span class="rm-chip">Saga Season 0 preview</span>
             </div>
           </div>
@@ -5584,10 +5555,10 @@ body {
             <div class="slide-stat"><span class="slide-stat-v">888.8M / 224.6M</span><span class="slide-stat-l">Total / Sale Supply</span></div>
             <div class="slide-stat"><span class="slide-stat-v">$0.88B / Y4</span><span class="slide-stat-l">Base Volume (modelled)</span></div>
             <div class="slide-stat"><span class="slide-stat-v">28.8–40%</span><span class="slide-stat-l">Creator Share</span></div>
-            <div class="slide-stat"><span class="slide-stat-v">28.8%</span><span class="slide-stat-l">Loss Shield</span></div>
+            <div class="slide-stat"><span class="slide-stat-v">28.8–40%</span><span class="slide-stat-l">Loss Shield</span></div>
             <div class="slide-stat"><span class="slide-stat-v">$1.48M</span><span class="slide-stat-l">Seed Round</span></div>
           </div>
-          <div style="font-family:var(--font-mono);font-size:.62rem;color:var(--text-muted);margin-top:var(--gap-lg);">Author: Nicholas J. McLeod (Mr. madDegen) · Solo Founder, 3× Operator · Feb 25, 2026<br>Chain: Arbitrum Nova / One / Base · Contact: <a href="mailto:nick@MADGambit.fun">📧 nick@MADGambit.fun</a></div>
+          <div style="font-family:var(--font-mono);font-size:.62rem;color:var(--text-muted);margin-top:var(--gap-lg);">Author: Nicholas J. McLeod (Mr. madDegen) · Solo Founder, 3× Operator · Feb 25, 2026<br>Chain: Arbitrum Nova (42170) / One (42161) · HyperEVM secondary · Contact: <a href="mailto:nick@MADGambit.fun">📧 nick@MADGambit.fun</a></div>
           <div style="margin-top:var(--gap-md);padding:var(--gap-md);background:rgba(255,255,255,.03);border-radius:var(--radius-sm);font-size:.72rem;color:var(--text-muted);line-height:1.6;">This document is for informational purposes only and does not constitute an offer or solicitation to sell shares or securities. Its sole purpose is to provide relevant information to potential token holders.</div>
         </div>
 
@@ -5620,7 +5591,7 @@ body {
               <tbody>
                 <tr><td class="accent">Layer 1: The Hook</td><td>Neurodesign & Engagement</td><td>992+ satirical NFT cards. ChaosMeter dopamine loops. Chainlink VRF "near-miss" mechanics. 3× D30 retention vs text-based betting.</td></tr>
                 <tr><td class="accent">Layer 2: The Engine</td><td>Creation & Liquidity</td><td>Scandal Scraper AI monitors X/News (&gt;10k mentions/hr) to auto-propose markets. Creator Profit Share: 28.8–40% of fees lifetime. Bond Curve: instant liquidity, no market makers needed.</td></tr>
-                <tr><td class="accent">Layer 3: The Shield</td><td>Sustainability & Math</td><td>MAD Shield: 28.8% loss recovery, premium-funded. 1,000 Monte Carlo simulations. Real-Yield funded (fees + premiums + Lido/Aave). Solvency guaranteed in USD, not governance token terms.</td></tr>
+                <tr><td class="accent">Layer 3: The Shield</td><td>Sustainability & Math</td><td>MAD Shield: 28.8% → 40% loss recovery, premium-funded (design). 1,000 Monte Carlo simulations. Funded by premiums; any platform allocation is under review. Solvency targeted in USD, not governance token terms.</td></tr>
                 <tr><td class="accent">Layer 4: The Network</td><td>Creator Ecosystem</td><td>Each creator who builds a market becomes a distribution node. Their audience follows their markets. Network-effect liquidity compounds: 1,000 creators = 1M+ organic impressions/day at zero CAC.</td></tr>
                 <tr><td class="accent">Layer 5: The Data</td><td>Proprietary Signal</td><td>Scandal Scraper AI generates a proprietary high-velocity cultural event dataset. This dataset has standalone licensing value (media, advertising, insurance verticals) and deepens the Oracle's resolution accuracy over time.</td></tr>
               </tbody>
@@ -5651,7 +5622,7 @@ body {
                 <tr><td class="accent">Content Creators</td><td>20–45</td><td>6%</td><td>Creator Kit + Profit Share</td><td>28.8–40% Lifetime Revenue Share</td></tr>
               </tbody>
             </table>
-            <div class="slide-layer gr" style="margin-top:var(--gap-md)"><div class="slide-layer-title">Retention Validation — iGaming Analog</div><div class="slide-layer-body">Stake.com's 5–10% rakeback produces 70%+ D30 retention. MAD Shield exceeds this at 28.8% recovery — funded not by house margin but by user opt-in premiums (2–4%) + Lido/Aave yield. Historical iGaming data shows cashback programs of this magnitude increase average bet sizes by 2–3×.</div></div>
+            <div class="slide-layer gr" style="margin-top:var(--gap-md)"><div class="slide-layer-title">Retention Validation — iGaming Analog</div><div class="slide-layer-body">Stake.com's 5–10% rakeback produces 70%+ D30 retention. MAD Shield exceeds this at a 28.8% → 40% recovery scale — funded not by house margin but by user opt-in premiums (2–4%; a design under review). Historical iGaming data shows cashback programs of this magnitude increase average bet sizes by 2–3×.</div></div>
           </div>
         </div>
 
@@ -5662,14 +5633,14 @@ body {
           <div class="wp-sec-body">
             <p>Cards are yield-bearing utility assets with dynamic on-chain metadata updated by Chainlink Automation. Winners evolve (Golden Aura, yield boost); losers degenerate ("Clown Makeup", Affliction).</p>
             <table class="slide-table">
-              <thead><tr><th>Rarity</th><th>Distribution</th><th>Yield Multiplier</th><th>Staking APY</th></tr></thead>
+              <thead><tr><th>Rarity</th><th>Distribution</th><th>Yield Multiplier</th><th>Staking APY (illustrative)</th></tr></thead>
               <tbody>
                 <tr><td>Common</td><td>60%</td><td>1.0×</td><td>8%</td></tr>
                 <tr><td>Uncommon</td><td>25%</td><td>1.1×</td><td>10%</td></tr>
                 <tr><td>Rare</td><td>10%</td><td>1.25×</td><td>13%</td></tr>
                 <tr><td>Epic</td><td>4%</td><td>1.5×</td><td>20%</td></tr>
                 <tr><td>Legendary</td><td>1%</td><td>2.0×</td><td>28%</td></tr>
-                <tr><td class="accent">Golden Hand / Mythic</td><td>&lt;1%</td><td class="accent">3.0×</td><td class="accent">68%</td></tr>
+                <tr><td class="accent">Golden Hand / Mythic</td><td>&lt;1%</td><td class="accent">2.0×</td><td class="accent">77.6% (max)</td></tr>
               </tbody>
             </table>
             <div style="margin-top:var(--gap-md);font-family:var(--font-heading);font-size:.75rem;color:var(--brand-gold);margin-bottom:8px;">CORE GAMEPLAY LOOP</div>
@@ -5678,7 +5649,7 @@ body {
               <tbody>
                 <tr><td class="accent">01. MINT</td><td>Acquire Card</td><td>Dutch Auction: price decays until sold. Fair distribution.</td><td>Card in wallet with seeded attributes</td></tr>
                 <tr><td class="accent">02. STAKE</td><td>Place Bet</td><td>Binary/Multi/Over-Under. $MADx exclusive. Bond Curve sets probability.</td><td>$MADx locked in smart contract</td></tr>
-                <tr><td class="accent">03. SHIELD</td><td>Opt-In Protection</td><td>Pay 2–4% premium. 28.8% recovery guaranteed on loss.</td><td>Insurance confirmed on-chain</td></tr>
+                <tr><td class="accent">03. SHIELD</td><td>Opt-In Protection</td><td>Pay a 2–4% premium. Recovery on a 28.8% → 40% scale, capped by staking tier (design).</td><td>Confirmed on-chain (vault designed, not yet built)</td></tr>
                 <tr><td class="accent">04. ORACLE</td><td>Market Settles</td><td>Triple-Threat: Chainlink → News APIs → 66% community supermajority.</td><td>Winner/Loser determined &lt;5min</td></tr>
                 <tr><td class="accent">05. OUTCOME</td><td>Win or Lose</td><td>WIN: Full payout + Card Evolution + Saga Points. LOSE: 71.2% max loss + Degeneration.</td><td>Treasury & Shield payouts execute</td></tr>
                 <tr><td class="accent">06. SOCIAL</td><td>Roast / Lore</td><td>Attach memes → community vote. Royalty-bearing Lore Cards created.</td><td>Viral content loop creates new users</td></tr>
@@ -5695,11 +5666,11 @@ body {
             <table class="slide-table">
               <thead><tr><th>Chain</th><th>Role</th><th>TX Cost</th><th>Use Cases</th></tr></thead>
               <tbody>
-                <tr><td class="accent">Arbitrum Nova</td><td>Primary Gameplay</td><td>&lt;$0.0001/tx</td><td>Card minting, Evolution, Voting, Small bets, Quests</td></tr>
-                <tr><td class="accent">Arbitrum One</td><td>Liquidity & Vaults</td><td>&lt;$0.01/tx</td><td>MAD Shield Vaults, High-value staking, Treasury</td></tr>
+                <tr><td class="accent">Arbitrum Nova (42170)</td><td>Launch &amp; Gameplay (primary)</td><td>&lt;$0.0001/tx</td><td>Card minting, Evolution, Voting, Small bets, Quests</td></tr>
+                <tr><td class="accent">Arbitrum One (42161)</td><td>Liquidity & Vaults</td><td>&lt;$0.01/tx</td><td>MAD Shield Vaults, Liquidity, $MADx, High-value staking, Treasury</td></tr>
                 <tr><td class="accent">Ethereum L1</td><td>Governance Anchor</td><td>Variable</td><td>MABDAO Proposals, Major Protocol Upgrades</td></tr>
-                <tr><td class="accent">Base L2</td><td>Expansion Phase 3</td><td>&lt;$0.001/tx</td><td>Retail Onboarding, Coinbase Wallet Integration</td></tr>
-                <tr><td class="accent">HyperEVM</td><td>AI Agent Settlement</td><td>Near-Zero</td><td>High-Frequency Trading, AI Agent Settlement</td></tr>
+                <tr><td class="accent">Base L2</td><td>Expansion Phase 3 (not primary)</td><td>&lt;$0.001/tx</td><td>Retail Onboarding, Coinbase Wallet Integration</td></tr>
+                <tr><td class="accent">HyperEVM</td><td>Secondary venue (AI Agent Settlement)</td><td>Near-Zero</td><td>High-Frequency Trading, AI Agent Settlement</td></tr>
               </tbody>
             </table>
             <div style="margin-top:var(--gap-md);font-family:var(--font-heading);font-size:.75rem;color:var(--brand-gold);margin-bottom:8px;">TRIPLE-THREAT ORACLE</div>
@@ -5715,8 +5686,8 @@ body {
               <tbody>
                 <tr><td class="accent">MADCard1155</td><td>ERC-1155</td><td style="color:var(--neon-green)">Built</td><td>AccessControl (role-gated mint/wear-oracle), Pausable, ReentrancyGuard</td></tr>
                 <tr><td class="accent">MADCard721</td><td>ERC-721</td><td style="color:var(--neon-green)">Built</td><td>Same pattern + hard-capped 1-of-1 supply enforcement (Mythic tier)</td></tr>
-                <tr><td class="accent">MADShieldVault</td><td>Custom</td><td style="color:var(--text-muted)">Designed, not yet built</td><td>Direct port of proven off-chain opt-in/opt-out logic (28.8%/40%/60% tiers)</td></tr>
-                <tr><td class="accent">MADStaking</td><td>Custom</td><td style="color:var(--text-muted)">Designed, not yet built</td><td>6-tier system, source-of-truth constants already finalized</td></tr>
+                <tr><td class="accent">MADShieldVault</td><td>Custom</td><td style="color:var(--text-muted)">Designed, not yet built</td><td>Direct port of proven off-chain opt-in/opt-out logic (28.8% → 40% scale; a 60% whale rung exists in the engine only and is not canon)</td></tr>
+                <tr><td class="accent">MADStaking</td><td>Custom</td><td style="color:var(--text-muted)">Designed, not yet built</td><td>4-tier system (the eights ladder), source-of-truth constants already finalized</td></tr>
               </tbody>
             </table>
             <div style="font-family:var(--font-mono);font-size:.62rem;color:var(--text-muted);margin-top:6px;">Both built contracts use OpenZeppelin's audited base implementations, not custom crypto primitives. On-chain durability/wear tracking (2%–16% per rarity tier) is enforced at the contract level, not just in the frontend. Zero test coverage on either contract yet — Foundry test suite is the immediate next engineering priority before any testnet deployment. Toolchain: Foundry, targeting Arbitrum One.</div>
@@ -5745,7 +5716,7 @@ body {
               <tbody>
                 <tr><td class="accent">Betting Currency</td><td>Exclusive medium for all prediction market positions</td><td>STRONG — Required for all gameplay</td></tr>
                 <tr><td class="accent">Evolution Fees</td><td>Burns 100–2,500 $MADx per evolution step</td><td>STRONG — Deflationary sink</td></tr>
-                <tr><td class="accent">Staking Yield</td><td>NFT card staking earns APY 8–68% via Clout Multiplier</td><td>VERY STRONG — Core retention</td></tr>
+                <tr><td class="accent">Staking Yield</td><td>NFT card staking earns base APY 8.8–38.8% by stake tier, times the Clout Multiplier (77.6% effective at most)</td><td>VERY STRONG — Core retention</td></tr>
                 <tr><td class="accent">Governance</td><td>MABDAO Quadratic Voting. 100k $MADx deposit for proposals</td><td>STRONG — Long-term locking</td></tr>
               </tbody>
             </table>
@@ -5778,7 +5749,7 @@ body {
           <div class="wp-sec-body">
             <div style="padding:var(--gap-md);background:rgba(0,217,255,.04);border:1px solid rgba(214,157,65,0.18);border-radius:var(--radius-sm);margin-bottom:var(--gap-md);">
               <div style="font-family:var(--font-heading);font-size:.75rem;color:var(--neon-cyan);margin-bottom:6px;">REVENUE DISTRIBUTION FLOW</div>
-              <div style="font-family:var(--font-mono);font-size:.68rem;color:var(--text-secondary);">Creator-Made Market: 28.8–40% of Fee (0.541–0.752% of Vol) → Creator Wallet · the rest → Platform<br>Platform-Made Market: 100% → Platform (1.88% of Vol)<br>Platform Allocation: 35% Operations · 25% MAD Shield Pool · 10% Token Burn · 28.8% Community Rewards · 1.2% Reserve</div>
+              <div style="font-family:var(--font-mono);font-size:.68rem;color:var(--text-secondary);">Creator-Made Market: 28.8–40% of Fee (0.541–0.752% of Vol) → Creator Wallet · the rest → Platform<br>Platform-Made Market: 100% → Platform (1.88% of Vol)<br>Platform side: Community takes 28.8% of the platform net (after the creator) · Protocol keeps the rest · how the platform side is split further is under review</div>
             </div>
             <table class="slide-table">
               <thead><tr><th>Year</th><th>Volume (staked)</th><th>Gross fees: low · base · high</th><th>Creators</th><th>Community</th><th>Protocol keep</th></tr></thead>
@@ -5789,7 +5760,7 @@ body {
                 <tr><td class="accent">Year 4 (2030)</td><td class="accent">~$876M</td><td class="accent">$1.83M · $16.5M · $101M</td><td class="accent">$3.29M</td><td class="accent">$3.79M</td><td class="accent">$9.38M</td></tr>
               </tbody>
             </table>
-            <div style="font-family:var(--font-mono);font-size:.62rem;color:var(--text-muted);margin-top:6px;">Modelled, not a forecast. Years 1 to 4 are 2027 to 2030. Gross fees are 1.88% of dollars staked; creators and community are taken by the engine's fee waterfall (creator rung 40% on creator-made markets, then 28.8% of the remainder to the community); protocol keep is what remains. Volume is the platform's share of the culture and entertainment slice of Kalshi and Polymarket volume (Pew Research Center and The Block, 2026), converted from notional to stakes at 0.5; the share, the culture slice and the creator-made share are assumptions, stated in the data room. Only transaction fees are modelled; pack sales, staking spread, the marketplace, loans, operating costs and any conversion from play credits to real money are not. After the house's market-making loss and the Shield (payouts capped at the pool's funding share), base-case Year 4 contribution is about $3.3M. Earlier decks showed $154.5M for Year 3; that depended on about $81M from streams not yet built and on a volume about ten times this path, and is an upside, not the base case.</div>
+            <div style="font-family:var(--font-mono);font-size:.62rem;color:var(--text-muted);margin-top:6px;">Modelled, not a forecast. Years 1 to 4 are 2027 to 2030. Gross fees are 1.88% of dollars staked; creators and community are taken by the engine's fee waterfall (creator rung 40% on creator-made markets, then 28.8% of the remainder to the community); protocol keep is what remains. Volume is the platform's share of the culture and entertainment slice of Kalshi and Polymarket volume (Pew Research Center and The Block, 2026), converted from notional to stakes at 0.5; the share, the culture slice and the creator-made share are assumptions, stated in the data room. Only transaction fees are modelled; pack sales, staking spread, the marketplace, loans, operating costs and any conversion from play credits to real money are not. After the house's market-making loss and the Shield (payouts capped at the pool's funding share), base-case Year 4 contribution is about $3.3M. Earlier decks showed $154.5M for Year 3; that figure is retired: it depended on about $81M from streams not yet built and on a volume about ten times this path, and is not the base case.</div>
           </div>
         </div>
 
@@ -5842,7 +5813,7 @@ body {
                 <tr><td>2025 Volume</td><td class="accent">N/A (Pre-Launch)</td><td>$21.5B</td><td>$17.1B+</td><td>$54B Handle</td><td>$10B+ est.</td></tr>
                 <tr><td>Primary Vertical</td><td class="accent">Entertainment/Satire</td><td>Macro/Politics</td><td>Economics</td><td>Sports</td><td>Casino</td></tr>
                 <tr><td>Creator Revenue</td><td class="accent">28.8–40% Lifetime On-Chain</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td></tr>
-                <tr><td>Loss Mitigation</td><td class="accent">28.8% Shield (Real Yield)</td><td>0%</td><td>0%</td><td>0%</td><td>5-10% Rakeback</td></tr>
+                <tr><td>Loss Mitigation</td><td class="accent">28.8% → 40% Shield (premium-funded)</td><td>0%</td><td>0%</td><td>0%</td><td>5-10% Rakeback</td></tr>
                 <tr><td>NFT Game Assets</td><td class="accent">Yes — 992+ Cards</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
                 <tr><td>Fee Structure</td><td class="accent">1.88%</td><td>0% (Spread)</td><td>Variable</td><td>5-10% Vig</td><td>~3% Implied</td></tr>
                 <tr><td>Regulatory</td><td class="accent">DeFi (Global)</td><td>Offshore/Gray</td><td>CFTC Regulated</td><td>US Licensed</td><td>Offshore</td></tr>
@@ -6024,7 +5995,7 @@ body {
             <div class="slide-stat"><span class="slide-stat-n" style="color:var(--neon-cyan);">$447B</span><span class="slide-stat-l">Kalshi + Polymarket Volume, 2026 est. (Pew, The Block)</span></div>
             <div class="slide-stat"><span class="slide-stat-n" style="color:var(--brand-gold);">992+</span><span class="slide-stat-l">Satirical NFT Cards</span></div>
             <div class="slide-stat"><span class="slide-stat-n" style="color:var(--neon-magenta);">28.8–40%</span><span class="slide-stat-l">Creator Lifetime Fees</span></div>
-            <div class="slide-stat"><span class="slide-stat-n" style="color:#4ADE80;">28.8%</span><span class="slide-stat-l">Loss Recovery (MAD Shield)</span></div>
+            <div class="slide-stat"><span class="slide-stat-n" style="color:#4ADE80;">28.8–40%</span><span class="slide-stat-l">Loss Recovery (MAD Shield)</span></div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:var(--gap-md);">
             <div style="background:rgba(0,217,255,.06);border:1px solid rgba(214,157,65,0.28);border-radius:8px;padding:12px;">
@@ -6036,7 +6007,7 @@ body {
               <div style="font-size:.82rem;color:var(--text-secondary);line-height:1.5;">Pixar-quality satirical NFT cards + creator-made scandal markets + MAD Shield loss mitigation = the most emotionally sticky betting product ever built.</div>
             </div>
           </div>
-          <div style="margin-top:12px;font-family:var(--font-mono);font-size:.65rem;color:var(--text-muted);text-align:center;">Chain: Arbitrum Nova (primary) · HyperEVM · Base · $MADx — 888.8M total supply · 224.6M sale supply (minted on purchase) · Seed Round: $1.48M @ $12M pre-money</div>
+          <div style="margin-top:12px;font-family:var(--font-mono);font-size:.65rem;color:var(--text-muted);text-align:center;">Chain: Arbitrum Nova (primary, launch and gameplay) · Arbitrum One ($MADx, Shield vaults, liquidity) · HyperEVM (secondary venue) · $MADx — 888.8M total supply · 224.6M sale supply (minted on purchase) · Seed Round: $1.48M @ $12M pre-money</div>
         </div>
       </div>
 
@@ -6073,11 +6044,11 @@ body {
           <div class="slide-title">THE UNFAIR <span style="color:var(--brand-gold);">ADVANTAGE</span></div>
           <div class="slide-layers">
             <div class="slide-layer cy"><div class="slide-layer-title">Triple-Threat Oracle</div><div class="slide-layer-body">Chainlink + News APIs + Community Verification ensures truthful resolution. No single point of failure. Commit-reveal prevents front-running.</div></div>
-            <div class="slide-layer mg"><div class="slide-layer-title">The Shield — 28.8% Loss Recovery</div><div class="slide-layer-body">Capital recovery on unfavorable outcomes via premium-funded insurance pools. 100% solvency across 1,000 Monte Carlo bear scenarios. No token printing.</div></div>
+            <div class="slide-layer mg"><div class="slide-layer-title">The Shield — 28.8% → 40% Loss Recovery</div><div class="slide-layer-body">Capital recovery on unfavorable outcomes via premium-funded insurance pools. 100% solvency across 1,000 Monte Carlo bear scenarios. No token printing.</div></div>
             <div class="slide-layer gd"><div class="slide-layer-title">Bond Curve — Protocol-Owned Liquidity</div><div class="slide-layer-body">Guaranteed liquidity for every market from day one. DL-LMSR bonding curve — you can always sell your position. $7.5M+ initial depth. No external market makers needed.</div></div>
             <div class="slide-layer gr"><div class="slide-layer-title">Hedging Risk — Emotional Retention</div><div class="slide-layer-body">Emotional hedging leads to sticky retention and user longevity. 70%+ D30 retention target. iGaming analog: Stake.com achieves this with 5–10% rakeback — we offer 28.8%.</div></div>
           </div>
-          <div style="margin-top:var(--gap-md);padding:12px;background:rgba(0,0,0,.3);border-radius:6px;font-family:var(--font-mono);font-size:.65rem;color:var(--text-muted);text-align:center;">Chain Stack: Arbitrum Nova (Gameplay) · Arbitrum One (Liquidity/Gov) · Base (Expansion) · HyperEVM (AI)</div>
+          <div style="margin-top:var(--gap-md);padding:12px;background:rgba(0,0,0,.3);border-radius:6px;font-family:var(--font-mono);font-size:.65rem;color:var(--text-muted);text-align:center;">Chain Stack: Arbitrum Nova 42170 (launch and gameplay) · Arbitrum One 42161 (Shield vaults, liquidity, $MADx) · HyperEVM (secondary venue) · Base (not primary)</div>
         </div>
       </div>
 
@@ -6146,13 +6117,13 @@ body {
           </div>
           <div class="slide-layers" style="margin-top:var(--gap-md);">
             <div class="slide-layer cy"><div class="slide-layer-title">COLLECT</div><div class="slide-layer-body">Mint Scandal Packs. Pixar-style Caricatures. Dutch auction ensures fair price discovery.</div></div>
-            <div class="slide-layer gd"><div class="slide-layer-title">PREDICT</div><div class="slide-layer-body">Stake $MADx on scandal outcomes. Bond Curve sets real-time probability. 5 market types.</div></div>
+            <div class="slide-layer gd"><div class="slide-layer-title">PREDICT</div><div class="slide-layer-body">Stake $MADx on scandal outcomes. Bond Curve sets real-time probability. 8 classifier market types.</div></div>
             <div class="slide-layer mg"><div class="slide-layer-title">RESOLVE</div><div class="slide-layer-body">Triple-Threat Oracles trigger payouts based on real-world events. &lt;5 min settlement.</div></div>
             <div class="slide-layer gr"><div class="slide-layer-title">EVOLVE</div><div class="slide-layer-body">Cards gain XP and yield power. Winners: Golden Aura. Losers: Clown Makeup + Affliction mechanic.</div></div>
           </div>
           <div class="slide-cols" style="margin-top:var(--gap-md);">
             <div style="padding:var(--gap-md);background:rgba(0,217,255,.04);border:1px solid rgba(214,157,65,0.18);border-radius:var(--radius-sm);"><div style="font-family:var(--font-mono);font-size:.62rem;color:var(--neon-cyan);margin-bottom:6px;">WHY NOW?</div><div style="font-size:.75rem;color:var(--text-secondary);">2025–2026 Explosion: $37B+ monthly volume expected. CFTC clarity. Coinbase/Robinhood/Solana integrations. Category booming but boring — perfect disruption window.</div></div>
-            <div style="padding:var(--gap-md);background:rgba(214,157,65,.04);border:1px solid rgba(214,157,65,0.18);border-radius:var(--radius-sm);"><div style="font-family:var(--font-mono);font-size:.62rem;color:var(--brand-gold);margin-bottom:6px;">YIELD BOND INSURANCE</div><div style="font-size:.78rem;color:var(--text-secondary);">Base Stake Yield: <span style="color:var(--neon-magenta);font-weight:700;">40%</span><br>VIP (Top 12%): <span style="color:var(--brand-gold);font-weight:700;">60%</span></div></div>
+            <div style="padding:var(--gap-md);background:rgba(214,157,65,.04);border:1px solid rgba(214,157,65,0.18);border-radius:var(--radius-sm);"><div style="font-family:var(--font-mono);font-size:.62rem;color:var(--brand-gold);margin-bottom:6px;">YIELD BOND INSURANCE</div><div style="font-size:.78rem;color:var(--text-secondary);">Base recovery scale: <span style="color:var(--neon-magenta);font-weight:700;">28.8% → 40%</span><br>60% whale rung: <span style="color:var(--brand-gold);font-weight:700;">engine-only, not canon</span></div></div>
           </div>
         </div>
       </div>
@@ -6231,10 +6202,10 @@ body {
           <table class="slide-table">
             <thead><tr><th>Feature</th><th>Polymarket</th><th>Pump.Fun</th><th>Limitless</th><th>PredictIt</th><th>Kalshi</th><th style="color:var(--neon-cyan);">MAD Gambit</th></tr></thead>
             <tbody>
-              <tr><td>Betting Type</td><td>Binary</td><td>Memes</td><td>Crypto</td><td>Fiat</td><td>Regulated</td><td class="accent">5 Types · Events/Memes</td></tr>
+              <tr><td>Betting Type</td><td>Binary</td><td>Memes</td><td>Crypto</td><td>Fiat</td><td>Regulated</td><td class="accent">8 Types · Events/Memes</td></tr>
               <tr><td>Assets</td><td>None</td><td>Tokens</td><td>None</td><td>None</td><td>None</td><td class="accent">NFT · Bond · Token</td></tr>
               <tr><td>Virality</td><td>Low</td><td>High</td><td>Mid</td><td>Low</td><td>Low</td><td class="accent" style="color:var(--neon-cyan);">Extreme</td></tr>
-              <tr><td>Yield</td><td>None</td><td>None</td><td>None</td><td>None</td><td>None</td><td class="accent">Staked Pools 8–68%</td></tr>
+              <tr><td>Yield</td><td>None</td><td>None</td><td>None</td><td>None</td><td>None</td><td class="accent">Staked Pools 8.8% → 38.8% base, 77.6% max</td></tr>
               <tr><td>Insurance</td><td>None</td><td>None</td><td>None</td><td>None</td><td>None</td><td class="accent" style="color:var(--neon-green);">Rug Protection 28.8%</td></tr>
               <tr><td>UX Vibe</td><td>Terminal</td><td>Slots</td><td>Minimal</td><td>Web 1.0</td><td>Fintech</td><td class="accent">Interactive RPG</td></tr>
             </tbody>
@@ -6282,7 +6253,7 @@ body {
           </div>
           <div class="slide-layers" style="margin-top:var(--gap-md);">
             <div class="slide-layer cy"><div class="slide-layer-title">Dynamic & Evolving</div><div class="slide-layer-body">Cards aren't static JPEGs. They evolve based on real-world outcomes. A "Winning" scandal card gains XP, Golden Aura, and yield boost. Losing cards get Clown Makeup and Affliction.</div></div>
-            <div class="slide-layer gd"><div class="slide-layer-title">Stakeable Assets</div><div class="slide-layer-body">High-tier cards can be staked in the "Hall of Shame" to earn passive $MADx yield (8% Common → 68% Golden Hand). Clout Multiplier: M_nft = 1.0 + (Clout/200).</div></div>
+            <div class="slide-layer gd"><div class="slide-layer-title">Stakeable Assets</div><div class="slide-layer-body">High-tier cards can be staked in the "Hall of Shame" to earn passive $MADx yield (base 8.8% → 38.8% by stake tier, times the clout multiplier, 77.6% effective at most). Clout Multiplier: M_nft = 1.0 + (Clout/200).</div></div>
             <div class="slide-layer mg"><div class="slide-layer-title">Weekly Saga Drops</div><div class="slide-layer-body">New "Scandal Packs" drop weekly, synced with global news cycles (Politics, Tech, Celeb). Dutch auction pricing. Scandal Scraper AI auto-generates new cards from viral events.</div></div>
           </div>
           <div style="margin-top:var(--gap-md);font-family:var(--font-mono);font-size:.65rem;color:var(--text-muted);text-align:center;">The Politicos · The Megamanics · The Mad Editors · 8 Factions · Pixel art to Pixar quality</div>
@@ -6377,7 +6348,7 @@ body {
             </div>
           </div>
 
-          <div style="margin-top:12px;font-family:var(--font-mono);font-size:.6rem;color:var(--text-muted);text-align:center;">Governance token live · MPP releasing · 5 regional partners · Dev studio contracted · Patent 89% · GTM ready</div>
+          <div style="margin-top:12px;font-family:var(--font-mono);font-size:.6rem;color:var(--text-muted);text-align:center;">Governance token contract verified, nothing minted · MPP releasing · 5 regional partners · Dev studio contracted · Patent 89% · GTM ready</div>
         </div>
       </div>
 
@@ -6878,7 +6849,7 @@ var mmapBranchInfo = {
   'branch-2': { title: '⚙️ Core Mechanics — The Conviction Engine', body: 'Loop: Collect scandal packs → Predict outcomes → Resolve via Triple-Threat Oracle → Evolve cards based on results. NFT Cards are ERC-1155/721 hybrid yield-bearing assets with 7 rarities (Common 60% → Golden Hand &lt;1%). DL-LMSR bonding curves ensure instant liquidity. Triple-Threat Oracle: Chainlink → News API → 66% supermajority. Evolution: winners gain Golden Aura + yield boost; losers get Clown Makeup + Affliction.' },
   'branch-3': { title: '📣 Social & Viral Elements — The Chaos Layer', body: 'Clans (DAOs) and Duels create trash-talk rivalries. Viral feeds surface the best memes with buzz multipliers. Live weekly "Unraveling Roasts" — loser cards become collectible Mugshots. Creator Profit Share: 28.8–40% lifetime on-chain turns every user into a revenue node.' },
   'branch-4': { title: '🚀 Immersive Progression — The Player Journey', body: 'Player titles: Gawker → Scandal Sheet → Mad Editor. Acts unlock via collective prediction accuracy. Jackpots, Chaos Events, and Chainlink VRF near-miss mechanics deliver variable reward dopamine hits. Animated story branches visualize outcomes as they resolve.' },
-  'branch-5': { title: '💰 Tokenomics & Tech Stack — The Economic Engine', body: '$MADx: 888.8M total supply; 224.6M sale supply (minted on purchase). Deflationary: 10% fee buyback/burn + Evolution burns + 0.15–0.50% transfer burn. APY: 8% (Common) → 68% (Golden Hand). StakingAbsorption: 82–85%. Chains: Arbitrum Nova (gameplay) + Arbitrum One (vaults) + Base L2 + HyperEVM (AI agents). DeFi: Uniswap, Aave, Lido yield funds MAD Shield. Q2 2026 TGE → Q4 2026 Mobile.' }
+  'branch-5': { title: '💰 Tokenomics & Tech Stack — The Economic Engine', body: '$MADx: 888.8M total supply; 224.6M sale supply (minted on purchase). Deflationary: 10% fee buyback/burn + Evolution burns + 0.15–0.50% transfer burn. Base APY 8.8% → 38.8% by stake tier, times (1 + clout/200), 77.6% effective at most. StakingAbsorption: 82–85%. Chains: Arbitrum Nova 42170 (launch and gameplay) + Arbitrum One 42161 (Shield vaults, liquidity, $MADx) + HyperEVM (secondary venue); Base L2 is not primary. DeFi: Uniswap, Aave integrations; MAD Shield is premium-funded (design). Q2 2026 TGE → Q4 2026 Mobile.' }
 };
 var mmapActive = null;
 function mmapToggle(el, branchId) {
@@ -6949,7 +6920,7 @@ document.querySelectorAll('.nav-cta, .btn-primary, .btn-outline').forEach(functi
   <div class="container">
     <div class="section-label">Scandal Pack Pricing Engine</div>
     <h2 class="section-title">Dutch Auction <span>Pack Mechanics</span></h2>
-    <p class="section-subtitle">8-tier Dutch-auction bonding curve — Scandal Packs open at $8.88 and rise with demand, gradual through the first five tiers to $95.00, then convex to a $296 conviction cap. FOMO-optimized. Anti-snipe protected. 888.89M $MADx deflationary burn loop.</p>
+    <p class="section-subtitle">8-tier Dutch-auction bonding curve — Scandal Packs open at $8.88 and rise with demand, gradual through the first five tiers to $95.00, then convex to a $296 conviction cap. FOMO-optimized. Anti-snipe protected. 888.8M $MADx deflationary burn loop.</p>
 
     <div class="dutch-visual ip-shield animate-in d1">
       <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:var(--gap-xl);align-items:center">
@@ -7047,7 +7018,7 @@ document.querySelectorAll('.nav-cta, .btn-primary, .btn-outline').forEach(functi
     <!-- Tournament Entry Tiers (8 tiers) -->
     <div style="margin-top:var(--gap-2xl)">
       <div class="section-label" style="margin-bottom:var(--gap-md)">8 Tournament Entry Tiers — The 8's Formula</div>
-      <p style="color:var(--text-secondary);font-size:.88rem;margin-bottom:var(--gap-xl);line-height:1.7">Tier entry fees themed on 8's motif. Rake: 1.88% per pool. Distribution: 25% burned · 50% treasury · 25% staking rewards. Prize: Fibonacci-weighted top-10 payout.</p>
+      <p style="color:var(--text-secondary);font-size:.88rem;margin-bottom:var(--gap-xl);line-height:1.7">Tier entry fees themed on 8's motif. Rake: 1.88% per pool; the split of the platform side is under review. Prize: Fibonacci-weighted top-10 payout.</p>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap-md);" class="ip-shield">
         <div class="glass" style="padding:var(--gap-md);text-align:center;border-color:rgba(57,255,20,.15)">
           <div style="font-size:1.4rem;margin-bottom:6px">🍼</div>
@@ -7099,7 +7070,7 @@ document.querySelectorAll('.nav-cta, .btn-primary, .btn-outline').forEach(functi
         </div>
       </div>
       <div style="margin-top:var(--gap-md);font-family:var(--font-mono);font-size:.62rem;color:var(--text-muted);line-height:1.8">
-        Rake formula: rake = (poolAmount × 488) / 10000 · Prize: Fibonacci-weighted · 1st: 40% · 2nd: 20% · 3rd: 12% · 4th–5th: 5% ea · 6th–10th: 2% ea · Remainder: Insurance pool
+        Rake formula: rake = (poolAmount × 188) / 10000 · Prize: Fibonacci-weighted · 1st: 40% · 2nd: 20% · 3rd: 12% · 4th–5th: 5% ea · 6th–10th: 2% ea · Remainder: Insurance pool
       </div>
     </div>
   </div>
@@ -7199,7 +7170,7 @@ document.querySelectorAll('.nav-cta, .btn-primary, .btn-outline').forEach(functi
         <div class="glass" style="padding:var(--gap-lg)">
           <div style="font-family:var(--font-heading);font-size:.75rem;color:var(--neon-green);margin-bottom:8px">ENTRY REQUIREMENTS</div>
           <div style="font-family:var(--font-mono);font-size:.68rem;color:var(--text-secondary);line-height:1.8">
-            Baby Yoda → Degen: Open<br>Daily → Grinder: Silver+<br>Whale Hunt: Gold+ Staker<br>Degen Lord: Diamond+<br>Mega Balls: Obsidian+<br>Score submit: SCORER_ROLE
+            Baby Yoda → Degen: Open<br>Daily → Grinder: Silver+<br>Whale Hunt: Gold+ Staker<br>Degen Lord: Gold+ (gate under review)<br>Mega Balls: MAD Tier (gate under review)<br>Score submit: SCORER_ROLE
           </div>
         </div>
       </div>
@@ -7508,9 +7479,7 @@ document.querySelectorAll('.nav-cta, .btn-primary, .btn-outline').forEach(functi
           <div style="font-family:var(--font-heading);font-size:.8rem;color:var(--neon-cyan);margin-bottom:var(--gap-md)">💹 TOKEN FLYWHEEL</div>
           <div style="font-family:var(--font-mono);font-size:.72rem;line-height:2;color:var(--text-secondary)">
             Platform Volume → 1.88% Rake collected<br>
-            → 25% of Rake <span style="color:var(--brand-crimson)">BURNED</span> from 888.89M supply<br>
-            → 50% of Rake → Treasury<br>
-            → 25% of Rake → Staking Rewards pool<br>
+            → Creator takes 28.8% → 40% of the gross fee on creator-made markets<br> → Community takes 28.8% of the platform net; protocol keeps the rest<br> → Burn, treasury and staking-reward shares of the platform side: under review<br>
             → Reduced supply → $MADx price appreciation<br>
             → Better APY → More staking → More liquidity<br>
             → More player conviction → More volume → 🔁
@@ -7644,7 +7613,7 @@ document.querySelectorAll('.nav-cta, .btn-primary, .btn-outline').forEach(functi
         <div class="perk-item animate-in d2">
           <span class="perk-icon">💎</span>
           <div class="perk-title">Pre-TGE $MADx</div>
-          <div class="perk-desc">Seed-round $MADx allocation at pre-public pricing. 6-month cliff, 24-month linear vest. 12% of total 888.89M supply.</div>
+          <div class="perk-desc">Seed-round $MADx allocation at pre-public pricing. 6-month cliff, 24-month linear vest. 10% of total 888.8M supply (design allocation).</div>
         </div>
         <div class="perk-item animate-in d3">
           <span class="perk-icon">🎩</span>
