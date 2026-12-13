@@ -244,6 +244,19 @@ output { color: var(--gold-hi); font-family: var(--mono); }
 .vid { margin: 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #000; }
 .vid img, .vid video { display: block; width: 100%; height: auto; }
 .hat { margin-top: 18px; filter: drop-shadow(0 10px 24px rgba(255, 61, 166, 0.35)); }
+/* The MADHAT'r caricatures, shared with the getmadg.com landing page */
+.cast { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: clamp(14px, 3vw, 36px); align-items: center; margin-top: clamp(40px, 6vw, 72px); }
+.cast-fig { margin: 0; }
+.cast-frame { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #000; transition: transform 0.45s cubic-bezier(.2,.7,.2,1), box-shadow 0.45s ease; }
+.cast-frame img { display: block; width: 100%; height: auto; }
+.cast-gold { padding: 4px; border: 0; background: linear-gradient(100deg, #f6d378 0%, #d69d41 25%, #a86821 50%, #f6d378 75%, #794816 100%); }
+.cast-gold img { border-radius: 14px; }
+.cast-l .cast-frame { transform: rotate(-4deg); }
+.cast-r .cast-frame { transform: rotate(3deg); }
+.cast-fig:hover .cast-frame { transform: translateY(-6px) rotate(0deg) scale(1.02); box-shadow: 0 26px 60px rgba(245, 36, 42, 0.22); }
+.cast-fig figcaption { margin-top: 12px; text-align: center; font: 600 0.82rem var(--mono); color: var(--muted); }
+@media (max-width: 760px) { .cast { grid-template-columns: 1fr 1fr; } .cast-m { grid-column: 1 / -1; grid-row: 1; max-width: 380px; justify-self: center; } }
+@media (prefers-reduced-motion: reduce) { .cast-frame { transition: none; } .cast-fig:hover .cast-frame { transform: none; } .cast-l .cast-frame, .cast-r .cast-frame { transform: none; } }
 
 /* ---- live mesh ---- */
 .mesh-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
