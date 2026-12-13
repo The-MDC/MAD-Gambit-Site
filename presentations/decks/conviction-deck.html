@@ -159,7 +159,7 @@
 
 <div id="app">
   <div class="chrome">
-    <div class="ticker"><span>MΛĐ GAMBIT · PREDICTION · CONVICTION · AFFLICTION  ·  RAKE 1.88% FEE_BPS 188  ·  CREATOR LADDER 28.8 → 40% · 60% CREATORVIP · SHIELD STOP-LOSS 28.8 → 40% MAX  ·  COMMUNITY+DAO 28.8% OF PLATFORM NET  ·  SHIELD 2–4% BAND  ·  GARCH σ 0.09–0.68  ·  $MADx 888.8M total · 224.6M sale supply  ·  EIGHT MARKET TYPES · SIX CONTINUOUS FAMILIES  ·  NEW MEXICO LLC · FILED MARCH 2026  ·  MODELLED GROSS FEES Y1 $0.46M → Y4 $16.46M (RANGE $1.83M–$100.66M) · MODELLED, NOT A FORECAST  ·  THE CODE IS THE AUTHORITY  ·  </span></div>
+    <div class="ticker"><span>MΛĐ GAMBIT · PREDICTION · CONVICTION · AFFLICTION  ·  RAKE 1.88% FEE_BPS 188  ·  CREATOR LADDER 28.8 → 40% · 60% CREATORVIP · SHIELD STOP-LOSS 28.8 → 40% MAX  ·  COMMUNITY+DAO 28.8% OF PLATFORM NET  ·  SHIELD 2–4% BAND  ·  GARCH σ [σ_min, σ_max]  ·  $MADx 888.8M total · 224.6M sale supply  ·  EIGHT MARKET TYPES · SIX CONTINUOUS FAMILIES  ·  NEW MEXICO LLC · FILED MARCH 2026  ·  MODELLED GROSS FEES Y1 $0.46M → Y4 $16.46M (RANGE $1.83M–$100.66M) · MODELLED, NOT A FORECAST  ·  THE CODE IS THE AUTHORITY  ·  </span></div>
     <div class="bar">
       <div class="mark">MΛĐ Gambit</div>
       <div class="state">Pitch state · <span id="audLabel">General</span></div>
@@ -311,16 +311,16 @@
       <h1>The economics are <em>enforced in the contract</em>, built on sound mathematics &mdash; not asserted simply in a deck.</h1>
       <div class="grid g2">
         <div class="thin"><div class="card"><div class="n">§2 · Conviction — Cobb-Douglas</div>
-          <div class="eq" style="font-size:11.2px">M = t^1.35 · c^0.75 · d^1.45 · ψ^1.15
-    · (1+π^0.9) · m_meme · satire
+          <div class="eq" style="font-size:11.2px">M = t^a · c^b · d^c · ψ^d
+    · (1+π^e) · m_meme · satire
     · liar · garch_amp</div>
           <p style="margin-top:9px">How much a position <b>means</b>, not how large it is. Exponents fixed by canon; proprietary coefficients stay server-side. <span class="ev impl">Implemented</span></p></div></div>
         <div class="thin"><div class="card"><div class="n">§2 · Volatility — GARCH(1,1)</div>
           <div class="eq" style="font-size:11.2px">σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁
-ω 0.0001 · α 0.05 · β 0.90
-soft bound 0.09 ≤ σ ≤ 0.68
-garch_amp = 1 + 0.8σ</div>
-          <p style="margin-top:9px"><b>The bound is the IP.</b> σ is bounded softly inside 0.09–0.68, with no hard edge. Below the floor a market is inert; above the ceiling it is a casino. Conviction gets amplified, never detonated. <span class="ev impl">Implemented</span></p></div></div>
+ω > 0 · α, β ≥ 0 · α + β < 1
+soft bound σ_min ≤ σ ≤ σ_max
+garch_amp = 1 + κσ</div>
+          <p style="margin-top:9px"><b>The bound is the IP.</b> σ is bounded softly inside [σ_min, σ_max], with no hard edge. Below the floor a market is inert; above the ceiling it is a casino. Conviction gets amplified, never detonated. <span class="ev impl">Implemented</span></p></div></div>
         <div class="thin"><div class="card"><div class="n">§2 · Market maker — DL-LMSR</div>
           <div class="eq" style="font-size:11.2px">C(q) = b·ln Σ e^(qᵢ/b)
 P(i) = e^(qᵢ/b) / Σ e^(qⱼ/b)</div>
@@ -758,7 +758,7 @@ supply     0      (nothing minted)</div>
           <tr><td class="num">32</td><td class="was">Three perpetual families</td><td class="now"><b style="color:#2fd98a">Four</b> — Open-Market Perpetual added. Gate, leg length and enum treatment pending</td><td>Founder update · 4 Sep 2026</td></tr>
                   <tr><td class="num">33</td><td class="was">Creator share a flat 40%; platform a flat 60% split 35/25/10/30</td><td class="now"><b>CREATOR_LADDER</b> &mdash; creator 28.8% default / 40% at 12 markets, of the gross fee, on creator-made markets only; 60% at CR8TR &middot; Ultra VIP is a VIP profit share for 4,888 seats. Community+DAO takes 28.8% of platform net, after the creator cut. Per 10,000 volume at the 40% rung: gross 188.00 · creator 75.20 · platform net 112.80 · community 32.4864 · protocol 80.3136</td><td>Founder canon &middot; Engine Room §13 items 08 and 11</td></tr>
           <tr><td class="num">34</td><td class="was">28.8% of gross, held flat at $5.41 (CREATOR_LADDER table and <code>#splitFee</code>)</td><td class="now"><b>Settled 2026-08-27: platform net.</b> Community takes 28.8% of platform net, after the creator cut — never of gross, so it is not flat across rungs. The $5.41-flat reading is retired. The 35/25/10/30 platform allocation is an open founder decision (item 12)</td><td>Engine Room §13 item 08 &middot; founder ruling 2026-08-27</td></tr>
-          <tr><td class="num">35</td><td class="was">GARCH &sigma; described as living across 0.09&ndash;0.68</td><td class="now">Unconditional &sigma; from (&omega; .0001, &alpha; .05, &beta; .90) is <b>0.0447</b> &mdash; below the floor. The bound&rsquo;s floor is <b>binding at rest</b> (a soft bound, no hard edge); &sigma; sits at about 0.09 absent shocks and garch_amp only spans 1.072&ndash;1.544</td><td>Derived &middot; &omega;/(1&minus;&alpha;&minus;&beta;)</td></tr>
+          <tr><td class="num">35</td><td class="was">GARCH &sigma; described as living across [σ_min, σ_max]</td><td class="now">Unconditional &sigma; from (&omega;, &alpha;, &beta;) sits <b>below the floor</b>. The bound&rsquo;s floor is <b>binding at rest</b> (a soft bound, no hard edge); &sigma; sits at the floor absent shocks and garch_amp spans a bounded range</td><td>Derived &middot; &omega;/(1&minus;&alpha;&minus;&beta;)</td></tr>
           <tr><td class="num">36</td><td class="was">Shield recovery 28.8% / 40% shielded / <b>60% Whale</b></td><td class="now"><b>28.8% standard rising to a 40% MAXIMUM stop-loss</b> &mdash; caps 28.8 / 32.8 / 36.8 / 40 by stake tier. There is no 60% Shield tier in canon: the 60% rung is engine-only and not canon</td><td>Engine Room §13 item 10 &middot; Founder canon &middot; 4 Sep 2026</td></tr>
           <tr><td class="num">37</td><td class="was">Creator 60% as a traction rung anyone reaches</td><td class="now">Creator ladder is <b>28.8% &rarr; 40% standard maximum</b>, of the gross fee. 60% is <b>offered</b> to ultra-exclusive CreatorVIPs &mdash; a VIP profit share for 4,888 seats, invitation not entitlement</td><td>Engine Room §13 item 11 &middot; Founder canon &middot; 4 Sep 2026</td></tr>
           <tr><td class="num">38</td><td class="was">&sect;12b brand-move and ad-revenue-loss projections listed as roadmap</td><td class="now"><b>Retired at the surface.</b> Both require a named entity; the statement-only rule forbids one. Internal telemetry or category-level index only &mdash; never against a named company or person</td><td>Founder canon &middot; 4 Sep 2026</td></tr>
@@ -803,11 +803,11 @@ supply     0      (nothing minted)</div>
       <div class="kicker"><span>Appendix C · from the Engine Room (single maths source)</span><span>Maths</span></div>
       <h1>The raw maths, <em>one source</em>.</h1>
       <h2>§2 · Conviction &amp; continuous markets</h2>
-      <div class="eq"><b>MADConv</b>       M = t^1.35 · c^0.75 · d^1.45 · ψ^1.15 · (1+π^0.9) · m_meme · satire · liar · garch_amp
+      <div class="eq"><b>MADConv</b>       M = t^a · c^b · d^c · ψ^d · (1+π^e) · m_meme · satire · liar · garch_amp
                   gambit-game-math.ts#calculateConviction · safe wrapper #calculateConvictionSafe
 
-<b>GARCH(1,1)</b>    σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁          garch_amp = 1 + 0.8σ
-                  ω 0.0001 · α 0.05 · β 0.90 · softly bounded 0.09 ≤ σ ≤ 0.68 · #garchUpdate
+<b>GARCH(1,1)</b>    σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁          garch_amp = 1 + κσ
+                  ω > 0 · α, β ≥ 0 · α + β < 1 · softly bounded σ_min ≤ σ ≤ σ_max · #garchUpdate
 
 <b>DL-LMSR</b>       C(q) = b·ln Σ e^(qᵢ/b)               P(i) = e^(qᵢ/b) / Σ e^(qⱼ/b)
                   #calculateDLLMSRCost · #calculateDLLMSRPrice · b via #calculateVolumeScalingAlpha
@@ -815,12 +815,12 @@ supply     0      (nothing minted)</div>
 <b>Kelly</b>         f* = (p·(b+1) − 1) / b               half-Kelly default, scale 0.5
                   #kellyFraction · cap #calculateDeltaLimit(multiplier, convictionStake)</div>
       <h2>§3–§5 · Liar meter, Bayesian layer, Shield</h2>
-      <div class="eq"><b>LieScore</b>      Σ wᵢ·(LinguisticDeception .35, ContextualContradiction .30, SentimentShift .20, VocalAnomaly .15)
+      <div class="eq"><b>LieScore</b>      Σ wᵢ·(LinguisticDeception, ContextualContradiction, SentimentShift, VocalAnomaly)
 <b>LieImpact</b>     LieScore × EconMult × ψ_agg × VolAmp
-<b>Perp trigger</b>  P = 1 − exp(−0.25 · matches · themeWeight · (1+velocity))          bounded 0..1
-                  emotion weights: shame 1.8 · anger 1.4 · disgust 1.3 · fear 1.2 · sadness 1.0 · joy −0.5
+<b>Perp trigger</b>  P = 1 − exp(−k · matches · themeWeight · (1+velocity))          bounded 0..1
+                  emotion weights: shame > anger > disgust > fear > sadness > 0 > joy
 
-<b>Hybrid</b>        madconvHybridUpdate = M^0.85 · (1 + β·bayes)
+<b>Hybrid</b>        madconvHybridUpdate = M^γ · (1 + β·bayes)
                   propagateTree (depth 64) · voiEstimate · computeEdge · shouldAct · brierScore / logScore
 
 <b>Shield</b>        Premium = Stake × P(win) × √Volatility × SafetyMargin      clamped 2–4%
@@ -833,12 +833,12 @@ supply     0      (nothing minted)</div>
 
 <b>Yield</b>         yield = baseTierAPY × (1 + clout / 200)      clout 0–200 · APY cap 68%
 <b>Governance</b>    quadraticMatch = (Σ √cᵢ)²   ·   voting power = √stake, cap 24×
-                  Threshold = baseThreshold · (1 + governanceWeight / 200)
+                  Threshold = baseThreshold · (1 + governanceWeight / G)
 <b>Temporal</b>      phase = ((t − 313,459,200,000) mod 2,551,442,877) / 2,551,442,877
-                  illumination = (1 − cos 2π·phase) / 2   ·   multiplier = 1 + 0.15 · illumination</div>
+                  illumination = (1 − cos 2π·phase) / 2   ·   multiplier = 1 + k · illumination</div>
       <h2>§12b · spec only — not in code</h2>
-      <div class="eq" style="color:#9aa3bd;border-color:rgba(154,163,189,.4);background:rgba(154,163,189,.05)">ProjectedStockMove_t = LieScore · σ_t · k_category            k ≈ 0.019   ← RETIRED AT SURFACE
-AdRevenueLoss_t      = LieScore · σ_t · 0.9  ($M)             conf 58 + LieScore·0.32  ← RETIRED AT SURFACE
+      <div class="eq" style="color:#9aa3bd;border-color:rgba(154,163,189,.4);background:rgba(154,163,189,.05)">ProjectedStockMove_t = LieScore · σ_t · k_category            k > 0   ← RETIRED AT SURFACE
+AdRevenueLoss_t      = LieScore · σ_t · k₂ ($M)            conf a + b·LieScore  ← RETIRED AT SURFACE
 
     Both require a named entity to mean anything. Under the statement-only disclosure rule they
     cannot be published. Keep as internal risk telemetry, or recast at CATEGORY level — k_category
@@ -863,8 +863,8 @@ approximations — #viralityIndex, #attentionDecay, #temporalDecay, #stochasticD
           <tr><td class="num">V1</td><td class="now">Creator ladder residuals</td><td class="mono">gross − creator − community</td><td><span class="ev fix">Superseded</span> Settled 2026-08-27: creator is 28.8% → 40% of gross; community is 28.8% of platform net, after the creator cut. The published table&rsquo;s gross base for the creator share is correct. Per 10,000 at the 40% rung: creator 75.20 · community 32.4864 · protocol 80.3136</td></tr>
           <tr><td class="num">V2</td><td class="now">Community+DAO constant across rungs</td><td class="mono">28.8% &times; platform net</td><td><span class="ev fix">Superseded</span> Community+DAO is 28.8% of platform net, not of gross, so it is not constant across rungs (32.4864 per 10,000 at the 40% rung). The $5.41-flat reading is retired</td></tr>
           <tr><td class="num">V3</td><td class="now">GARCH stationarity</td><td class="mono">&alpha;+&beta; = 0.95 &lt; 1</td><td><span class="ev val">Verified</span> stationary and well-formed</td></tr>
-          <tr><td class="num">V4</td><td class="now">GARCH resting volatility</td><td class="mono">&sigma; = &radic;(&omega;/(1&minus;&alpha;&minus;&beta;))</td><td><span class="ev block">Finding</span> &sigma; = <b>0.0447</b>, below the 0.09 floor. The floor binds at rest &mdash; &sigma; only leaves it on a shock</td></tr>
-          <tr><td class="num">V5</td><td class="now">garch_amp effective range</td><td class="mono">1 + 0.8&sigma; over the bound</td><td><span class="ev val">Verified</span> 1.072 &rarr; 1.544. A 44% swing, not the 6&times; the equation suggests at first glance</td></tr>
+          <tr><td class="num">V4</td><td class="now">GARCH resting volatility</td><td class="mono">&sigma; = &radic;(&omega;/(1&minus;&alpha;&minus;&beta;))</td><td><span class="ev block">Finding</span> Resting &sigma; sits <b>below the floor</b>. The floor binds at rest &mdash; &sigma; only leaves it on a shock</td></tr>
+          <tr><td class="num">V5</td><td class="now">garch_amp effective range</td><td class="mono">1 + &kappa;&sigma; over the bound</td><td><span class="ev val">Verified</span> Bounded swing, far narrower than the equation suggests at first glance</td></tr>
           <tr><td class="num">V6</td><td class="now">Kelly formula</td><td class="mono">f* = (p(b+1)&minus;1)/b</td><td><span class="ev val">Verified</span> algebraically identical to (bp&minus;q)/b. Correct</td></tr>
           <tr><td class="num">V7</td><td class="now">Perp trigger saturation</td><td class="mono">P at matches 1..20</td><td><span class="ev val">Verified</span> 0.221 / 0.394 / 0.632 / <b>0.865 @ 8</b> / 0.950 @ 12. "Past eight, more coverage buys almost nothing" holds &mdash; 8&rarr;12 adds 8.5pp</td></tr>
           <tr><td class="num">V8</td><td class="now">Lunar cycle constant</td><td class="mono">2,551,442,877 ms &rarr; days</td><td><span class="ev val">Verified</span> 29.530588854 d vs true synodic 29.530588853. Correct to 9dp</td></tr>
