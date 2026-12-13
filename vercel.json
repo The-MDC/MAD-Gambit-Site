@@ -3,7 +3,10 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/site", "destination": "/", "permanent": false },
-    { "source": "/decks/:path*", "destination": "/presentations/decks/:path*", "permanent": false }
+    { "source": "/decks/:path*", "destination": "/presentations/decks/:path*", "permanent": false },
+    { "source": "/", "has": [{ "type": "host", "value": "getmadg.com" }], "destination": "/landing", "permanent": false },
+    { "source": "/", "has": [{ "type": "host", "value": "www.getmadg.com" }], "destination": "https://getmadg.com/landing", "permanent": false },
+    { "source": "/presentations/:path*", "has": [{ "type": "host", "value": "getmadg.com" }], "destination": "https://madg.fun/presentations/:path*", "permanent": false }
   ],
   "headers": [
     {
@@ -11,8 +14,17 @@
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "missing": [
+        { "type": "host", "value": "getmadg.com" },
+        { "type": "host", "value": "www.getmadg.com" }
+      ],
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     }
   ]
