@@ -96,6 +96,23 @@
     }
   }
 
+  /* ── Card tilt and holo sheen: fine pointers only, never under reduced motion ── */
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tilt]"), function (f) {
+    f.addEventListener("pointermove", function (e) {
+      if (reduce.matches || !fine.matches) return;
+      var r = f.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      f.style.setProperty("--ry", ((px - 0.5) * 14).toFixed(2) + "deg");
+      f.style.setProperty("--rx", ((0.5 - py) * 12).toFixed(2) + "deg");
+      f.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+      f.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+      f.classList.add("is-tilting");
+    });
+    f.addEventListener("pointerleave", function () {
+      f.style.removeProperty("--rx"); f.style.removeProperty("--ry"); f.classList.remove("is-tilting");
+    });
+  });
+
   /* ── Parallax ── */
   var depthEls = Array.prototype.slice.call(document.querySelectorAll("[data-depth]"));
   var driftEls = Array.prototype.slice.call(document.querySelectorAll("[data-drift]"));
