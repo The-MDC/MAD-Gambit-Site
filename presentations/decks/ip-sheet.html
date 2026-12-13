@@ -170,7 +170,7 @@
     <div><div class="v">1.88%</div><div class="k">Flat rake · ALL<br>surfaces · FEE_BPS 188</div></div>
     <div><div class="v c">28.8&rarr;40%</div><div class="k">Creator ladder OF GROSS<br>60% CreatorVIP: 4,888 VIP seats only</div></div>
     <div><div class="v p">8 / 6</div><div class="k">Market types /<br>continuous families</div></div>
-    <div><div class="v">0.09–0.68</div><div class="k">GARCH σ bound (soft)<br>arousal governor</div></div>
+    <div><div class="v">[σ_min, σ_max]</div><div class="k">GARCH σ bound (soft)<br>arousal governor</div></div>
     <div><div class="v c">888.8M</div><div class="k">$MADx total supply<br>224.6M sale supply</div></div>
   </div>
 
@@ -182,9 +182,9 @@
     <div class="f"><div class="t">04 · A decision layer that can decline to trade</div><div class="d"><code>propagateTree → voiEstimate → shouldAct</code>. Kelly is never called on a branch the tree has not cleared. <b>The only layer in the stack whose output is a verb</b> — and the least copyable thing in it.</div></div>
     <div class="f"><div class="t">05 · Loss mitigation priced off the book</div><div class="d">Shield premium is a function of P(win) and √volatility, not a flat rate — <b>the price of protection moves with the market it protects.</b> Opt-in, fee-funded, capped recovery. Never insurance.</div></div>
     <div class="f"><div class="t">06 · Deterministic, auditable classification</div><div class="d">No ML in the taxonomy. A priority cascade where the first matching rule wins, so <b>every split is a sentence a user can read</b> — which is what legible odds require and what a black box cannot give.</div></div>
-    <div class="f"><div class="t">07 · Emotion-weighted origination</div><div class="d">Scandal velocity weights shame 1.8, anger 1.4, disgust 1.3, fear 1.2, sadness 1.0, <b>joy −0.5</b>. A happy story is a bad perpetual. Markets are opened by a signal, not by hand.</div></div>
+    <div class="f"><div class="t">07 · Emotion-weighted origination</div><div class="d">Scandal velocity weights shame, anger, disgust, fear and sadness up, <b>joy down</b>. A happy story is a bad perpetual. Markets are opened by a signal, not by hand.</div></div>
     <div class="f"><div class="t">08 · A loss you choose to keep</div><div class="d">Wear and <b>Affliction</b> evolution give a losing position a permanent artefact with a visible history. The one mechanism that turns a loss into an object rather than an exit — and the one the Sotheby's-style consignment track monetises. Named deliberately: it is also the product's sharpest ethical edge.</div></div>
-    <div class="f"><div class="t">09 · Exposure capped by design, not by policy</div><div class="d">σ ceiling 0.68 and half-Kelly with a δ-limit cap exposure <b>below what a rational bettor would stake.</b> Stated as a product decision, so future work moves those numbers down.</div></div>
+    <div class="f"><div class="t">09 · Exposure capped by design, not by policy</div><div class="d">σ ceiling and half-Kelly with a δ-limit cap exposure <b>below what a rational bettor would stake.</b> Stated as a product decision, so future work moves those numbers down.</div></div>
   </div>
 
   <h2>Platform IP register <i>state · evidence · where it lives</i></h2>
@@ -193,9 +193,9 @@
     <tbody>
       <tr><td class="nm">MADConv</td><td>Cobb-Douglas conviction engine — tenure, capital, depth, psych, odds, meme, satire, liar and volatility amplification compose into one score</td><td class="mn">gambit-game-math.ts<br>#calculateConviction</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">DL-LMSR maker</td><td>Continuous market making; liquidity <code>b</code> scales with volume. Half-Kelly sizing with position cap and δ-limit. Runs in the private beta on play credits; mainnet with the DAO phase</td><td class="mn">#calculateDLLMSRCost<br>#calculateDLLMSRPrice</td><td><span class="ev im">Implemented</span> <span class="ev dm">Beta</span> <span class="ev cn">Planned: DAO phase</span></td></tr>
-      <tr><td class="nm">GARCH governor</td><td>Volatility with σ bounded softly inside 0.09–0.68, with no hard edge to trade. The bound is the IP: conviction is amplified, never detonated</td><td class="mn">#garchUpdate · eGARCH<br>and cGARCH extensions</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">GARCH governor</td><td>Volatility with σ bounded softly inside [σ_min, σ_max], with no hard edge to trade. The bound is the IP: conviction is amplified, never detonated</td><td class="mn">#garchUpdate · eGARCH<br>and cGARCH extensions</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Bayesian layer</td><td>Log-odds beliefs, value-of-information per branch, edge, shouldAct, Brier and log scoring. Depth-bounded 64 (a gas ceiling, not a statistical one)</td><td class="mn">bayesian-conviction.ts<br>#propagateTree</td><td><span class="ev im">Implemented</span></td></tr>
-      <tr><td class="nm">Z-Liar Meter</td><td>LieScore from four weighted signals — linguistic deception .35, contextual contradiction .30, sentiment shift .20, vocal anomaly .15. Carries between legs as LieImpact</td><td class="mn">#zLiarMeter</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Z-Liar Meter</td><td>LieScore from four weighted signals — linguistic deception, contextual contradiction, sentiment shift and vocal anomaly. Carries between legs as LieImpact</td><td class="mn">#zLiarMeter</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Perp trigger</td><td>Prices the probability a storyline has no clean terminal date, from GDELT match count, theme weight and emotion-weighted scandal velocity</td><td class="mn">gdelt.ts · sentiment.ts<br>VADER lexicon, not a transformer</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Open-Market Perp</td><td>Fourth perpetual family. Shares the gdelt trigger, DL-LMSR maker, Shield, optimistic oracle and roll mechanic &mdash; gate, leg length and enum treatment pending</td><td class="mn">In design</td><td><span class="ev vl" style="color:#2fd98a;border-color:rgba(47,217,138,.5);background:rgba(47,217,138,.1)">New</span></td></tr>
       <tr><td class="nm">Market classifier</td><td>Deterministic cascade into eight types: progression · saga · zliar · perp · gossipcop · faces · zeitgeist · epiphany. Writes the market title and resolution criteria</td><td class="mn">market-classifier.ts</td><td><span class="ev im">Implemented</span></td></tr>
@@ -209,7 +209,7 @@
       <tr><td class="nm">Card staking</td><td><code>yield = baseTierAPY × (1 + clout/200)</code> — clout 0–200, multiplier 1.00×–2.00×, base APY 8.8% to 38.8% by tier (77.6% at full clout). Rewards from a separately funded reserve; a stake never funds another's</td><td class="mn">#calculateStakingYield · MADStaking.sol mirrors the ladder on-chain</td><td><span class="ev im">TS only</span></td></tr>
       <tr><td class="nm">Staking ladder</td><td>Four stake-amount conviction tiers (the eights ladder, Bronze 8.8% to MAD Tier 38.8%), clout multiplier 1 + clout/200. Rewards from a separately-funded reserve</td><td class="mn">#calculateStakingYield</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Governance</td><td>Quadratic funding (Σ√cᵢ)²; voting power √stake capped 24×; futarchy pools execute above 80% pass probability sustained 24h. The rake and creator share are never on the board. Built and tested as maths; ships live with the DAO phase</td><td class="mn">mpp-math.ts<br>#calculateGovernanceThreshold</td><td><span class="ev im">Maths</span> <span class="ev cn">Planned: DAO phase</span></td></tr>
-      <tr><td class="nm">Temporal layer</td><td>Lunar-phase multiplier (0–15% lunacy tilt on the thematic layer only, never the fee or the Shield); φ-weighted shield ratio; EigenTrust across the graph</td><td class="mn">#getLunarPhaseMultiplier<br>#assignTrustScore</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Temporal layer</td><td>Lunar-phase multiplier (a small lunacy tilt on the thematic layer only, never the fee or the Shield); φ-weighted shield ratio; EigenTrust across the graph</td><td class="mn">#getLunarPhaseMultiplier<br>#assignTrustScore</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Triple-Threat Oracle</td><td>Proposed settlement for subjective markets — social scan, staked delegate vote, creator veto under slashing</td><td class="mn">Specification only</td><td><span class="ev cn">Conceptual</span></td></tr>
       <tr><td class="nm">Statement-only disclosure</td><td>The Z-Liar Meter prices <b>the claim, never the claimant</b> — no name, handle, photo or identifying descriptor anywhere &mdash; market, resolution record or settlement event &mdash; even where the speaker is known. Corroboration is stored as a source pointer plus a content hash</td><td class="mn">Policy · enforcement test not yet in market-classifier.ts</td><td><span class="ev vl">Canon</span></td></tr>
       <tr><td class="nm">Virality &amp; decay</td><td>Virality ODE and effective-time integral — ship as discrete approximations; the closed forms are unimplemented</td><td class="mn">#viralityIndex · #attentionDecay</td><td><span class="ev cn">Spec only</span></td></tr>
@@ -265,16 +265,16 @@
   <div class="sheetno">Sheet 2 of 2 — the proof</div>
 
   <h2>The engine in five equations <i>plain English beneath each</i></h2>
-  <div class="eq"><b>Conviction</b>   M = t^1.35 · c^0.75 · d^1.45 · ψ^1.15 · (1+π^0.9) · m_meme · satire · liar · garch_amp
+  <div class="eq"><b>Conviction</b>   M = t^a · c^b · d^c · ψ^d · (1+π^e) · m_meme · satire · liar · garch_amp
              How much a position means, not how large it is. Exponents fixed by canon; coefficients server-side.
 
-<b>Volatility</b>   σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁      ω 0.0001 · α 0.05 · β 0.90 · soft bound 0.09 ≤ σ ≤ 0.68
+<b>Volatility</b>   σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁      ω > 0 · α, β ≥ 0 · α + β < 1 · soft bound σ_min ≤ σ ≤ σ_max
              Today's turbulence from yesterday's. The soft bound keeps a market interesting without becoming a casino.
 
 <b>Price</b>        C(q) = b·ln Σ e^(qᵢ/b)      P(i) = e^(qᵢ/b) / Σ e^(qⱼ/b)
              A continuous book. Buying moves the price along a curve instead of matching an order.
 
-<b>Trigger</b>      P = 1 − e^(−0.25 · matches · themeWeight · (1+velocity))     joy weighted −0.5
+<b>Trigger</b>      P = 1 − e^(−k · matches · themeWeight · (1+velocity))     joy weighted negative
              The odds a story never ends. Above the gate it opens as a perpetual, not a binary.
 
 <b>Protection</b>   Premium = Stake × P(win) × √Volatility × SafetyMargin        clamped 2–4%
@@ -338,9 +338,9 @@
   <div class="two" style="margin-bottom:4px">
     <ul class="t">
       <li><b>Ladder residuals</b> reconcile to the cent at all four tiers ✓ — protocol keeps 42.4 / 31.2 / 11.2 / 71.2%</li>
-      <li><b>GARCH</b> stationary, α+β = 0.95 ✓ — but unconditional σ = <b>0.0447</b>, below the 0.09 floor: the bound is soft, with no hard edge, and applies at rest</li>
-      <li><b>garch_amp</b> effective range 1.072–1.544, a 44% swing ✓</li>
-      <li><b>Perp trigger</b> saturates as claimed — P = 0.865 at 8 matches, 0.950 at 12 ✓</li>
+      <li><b>GARCH</b> stationary, α+β < 1 ✓ — but unconditional σ sits <b>below the floor</b>: the bound is soft, with no hard edge, and applies at rest</li>
+      <li><b>garch_amp</b> effective range bounded ✓</li>
+      <li><b>Perp trigger</b> saturates as claimed — P → 1 as matches grow ✓</li>
       <li><b>Lunar</b> cycle 29.530588854 d and epoch 1979-12-08 both exact ✓</li>
     </ul>
     <ul class="t">
