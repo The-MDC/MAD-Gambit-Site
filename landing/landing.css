@@ -29,7 +29,7 @@
   --t-md: 1.4165rem;
   --t-lg: 1.888rem;
   --t-xl: max(2.2rem, min(4.2vw, 3.36rem));
-  --t-2xl: clamp(2.6rem, 6.4vw, 5.6rem);
+  --t-2xl: max(2.6rem, min(6.4vw, 5.6rem));
 
   --gutter: max(1.25rem, min(4vw, 3.5rem));
   --maxw: 1240px;

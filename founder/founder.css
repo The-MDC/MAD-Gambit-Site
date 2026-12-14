@@ -1,0 +1,66 @@
+/* getmadg.com/founder — the founder profile. Builds on /landing/landing.css (tokens, bar, buttons, frame, footer).
+   Old-device notes: no clamp() (max/min only), grid gap rather than flex gap, every image has a JPG/PNG fallback. */
+
+.founder main { padding-top: 64px; }
+
+/* Boardy's year-end cards, full width, first thing on the page */
+.f-boardy { padding: 1.5rem 0 0; }
+.f-boardy__fig { margin: 0; }
+.f-boardy__fig img { width: 100%; height: auto; display: block; }
+.f-boardy__fig figcaption { max-width: var(--maxw); margin: .9rem auto 0; padding: 0 var(--gutter); color: var(--bone-dim); font-size: var(--t-sm); }
+
+/* Hero: photo beside the headline */
+.f-hero { padding: max(3.5rem, min(8vw, 6.5rem)) 0 max(2.5rem, min(5vw, 4rem)); }
+.f-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-gap: max(2rem, min(5vw, 4.5rem)); gap: max(2rem, min(5vw, 4.5rem)); align-items: center; }
+.f-hero__photo .frame { max-width: 460px; -webkit-transform: rotate(-1.5deg); transform: rotate(-1.5deg); }
+.f-title { font-size: var(--t-2xl); font-stretch: 112%; font-variation-settings: "wdth" 112; font-weight: 800; line-height: 1.02; letter-spacing: -.01em; max-width: 14ch; }
+.f-lede { margin: 1.5rem 0 0; font-size: var(--t-md); line-height: 1.45; color: var(--bone); max-width: 36ch; }
+.f-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 0; gap: 0; margin: 2.5rem 0 0; border-top: 2px solid var(--rule); }
+.f-facts div { padding: 1rem .75rem 0 0; }
+.f-facts dt { font-size: var(--t-sm); color: var(--bone-dim); }
+.f-facts dd { margin: .3rem 0 0; font-family: var(--mono); font-size: var(--t-lg); font-weight: 500; color: var(--gold-text); }
+
+/* The profile itself: a readable column */
+.f-profile { max-width: 46rem; padding-top: max(2rem, min(5vw, 4rem)); padding-bottom: max(3rem, min(7vw, 6rem)); }
+.f-h2 { font-size: var(--t-xl); font-weight: 800; margin: 0 0 1.5rem; }
+.f-profile p { font-size: 1.125rem; line-height: 1.75; color: var(--bone); }
+.f-drop::first-letter { float: left; font-size: 4.2em; line-height: .82; font-weight: 800; padding: .08em .12em 0 0; color: var(--gold-text); }
+.f-quote { margin: 2.5rem 0; padding: 1.5rem 0 1.5rem 1.5rem; border-left: 3px solid var(--gold); }
+.f-quote p { font-size: var(--t-lg); line-height: 1.3; font-weight: 700; margin: 0 0 .75rem; }
+.f-quote cite { font-style: normal; color: var(--bone-dim); font-size: var(--t-sm); }
+
+/* The record: a plain timeline */
+.f-record { padding: max(3rem, min(7vw, 6rem)) 0; background: var(--panel); border-top: 1px solid rgba(214,157,65,.18); border-bottom: 1px solid rgba(214,157,65,.18); }
+.f-timeline { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--rule); }
+.f-timeline li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); grid-gap: 1.5rem; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid rgba(214,157,65,.18); }
+.f-yr { font-family: var(--mono); color: var(--gold-text); font-size: .95rem; padding-top: .2rem; }
+.f-timeline h3 { font-size: 1.2rem; margin: 0 0 .4rem; }
+.f-timeline p { margin: 0; color: var(--bone-dim); max-width: 60ch; }
+
+/* Measured: CCAT and credentials */
+.f-measured { padding: max(3.5rem, min(8vw, 7rem)) 0; }
+.f-measured__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-gap: max(2rem, min(5vw, 4rem)); gap: max(2rem, min(5vw, 4rem)); align-items: center; }
+.f-measured__copy p { color: var(--bone); max-width: 42ch; }
+.f-creds { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.f-creds li { padding: .7rem 0; border-top: 1px solid rgba(214,157,65,.2); color: var(--bone-dim); }
+.f-creds b { color: var(--bone); }
+.f-creds .num { font-family: var(--mono); color: var(--gold-text); }
+.f-measured__fig { margin: 0; }
+.f-measured__fig .frame { background: #fff; }
+.f-measured__fig figcaption { margin-top: .8rem; color: var(--bone-dim); font-size: var(--t-sm); text-align: center; }
+
+/* Contact */
+.f-contact { padding: max(3rem, min(7vw, 5.5rem)) 0; border-top: 1px solid rgba(214,157,65,.18); }
+.f-contact p { color: var(--bone-dim); }
+.f-actions { margin-top: 1.5rem; }
+.f-actions .btn { margin: 0 .6rem .6rem 0; }
+
+@media (max-width: 860px) {
+  .f-hero__grid, .f-measured__grid { grid-template-columns: 1fr; }
+  .f-hero__photo .frame { max-width: 320px; margin: 0 auto; }
+  .f-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .f-timeline li { grid-template-columns: 1fr; grid-gap: .3rem; gap: .3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-hero__photo .frame { -webkit-transform: none; transform: none; }
+}
