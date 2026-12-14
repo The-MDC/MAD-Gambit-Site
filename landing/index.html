@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <link rel="preload" as="image" href="/landing/assets/mad-gambit-lockup.webp" fetchpriority="high">
 <link rel="stylesheet" href="/landing/landing.css">
-<script>document.documentElement.classList.add("js","is-loading")</script>
+<script>(function(d){d.className+=" js is-loading";setTimeout(function(){if(/\bis-loading\b/.test(d.className)){d.className=d.className.replace(/\bis-loading\b/,"")+" is-loaded";}},3000);})(document.documentElement)</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,9 +31,9 @@
   <div class="ambient__stars" data-drift="0.04"></div>
   <div class="ambient__haze ambient__haze--cyan" data-drift="0.12"></div>
   <div class="ambient__haze ambient__haze--red" data-drift="0.2"></div>
-  <img class="float float--a" src="/landing/assets/sym-bolt.webp" alt="" width="308" height="389" data-drift="0.55" loading="lazy" decoding="async">
-  <img class="float float--b" src="/landing/assets/sym-prediction.webp" alt="" width="253" height="320" data-drift="0.32" loading="lazy" decoding="async">
-  <img class="float float--c" src="/landing/assets/sym-target.webp" alt="" width="307" height="389" data-drift="0.75" loading="lazy" decoding="async">
+  <picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-bolt.webp"><img class="float float--a" src="/landing/assets/sym-bolt.png" alt="" width="308" height="389" data-drift="0.55" loading="lazy" decoding="async"></picture>
+  <picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-prediction.webp"><img class="float float--b" src="/landing/assets/sym-prediction.png" alt="" width="253" height="320" data-drift="0.32" loading="lazy" decoding="async"></picture>
+  <picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-target.webp"><img class="float float--c" src="/landing/assets/sym-target.png" alt="" width="307" height="389" data-drift="0.75" loading="lazy" decoding="async"></picture>
   <div class="ambient__grain"></div>
 </div>
 
@@ -69,8 +69,8 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero__stage" aria-hidden="true">
       <div class="hero__halo" data-depth="-0.12"></div>
-      <img class="hero__hat" src="/landing/assets/madhat-hat.webp" alt="" width="720" height="720" data-depth="0.38">
-      <img class="hero__lockup" src="/landing/assets/mad-gambit-lockup.webp" alt="" width="640" height="619" data-depth="0.16" fetchpriority="high">
+      <picture class="pic"><source type="image/webp" srcset="/landing/assets/madhat-hat.webp"><img class="hero__hat" src="/landing/assets/madhat-hat.png" alt="" width="720" height="720" data-depth="0.38"></picture>
+      <picture class="pic"><source type="image/webp" srcset="/landing/assets/mad-gambit-lockup.webp"><img class="hero__lockup" src="/landing/assets/mad-gambit-lockup.png" alt="" width="640" height="619" data-depth="0.16" fetchpriority="high"></picture>
     </div>
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__title"><span class="sr-only">MAD Gambit. </span>Prediction markets don’t have to stop at yes or no.</h1>
@@ -80,9 +80,9 @@
         <a class="btn btn--line" href="https://madg.fun">Visit the data room</a>
       </div>
       <p class="hero__trio" aria-label="The three ideas">
-        <span><img src="/landing/assets/sym-prediction.webp" alt="" width="22" height="28">Prediction</span>
-        <span><img src="/landing/assets/sym-conviction.webp" alt="" width="22" height="28">Conviction</span>
-        <span><img src="/landing/assets/sym-affliction.webp" alt="" width="22" height="28">Affliction</span>
+        <span><picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-prediction.webp"><img src="/landing/assets/sym-prediction.png" alt="" width="22" height="28"></picture>Prediction</span>
+        <span><picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-conviction.webp"><img src="/landing/assets/sym-conviction.png" alt="" width="22" height="28"></picture>Conviction</span>
+        <span><picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-affliction.webp"><img src="/landing/assets/sym-affliction.png" alt="" width="22" height="28"></picture>Affliction</span>
       </p>
     </div>
     <a class="hero__cue" href="#closes"><span class="sr-only">Scroll to </span>See how it works</a>
@@ -162,17 +162,17 @@
       <p class="lede">Prediction products are built for traders, so they leave out the culture and the creators that drive attention. MAD Gambit turns that attention into markets with fair economics for the people who create it.</p>
       <div class="trio__grid">
         <article class="trio__item" data-depth="0.06">
-          <img src="/landing/assets/sym-prediction.webp" alt="" width="253" height="320" loading="lazy">
+          <picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-prediction.webp"><img src="/landing/assets/sym-prediction.png" alt="" width="253" height="320" loading="lazy"></picture>
           <h3>Prediction</h3>
           <p>Take a position on how a story ends, or where it goes next.</p>
         </article>
         <article class="trio__item" data-depth="0.14">
-          <img src="/landing/assets/sym-conviction.webp" alt="" width="253" height="320" loading="lazy">
+          <picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-conviction.webp"><img src="/landing/assets/sym-conviction.png" alt="" width="253" height="320" loading="lazy"></picture>
           <h3>Conviction</h3>
           <p>How much you believe it, scored for how long and how deep, not only how much you staked.</p>
         </article>
         <article class="trio__item" data-depth="0.22">
-          <img src="/landing/assets/sym-affliction.webp" alt="" width="261" height="320" loading="lazy">
+          <picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-affliction.webp"><img src="/landing/assets/sym-affliction.png" alt="" width="261" height="320" loading="lazy"></picture>
           <h3>Affliction</h3>
           <p>When a position loses, the card keeps the scar: a permanent history instead of a quiet exit.</p>
         </article>
@@ -223,35 +223,35 @@
 
       <div class="families__list">
         <article class="fam">
-          <img class="fam__sym" src="/landing/assets/sym-target.webp" alt="" width="307" height="389" loading="lazy" data-depth="0.1">
+          <picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-target.webp"><img class="fam__sym" src="/landing/assets/sym-target.png" alt="" width="307" height="389" loading="lazy" data-depth="0.1"></picture>
           <div class="fam__body">
             <h3>Z-Liar Meter <span class="state state--live">Implemented</span></h3>
             <p>The one family whose subject is a claim, not a storyline. It prices how much of what is said survives checking, and every score links to the claims behind it. It prices the statement, never the speaker.</p>
           </div>
         </article>
         <article class="fam">
-          <img class="fam__sym" src="/landing/assets/sym-thorned-heart.webp" alt="" width="317" height="389" loading="lazy" data-depth="0.18">
+          <picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-thorned-heart.webp"><img class="fam__sym" src="/landing/assets/sym-thorned-heart.png" alt="" width="317" height="389" loading="lazy" data-depth="0.18"></picture>
           <div class="fam__body">
             <h3>Gossip-Cop <span class="state state--live">Implemented</span></h3>
             <p>Celebrity, tabloid and hearsay sagas with no clean binary end. Positions roll while the circus stays live. Every market is a roast; it never prices anyone’s guilt.</p>
           </div>
         </article>
         <article class="fam">
-          <img class="fam__sym" src="/landing/assets/sym-prediction.webp" alt="" width="253" height="320" loading="lazy" data-depth="0.26">
+          <picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-prediction.webp"><img class="fam__sym" src="/landing/assets/sym-prediction.png" alt="" width="253" height="320" loading="lazy" data-depth="0.26"></picture>
           <div class="fam__body">
             <h3>Perpetual Epiphanies <span class="state state--live">Implemented</span></h3>
             <p>Continuous conviction on mental models, adages and urban legends: Murphy, Peter, Hofstadter, “no smoke without fire.” They never resolve, by design.</p>
           </div>
         </article>
         <article class="fam">
-          <img class="fam__sym" src="/landing/assets/sym-conviction.webp" alt="" width="253" height="320" loading="lazy" data-depth="0.2">
+          <picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-conviction.webp"><img class="fam__sym" src="/landing/assets/sym-conviction.png" alt="" width="253" height="320" loading="lazy" data-depth="0.2"></picture>
           <div class="fam__body">
             <h3>Five Faces · Zeitgeist <span class="state state--live">Implemented</span></h3>
             <p>Active perpetual families in the market catalogue: the many faces of a public story, and the mood of the moment itself.</p>
           </div>
         </article>
         <article class="fam">
-          <img class="fam__sym" src="/landing/assets/sym-bolt.webp" alt="" width="308" height="389" loading="lazy" data-depth="0.14">
+          <picture class="pic"><source type="image/webp" srcset="/landing/assets/sym-bolt.webp"><img class="fam__sym" src="/landing/assets/sym-bolt.png" alt="" width="308" height="389" loading="lazy" data-depth="0.14"></picture>
           <div class="fam__body">
             <h3>Parallax <span class="state state--plan">In design</span></h3>
             <p>Prices the gap between two storylines instead of one storyline against its own history. A pair only opens when the two series are statistically tied; otherwise the market refuses, and says why.</p>
@@ -271,16 +271,30 @@
       </div>
       <div class="cast__stage">
         <figure class="cast__fig cast__fig--side cast__fig--l" data-depth="0.26">
-          <div class="frame" data-tilt><img src="/landing/assets/madhatr-steampunk.webp" alt="The MADHAT’r drawn as a bronze steampunk figure in a top hat" width="720" height="1080" loading="lazy"></div>
+          <div class="frame" data-tilt><picture class="pic"><source type="image/webp" srcset="/landing/assets/madhatr-steampunk.webp"><img src="/landing/assets/madhatr-steampunk.jpg" alt="The MADHAT’r drawn as a bronze steampunk figure in a top hat" width="720" height="1080" loading="lazy"></picture></div>
           <figcaption>Steampunk edition</figcaption>
         </figure>
         <figure class="cast__fig cast__fig--main" data-depth="0.1">
-          <div class="frame frame--gold" data-tilt><img src="/landing/assets/madhatr-caricature.webp" alt="The MADHAT’r caricature: a furious red face under a neon top hat with a chess-knight emblem" width="900" height="1056" loading="lazy"></div>
+          <div class="frame frame--gold" data-tilt><picture class="pic"><source type="image/webp" srcset="/landing/assets/madhatr-caricature.webp"><img src="/landing/assets/madhatr-caricature.jpg" alt="The MADHAT’r caricature: a furious red face under a neon top hat with a chess-knight emblem" width="900" height="1056" loading="lazy"></picture></div>
           <figcaption>The original</figcaption>
         </figure>
         <figure class="cast__fig cast__fig--side cast__fig--r" data-depth="0.2">
-          <div class="frame" data-tilt><img src="/landing/assets/madhatr-premiere.webp" alt="The MADHAT’r walking a red carpet at the MADHAT’s Gambit premiere" width="508" height="508" loading="lazy"></div>
+          <div class="frame" data-tilt><picture class="pic"><source type="image/webp" srcset="/landing/assets/madhatr-premiere.webp"><img src="/landing/assets/madhatr-premiere.jpg" alt="The MADHAT’r walking a red carpet at the MADHAT’s Gambit premiere" width="508" height="508" loading="lazy"></picture></div>
           <figcaption>Premiere night</figcaption>
+        </figure>
+      </div>
+      <div class="satire">
+        <div class="satire__copy">
+          <h3 class="satire__t">The usual suspects.</h3>
+          <p>Every scandal needs a cast. These are parody caricatures of public figures, drawn for the card game. Markets price what is said, never the person saying it.</p>
+        </div>
+        <figure class="satire__scene">
+          <div class="frame frame--gold" data-tilt><picture class="pic"><source type="image/webp" srcset="/landing/assets/cast-mega-maniacs.webp"><img src="/landing/assets/cast-mega-maniacs.jpg" alt="Parody street scene: a crowned caricature of a politician points from a pile of bricks while the MADHAT’r clutches his top hat and others chase coins and charts" width="1152" height="896" loading="lazy"></picture></div>
+          <figcaption>Mega Maniacs · parody</figcaption>
+        </figure>
+        <figure class="satire__strip" data-depth="0.08">
+          <picture class="pic"><source type="image/webp" srcset="/landing/assets/cast-upshot-strip.webp"><img src="/landing/assets/cast-upshot-strip.jpg" alt="A row of parody caricatures of world political figures with pasted-on eyes and mouths" width="1340" height="320" loading="lazy"></picture>
+          <figcaption>The MAD Upshot line-up · parody, not endorsement</figcaption>
         </figure>
       </div>
     </div>
@@ -416,7 +430,7 @@
     <div class="wrap intel__grid">
       <div class="intel__art" aria-hidden="true">
         <div class="intel__ring" data-depth="-0.1"></div>
-        <img class="intel__bust" src="/landing/assets/madhatr-bust.webp" alt="" width="560" height="600" loading="lazy" data-depth="0.18">
+        <picture class="pic"><source type="image/webp" srcset="/landing/assets/madhatr-bust.webp"><img class="intel__bust" src="/landing/assets/madhatr-bust.png" alt="" width="560" height="600" loading="lazy" data-depth="0.18"></picture>
         <div class="intel__readout" data-depth="0.34">
           <span class="intel__row"><i>edge</i><b>+2.1¢</b></span>
           <span class="intel__row"><i>confidence</i><b>low</b></span>
@@ -510,9 +524,9 @@
   <section class="cards" id="cards" aria-labelledby="cards-title">
     <div class="wrap cards__grid">
       <div class="cards__art">
-        <div class="hcard hcard--back" data-depth="0.06"><div class="frame" data-tilt><img src="/landing/assets/card-holder.webp" alt="" width="520" height="860" loading="lazy"></div></div>
-        <div class="hcard hcard--left" data-depth="0.16"><div class="frame holo" data-tilt><img src="/landing/assets/card-gold-ace.webp" alt="A gold MADHAT’s Gambit card sample on its display stand" width="560" height="814" loading="lazy"></div></div>
-        <div class="hcard hcard--front" data-depth="0.3"><div class="frame holo" data-tilt><img src="/landing/assets/card-holo-hat.webp" alt="A gold MADHAT’s Gambit card sample with a holographic top hat" width="560" height="802" loading="lazy"></div></div>
+        <div class="hcard hcard--back" data-depth="0.06"><div class="frame" data-tilt><picture class="pic"><source type="image/webp" srcset="/landing/assets/card-holder.webp"><img src="/landing/assets/card-holder.jpg" alt="" width="520" height="860" loading="lazy"></picture></div></div>
+        <div class="hcard hcard--left" data-depth="0.16"><div class="frame holo" data-tilt><picture class="pic"><source type="image/webp" srcset="/landing/assets/card-gold-ace.webp"><img src="/landing/assets/card-gold-ace.jpg" alt="A gold MADHAT’s Gambit card sample on its display stand" width="560" height="814" loading="lazy"></picture></div></div>
+        <div class="hcard hcard--front" data-depth="0.3"><div class="frame holo" data-tilt><picture class="pic"><source type="image/webp" srcset="/landing/assets/card-holo-hat.webp"><img src="/landing/assets/card-holo-hat.jpg" alt="A gold MADHAT’s Gambit card sample with a holographic top hat" width="560" height="802" loading="lazy"></picture></div></div>
       </div>
       <div class="cards__copy">
         <h2 id="cards-title" class="display display--md">MADHAT’s Gambit, the card game inside it.</h2>
@@ -524,9 +538,9 @@
     <div class="wrap factions">
       <p class="factions__label">Eight factions. Three shown from the early concept art; the rest stay sealed until launch.</p>
       <ul class="factions__row">
-        <li class="ftile"><img src="/landing/assets/faction-disruptors.webp" alt="Concept art for The Disruptors faction" width="184" height="161" loading="lazy"><span>The Disruptors</span></li>
-        <li class="ftile"><img src="/landing/assets/faction-pop-icons.webp" alt="Concept art for the Pop Icons faction" width="184" height="161" loading="lazy"><span>Pop Icons</span></li>
-        <li class="ftile"><img src="/landing/assets/faction-memes.webp" alt="Concept art for The Memes faction" width="182" height="161" loading="lazy"><span>The Memes</span></li>
+        <li class="ftile"><picture class="pic"><source type="image/webp" srcset="/landing/assets/faction-disruptors.webp"><img src="/landing/assets/faction-disruptors.jpg" alt="Concept art for The Disruptors faction" width="184" height="161" loading="lazy"></picture><span>The Disruptors</span></li>
+        <li class="ftile"><picture class="pic"><source type="image/webp" srcset="/landing/assets/faction-pop-icons.webp"><img src="/landing/assets/faction-pop-icons.jpg" alt="Concept art for the Pop Icons faction" width="184" height="161" loading="lazy"></picture><span>Pop Icons</span></li>
+        <li class="ftile"><picture class="pic"><source type="image/webp" srcset="/landing/assets/faction-memes.webp"><img src="/landing/assets/faction-memes.jpg" alt="Concept art for The Memes faction" width="182" height="161" loading="lazy"></picture><span>The Memes</span></li>
         <li class="ftile ftile--sealed"><span>The Politicos</span></li>
         <li class="ftile ftile--sealed"><span>Screen Gods</span></li>
         <li class="ftile ftile--sealed"><span>The Athletes</span></li>
@@ -640,7 +654,7 @@
           </ul>
         </div>
         <div class="calc__panel calc__panel--hub" aria-live="polite">
-          <div class="hub__who"><img src="/landing/assets/madhat-hat.webp" width="48" height="48" alt="" loading="lazy"><b>@yourhandle</b><span class="state state--plan">Illustrative</span></div>
+          <div class="hub__who"><picture class="pic"><source type="image/webp" srcset="/landing/assets/madhat-hat.webp"><img src="/landing/assets/madhat-hat.png" width="48" height="48" alt="" loading="lazy"></picture><b>@yourhandle</b><span class="state state--plan">Illustrative</span></div>
           <p class="hub__rung" id="rung-name">Starting rung</p>
           <p class="calc__big" id="rung-share">28.8%</p>
           <div class="hub__meter" role="progressbar" aria-label="Progress to the 40% rung" aria-valuemin="0" aria-valuemax="12" aria-valuenow="4"><i id="rung-bar"></i></div>
@@ -742,6 +756,7 @@
 </footer>
 
 <script src="/landing/landing.js" defer></script>
+<script src="/madhatr.js" defer></script>
 <script src="/mesh.js" defer></script>
 <script type="module" src="/landing/landing-app.js"></script>
 <script type="module" src="/landing/studio.js"></script>

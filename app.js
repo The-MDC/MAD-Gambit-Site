@@ -18,13 +18,19 @@ nav.addEventListener("click", (e) => {
 
 /* ---- scrollspy ---- */
 const links = $$("nav.main a[href^='#']");
-const spy = new IntersectionObserver((entries) => {
-  for (const en of entries) {
-    if (!en.isIntersecting) continue;
-    for (const a of links) a.toggleAttribute("aria-current", a.getAttribute("href") === `#${en.target.id}`);
-  }
-}, { rootMargin: "-45% 0px -50% 0px" });
-for (const a of links) { const t = $(a.getAttribute("href")); if (t) spy.observe(t); }
+// Older browsers (iOS 12.0, for one) have no IntersectionObserver: skip the scrollspy rather than stop the script.
+if ("IntersectionObserver" in window) {
+  const spy = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      for (const a of links) {
+        if (a.getAttribute("href") === `#${en.target.id}`) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      }
+    }
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  for (const a of links) { const t = $(a.getAttribute("href")); if (t) spy.observe(t); }
+}
 
 /* ---- reveal on scroll ---- */
 const rv = $$(".rv");
