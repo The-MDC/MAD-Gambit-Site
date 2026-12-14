@@ -272,3 +272,8 @@ output { color: var(--gold-hi); font-family: var(--mono); }
 .mesh-nodes button:hover { color: var(--text); background: var(--card-hi); }
 .mesh-nodes button[aria-pressed="true"] { color: #1a1204; background: linear-gradient(180deg, var(--gold-hi), var(--gold)); border-color: transparent; }
 @media (max-width: 820px) { .mesh-grid { grid-template-columns: 1fr; } }
+
+/* Satire cast, Dec 14 2026 */
+.cast-satire{display:grid;gap:28px;max-width:960px;margin:56px auto 0}
+.cast-satire .cast-fig{margin:0}
+.cast-satire img{width:100%;height:auto;display:block}

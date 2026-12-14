@@ -668,6 +668,16 @@ main > .figs::before { display: none; }
 @media (max-width: 760px) { .why__rows { grid-template-columns: 1fr; } .why__row, .why__row:nth-child(even) { padding: 1.75rem 0; border-left: 0; } }
 
 /* ─── Reduced motion: everything holds still; the chart shows its final state ─── */
+
+/* Satire cast (real-person parody, added Dec 14 2026) */
+.satire { margin-top: clamp(4rem, 9vw, 7rem); display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.satire__t { font-family: var(--font); font-variation-settings: "wdth" 115; font-weight: 800; font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1.05; margin: 0 0 1rem; }
+.satire__copy p { color: var(--bone-dim); max-width: 34ch; margin: 0; }
+.satire__scene { margin: 0; rotate: 1.5deg; }
+.satire__strip { grid-column: 1 / -1; margin: 0; }
+.satire__strip img { width: 100%; height: auto; display: block; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+.satire figcaption { margin-top: .9rem; text-align: center; font-family: var(--mono); font-size: var(--t-sm); color: var(--bone-dim); }
+@media (max-width: 980px) { .satire { grid-template-columns: 1fr; } .satire__scene { rotate: 0deg; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
