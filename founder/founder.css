@@ -64,3 +64,7 @@
 @media (prefers-reduced-motion: reduce) {
   .f-hero__photo .frame { -webkit-transform: none; transform: none; }
 }
+
+/* Nick's own words in the hero: quieter than the Boardy pull quote below it */
+.f-quote--self { margin: 1.75rem 0; padding: .25rem 0 .25rem 1.25rem; }
+.f-quote--self p { font-size: var(--t-md); font-weight: 500; line-height: 1.45; }
