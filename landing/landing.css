@@ -696,3 +696,7 @@ main > .figs::before { display: none; }
 
 /* <picture> wrappers for the WebP + PNG/JPG fallbacks: lay out as if the <img> stood alone. */
 .pic { display: contents; }
+
+/* Nick's protected contact links in the team card (contact-guard.js fills them in) */
+.team__contact { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .35rem; }
+.team__contact a { min-height: 44px; display: inline-flex; align-items: center; color: var(--gold-text); }
