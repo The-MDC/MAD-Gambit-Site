@@ -66,7 +66,7 @@
           "value": "getmadg.com"
         }
       ],
-      "destination": "/landing/index.html"
+      "destination": "/landing"
     }
   ],
   "headers": [
