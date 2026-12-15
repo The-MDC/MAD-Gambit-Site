@@ -55,6 +55,28 @@
       ],
       "destination": "/home",
       "permanent": false
+    },
+    {
+      "source": "/golden-ticket",
+      "has": [
+        {
+          "type": "host",
+          "value": "getmadg.com"
+        }
+      ],
+      "destination": "/founding-year",
+      "permanent": false
+    },
+    {
+      "source": "/golden-ticket",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.getmadg.com"
+        }
+      ],
+      "destination": "https://getmadg.com/founding-year",
+      "permanent": false
     }
   ],
   "rewrites": [
