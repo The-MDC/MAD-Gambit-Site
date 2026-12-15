@@ -1,0 +1,34 @@
+:root{--bg:#05070c;--panel:#0a0d16;--ink:#f2efe6;--mute:#a8b0c6;--faint:#6b7490;--gold:#e8c66a;--gold-hi:#f7ecc4;--gold-lo:#9c7a24;--line:rgba(232,198,106,.24)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 10% -8%,rgba(124,92,255,.14),transparent 62%),radial-gradient(760px 420px at 96% 4%,rgba(34,211,238,.10),transparent 60%),var(--bg);
+  color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,4vw,48px);border-bottom:1px solid var(--line)}
+.logo{font-size:26px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(96deg,var(--gold-hi),var(--gold),var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.out{font-size:13px;color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:8px}
+.out:hover{color:var(--ink)}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:clamp(18px,3vw,40px);max-width:1180px;margin:0 auto;padding:28px clamp(18px,4vw,48px) 60px}
+.side{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.side a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:14px}
+.side a:hover{color:var(--ink);background:rgba(232,198,106,.06)}
+h2{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+.figures,.sec,.contact{background:rgba(10,13,22,.72);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:16px;scroll-margin-top:20px}
+.figures dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 0}
+.figures dl div{border:1px solid rgba(232,198,106,.16);border-radius:10px;padding:12px 14px}
+.figures dt{font-size:12px;color:var(--mute)}
+.figures dd{margin:4px 0 2px;font-size:24px;font-weight:700;color:var(--gold-hi)}
+.figures dd.small,.figures dd.tbc{font-size:16px;padding:5px 0}
+.figures dd.tbc{color:var(--mute)}
+.figures span{font-size:11px;color:var(--faint)}
+.sum{color:var(--mute);margin:0 0 12px}
+.empty{color:var(--faint);font-style:italic;margin:0}
+.docs{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.docs li{border:1px solid rgba(232,198,106,.14);border-radius:10px;padding:10px 14px}
+.docs a{font-weight:600;text-decoration:none}
+.docs a:hover{text-decoration:underline}
+.type{font-size:11px;color:var(--faint);margin-left:10px;text-transform:uppercase;letter-spacing:.12em}
+.note{color:var(--mute);font-size:13px;margin:4px 0 0}
+.foot{text-align:center;color:var(--faint);font-size:12px;padding:0 0 30px}
+@media (max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;flex-direction:row;flex-wrap:wrap}}
