@@ -174,24 +174,24 @@ $$("[data-mode]").forEach((b) => b.addEventListener("click", () => {
 }));
 drawChart("continuous", false);
 
-/* ---- creator hub: ladder rung and illustrative earnings (thresholds from CREATOR_LADDER in the engine) ---- */
-const NEXT_RUNG_AT = 12; // tractioned markets for the 40% rung
+/* ---- creator hub: profit share and illustrative earnings (thresholds from CREATOR_LADDER in the engine) ---- */
+const NEXT_RUNG_AT = 25_000; // following for the 40% share (founder 2026-12-15)
 {
   const tm = $("#tm"), cv = $("#cv");
   const render = () => {
     const n = Number(tm.value);
     const top = n >= NEXT_RUNG_AT;
     const bps = top ? 4000 : 2880;
-    $("#tm-out").textContent = String(n);
-    $("#rung-name").textContent = top ? "Top public rung" : "Starting rung";
+    $("#tm-out").textContent = n.toLocaleString("en-US");
+    $("#rung-name").textContent = top ? "Creator, 25K+ following" : "Everyone";
     $("#rung-share").textContent = `${(bps / 100).toFixed(1)}%`;
     const pct = Math.min(1, n / NEXT_RUNG_AT) * 100;
     $("#rung-bar").style.width = `${pct}%`;
     const bar = $("#rung-bar").parentElement;
     bar.setAttribute("aria-valuenow", String(Math.min(n, NEXT_RUNG_AT)));
     $("#rung-next").textContent = top
-      ? "You're on the 40% rung. Higher shares are invitation-only and limited."
-      : `${NEXT_RUNG_AT - n} more tractioned market${NEXT_RUNG_AT - n === 1 ? "" : "s"} to the 40% rung`;
+      ? "You're on the 40% share. VIP seats and Triple 8 Golden Ticket holders take 60%."
+      : `${(NEXT_RUNG_AT - n).toLocaleString("en-US")} more followers to the 40% share`;
     const s = splitFee(Math.max(0, Number(cv.value) || 0), bps);
     $("#c-gross").textContent = usd(s.grossFee);
     $("#c-you").textContent = usd(s.creatorCut);

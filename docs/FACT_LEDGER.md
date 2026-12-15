@@ -11,13 +11,13 @@ Sources: **Brief** = *MAD-Gambit-Infographic-Exec-Brief-& IP-Hotheet.pdf* (Drive
 | Claim on the page | Source | Check | Result |
 |---|---|---|---|
 | 1.88% flat rake; $18.80 per $1,000 | Brief; Deck | `PLATFORM.FEE_BPS = 188`; calculator vs `splitFee` in `verify/lib/site-fee-calc.test.ts` | ✅ code |
-| Creator ladder 28.8% → 40% (60% VIP, limited) | Brief; Deck | `CREATOR_LADDER`, `VIP_PROFIT_SHARE_*` in `gambit-game-math.ts` | ✅ code. Site models 28.8% and 40% only |
+| Creator share 28.8% everyone · 40% at a 25K+ following · 60% VIP seats (4,888) and Triple 8 Golden Ticket holders (founder 2026-12-15) | Founder message 2026-12-15 | `CREATOR_LADDER`, `VIP_PROFIT_SHARE_*`, `TRIPLE_8_PROFIT_SHARE_BPS` in `gambit-game-math.ts` (engine change pending in MAD-MPP-2.23) | Site calculator models all three |
 | Community = 28.8% of what remains after the creator | code | `splitFee`: community = net × 2880 bps. The Brief says "Community + DAO takes 28.8%" without saying of what | ✅ code wins; wording on site follows code |
 | Worked example: 40% rung, $10,000 → creator $75.20, community $32.49, protocol $80.31 | code comment above `splitFee` | Calculator output in browser | ✅ matches |
 | 15,000 early sign-ups — a waitlist, not users | Brief; Deck | Both say so in terms | ✅ stated as such wherever it appears |
 | 992 cards · 8 factions · 7 rarities | Brief; Deck | `PLATFORM.TOTAL_DECK_SIZE = 992`; pinned by tests | ✅ code (factions / rarities: Deck, not re-derived here) |
 | GARCH volatility clamp 0.09 – 0.68 | Brief; Deck | `PLATFORM.SIGMA_MIN / SIGMA_MAX` | ✅ code |
-| Shield premium clamped to 2–4% of stake; recovery 28.8% standard, 40% max | Brief; Deck | `SHIELD_PREMIUM_*`, `SHIELD_RECOVERY_*` | ✅ code. The engine still allows a 60% whale rung (MASTER PART 0 §5) — **site says 40% max, per canon** |
+| Shield premium clamped to 2–4% of stake; recovery 28.8% standard, 40% max | Brief; Deck | `SHIELD_PREMIUM_*`, `SHIELD_RECOVERY_*` | ✅ code. Engine spec S26 (PR 294, 2026-12-15) removed the 60% whale rung; code and site both cap at 40% |
 | Perp trigger ≈ 0.87 at 8 matches, 0.95 at 12 | Brief | `perpTriggerProbability` pinned in `pitch-canon.test.ts` | ✅ (Brief prints 0.865 / 0.950) |
 | Furnace burn ≤ 4.9% per 30 days | Brief; Deck | `PLATFORM.FURNACE_BURN_CAP = 0.049` | ✅ code |
 | $MADx design supply 888,888,888 | Brief; Deck | `PLATFORM.MADX_FIXED_SUPPLY`. On-chain cap in `lib/contracts.ts` is 224,573,096 (owner-modifiable) | ⚠️ founder to confirm which is current (MASTER finding 2). Site says "design supply" only |
