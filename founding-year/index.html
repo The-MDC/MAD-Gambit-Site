@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Triple 8 Golden Ticket: MAD Gambit's founding year</title>
+<meta name="description" content="2,888 founding seats for MAD Gambit. One ticket, one seat, $88. Soulbound and non-transferable: access and status, not an investment.">
+<!-- DRAFT: keep out of search until Nick approves launch. Remove this line at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#080a12">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/landing/assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/landing/assets/icon-192.png">
+<meta property="og:title" content="The Triple 8 Golden Ticket">
+<meta property="og:description" content="2,888 tickets. $88 each. MAD Gambit's founding year.">
+<meta property="og:image" content="https://getmadg.com/landing/assets/card-gold-ace.jpg">
+<meta property="og:url" content="https://getmadg.com/founding-year">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/landing/landing.css">
+<link rel="stylesheet" href="/founding-year/founding-year.css">
+</head>
+<!--
+  Draft of the Golden Ticket drop page (getmadg.com/founding-year, /golden-ticket redirects here).
+  Copy and page plan come from Boardy's Dec 14 2026 mails and are proposals until Nick confirms them.
+  This page is static and takes no money: no checkout, no form, no wallet connection, no API call.
+  The drop state is set by hand in data-state on <body> until a read-only status endpoint exists:
+    pre       wave not open yet (this draft)       open      wave open, seats left
+    wave-out  wave sold out, next one scheduled    sold-out  all 2,888 gone
+-->
+<body class="fy" data-state="pre" data-sold="0" data-wave="1">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar is-solid">
+  <div class="bar__inner">
+    <a class="bar__brand" href="/home"><img src="/landing/assets/icon-192.png" alt="" width="32" height="32"><span>MAD Gambit</span></a>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu>Menu</button>
+    <nav class="bar__nav" id="primary-nav" aria-label="Primary">
+      <a href="#ticket">The ticket</a>
+      <a href="#numbers">The numbers</a>
+      <a href="#faq">FAQ</a>
+      <a href="/founder">The founder</a>
+      <a class="bar__cta" href="#seat">Get a seat</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Hero -->
+  <section class="fy-hero" aria-labelledby="fy-title">
+    <div class="wrap fy-hero__grid">
+      <div class="fy-hero__copy">
+        <p class="fy-eyebrow">Founding year · Triple 8</p>
+        <h1 id="fy-title" class="display">The Triple 8 Golden Ticket</h1>
+        <p class="fy-lede">2,888 tickets. $88 each. MAD Gambit’s founding year.</p>
+
+        <div class="fy-counter" aria-live="polite">
+          <div class="fy-counter__num"><span data-sold-out>0</span><span class="fy-counter__of">/ 2,888 seats</span></div>
+          <div class="fy-meter" aria-hidden="true"><div class="fy-meter__fill" data-meter></div></div>
+          <p class="fy-counter__label" data-state-label>Wave 1, 500 seats, opens soon.</p>
+        </div>
+
+        <div class="fy-actions">
+          <a class="btn btn--gold" href="#seat" data-cta>See how the release works</a>
+          <a class="btn btn--line" href="#faq">Read the FAQ</a>
+        </div>
+        <p class="fy-trust">We will never ask for your seed phrase or private key, and we will never DM you a contract address or a payment link.</p>
+      </div>
+      <figure class="fy-hero__art" aria-hidden="true">
+        <div class="frame frame--gold"><picture class="pic"><source type="image/webp" srcset="/landing/assets/card-gold-ace.webp"><img src="/landing/assets/card-gold-ace.jpg" width="560" height="814" alt=""></picture></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. What MAD Gambit is -->
+  <section class="fy-sec" aria-labelledby="what-title">
+    <div class="wrap fy-narrow">
+      <h2 id="what-title" class="fy-h2">What MAD Gambit is</h2>
+      <p class="fy-body">MAD Gambit is an entertainment prediction and conviction market. A conventional market resolves one question and stops. Ours keeps pricing how conviction moves as a story develops, with a card game on top and a flat 1.88% fee underneath.</p>
+      <p class="fy-body">We are opening 2,888 founding seats before the closed beta. One ticket, one seat. No second tranche at this price.</p>
+    </div>
+  </section>
+
+  <!-- 3. What the ticket gets you -->
+  <section class="fy-sec" id="ticket" aria-labelledby="ticket-title">
+    <div class="wrap">
+      <h2 id="ticket-title" class="fy-h2">What a Golden Ticket gets you</h2>
+      <ol class="fy-gets">
+        <li><b>A seat in the closed beta</b>, and a say in what gets fixed first while we are still building it.</li>
+        <li><b>Founding Creator status</b> on your profile, carried as a permanent badge.</li>
+        <li><b>The Golden Ticket badge</b>, never minted again at this price or in this supply.</li>
+        <li><b>The Early Alpha Wing badge</b>, marking you as one of the first 2,888 through the door.</li>
+        <li><b>The card game as it opens</b>, starting with player-versus-player tournaments.</li>
+        <li><b>The 3.0 engine, live</b>, with your conviction priced continuously rather than settled once and forgotten.</li>
+        <!-- Nick, Dec 15 2026: Triple 8 Golden Ticket holders get the 60% creator tier (separate from VIP).
+             Boardy's mail advised against a rate on the ticket. Wording below needs Nick's and counsel's sign-off before launch. -->
+        <li><b>The Golden Ticket creator tier</b>: 60% of the fee on markets you create and run yourself.</li>
+      </ol>
+      <p class="fy-fine">Badges are granted from the ticket, never sold separately, and are revoked only if the ticket is.</p>
+    </div>
+  </section>
+
+  <!-- 4. The numbers -->
+  <section class="fy-sec" id="numbers" aria-labelledby="numbers-title">
+    <div class="wrap fy-split">
+      <div>
+        <h2 id="numbers-title" class="fy-h2">The numbers, published in full</h2>
+        <p class="fy-body">We are publishing the split now because the fair question about any limited drop is what happens to the ones that were not sold. Nothing is held back to be quietly released later.</p>
+      </div>
+      <table class="fy-table">
+        <caption class="sr-only">Golden Ticket supply</caption>
+        <tbody>
+          <tr><th scope="row">Total supply, ever</th><td>3,010</td></tr>
+          <tr><th scope="row">Released for sale</th><td>2,888</td></tr>
+          <tr><th scope="row">Auctioned, 22 a year for four years</th><td>88</td></tr>
+          <tr><th scope="row">Staff and partners</th><td>34</td></tr>
+          <tr><th scope="row">Price</th><td>$88 USD</td></tr>
+          <tr><th scope="row">Release</th><td>Waves of 500</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4b. What the ticket is -->
+  <section class="fy-sec" aria-labelledby="is-title">
+    <div class="wrap fy-narrow">
+      <h2 id="is-title" class="fy-h2">What your ticket actually is</h2>
+      <p class="fy-body">Your ticket is a soulbound token on a chain we will name before Wave 1. It is a credential, not an asset: it cannot be sold, so it has no market price and no floor for anyone to defend or attack. It is proof that you were one of the 3,010.</p>
+      <p class="fy-body">The ticket never moves between wallets, except through recovery if you lose access to yours, so a lost key is not a lost seat. The ticket itself can still evolve: art, traits and benefits can be added without the token moving or being reissued. What is fixed is the supply, and the fact that it belongs to you.</p>
+      <p class="fy-body">A transferable token gives you a price and an exit. A soulbound one gives you a permanent credential and puts every later seat through the annual auction. We chose the credential.</p>
+    </div>
+  </section>
+
+  <!-- 5. How the release works -->
+  <section class="fy-sec" id="seat" aria-labelledby="seat-title">
+    <div class="wrap">
+      <h2 id="seat-title" class="fy-h2">How the release works</h2>
+      <ol class="fy-steps">
+        <li><span class="fy-step">01</span><h3>A wave opens</h3><p>500 seats per wave. The live count at the top of this page shows the current wave and what is left in it.</p></li>
+        <li><span class="fy-step">02</span><h3>It clears or closes</h3><p>A wave ends when its 500 seats are gone or its window ends. The next wave follows on the date shown here.</p></li>
+        <li><span class="fy-step">03</span><h3>You get a code</h3><p>Pay without a wallet if you like. Your redemption code is shown on screen and emailed to you.</p></li>
+        <li><span class="fy-step">04</span><h3>You redeem on madg.markets</h3><p>Connect a wallet, link X or Discord, and choose whether to join the closed beta. Your ticket and badges appear on your profile.</p></li>
+      </ol>
+      <div class="fy-closed" role="note">
+        <p><b>Checkout is not open.</b> Seats go on sale when Wave 1 opens. Until then nothing on this page takes payment or asks for your details.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Price and terms -->
+  <section class="fy-sec" id="terms" aria-labelledby="terms-title">
+    <div class="wrap fy-narrow">
+      <h2 id="terms-title" class="fy-h2">Price and terms</h2>
+      <p class="fy-price">$88 <span>USD per ticket</span></p>
+      <div class="fy-terms">
+        <p>No refunds, no buy-back, no resale. Your ticket is a soulbound token: it is minted to your wallet and cannot be transferred, sold or traded, now or later. One ticket is one seat, and it cannot be split, traded or redeemed for cash.</p>
+        <p>A Golden Ticket is not an investment. It gives no equity or ownership in MAD Gambit and no share of MAD Gambit’s own revenue or earnings. It is access, status and a seat at the founding table.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Redemption -->
+  <section class="fy-sec" id="redeem" aria-labelledby="redeem-title">
+    <div class="wrap fy-split">
+      <div>
+        <h2 id="redeem-title" class="fy-h2">Redeeming your ticket</h2>
+        <p class="fy-body">Redemption happens on madg.markets once the drop opens.</p>
+      </div>
+      <dl class="fy-redeem">
+        <div><dt>Before you buy</dt><dd>You will need an email address and an X or Discord handle. A wallet is optional at purchase and required at redemption.</dd></div>
+        <div><dt>After you buy</dt><dd>Your single-use code appears on the confirmation screen and in your inbox. Enter it on madg.markets, connect a wallet and link a social account. Your ticket is minted to that wallet, or held for you until you connect one.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="fy-sec fy-faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap fy-narrow">
+      <h2 id="faq-title" class="fy-h2">FAQ</h2>
+      <details><summary>Can I resell my ticket?</summary><p>No. It is soulbound and cannot be transferred to another wallet or sold on any marketplace. There is no secondary market and no floor price.</p></details>
+      <details><summary>Can I move it to another wallet of mine?</summary><p>Not by yourself. Tickets only move through the recovery process, which exists for lost access.</p></details>
+      <details><summary>What happens if I lose my wallet?</summary><p>Open a recovery request, prove your identity the way we ask, and the ticket is reissued to the address you nominate. Recovery is deliberately slow and only you can start it. Treat the wallet like a passport, not a password.</p></details>
+      <details><summary>Can you change the art or the benefits later?</summary><p>Yes. Traits, art and benefits can be updated and added without the token moving. Supply never changes.</p></details>
+      <details><summary>Is this an investment?</summary><p>No. It gives no equity, no ownership and no share of MAD Gambit’s own revenue or earnings, and it cannot be resold.</p></details>
+      <details><summary>Can I get a refund?</summary><p>No. All sales are final.</p></details>
+      <details><summary>Do I need a wallet to buy?</summary><p>No. You can pay without one and your code is issued to you. You need a wallet to redeem, and if you do not have one yet, your ticket is held until you connect one.</p></details>
+      <details><summary>What chain is it on?</summary><p>We will name the chain, and the wallets that work with it, before Wave 1 opens.</p></details>
+      <details><summary>What if I do not get into the beta?</summary><p>The ticket is your seat. The beta opens in waves and ticket holders are seated first.</p></details>
+      <details><summary>When does Wave 1 open?</summary><p>The date goes on this page first. We will not announce it anywhere this page does not also show it.</p></details>
+    </div>
+  </section>
+
+</main>
+
+<!-- 9. Footer -->
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p><strong>MAD Gambit</strong> is operated by MAD Gambit LLC. MADHAT’s Gambit is the card game line inside it.</p>
+    <p>A Golden Ticket is not an investment. It gives no equity or ownership in MAD Gambit and no share of MAD Gambit’s own revenue or earnings. Nothing on this page is an offer of securities or financial advice.</p>
+    <p class="fy-foot-links"><a href="/founder">The founder</a> · <a class="cg" data-cg="mail" data-cg-subject="Golden Ticket" href="/founder#contact">Email Nick</a> · Terms and privacy published before Wave 1</p>
+    <p>© 2026 MAD Gambit LLC</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var b = document.querySelector("[data-menu]"), n = document.getElementById("primary-nav");
+  if (b && n) b.addEventListener("click", function () {
+    var open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    n.className = open ? "bar__nav is-open" : "bar__nav";
+  });
+
+  // Drop state, set by hand on <body> until a read-only status endpoint exists. No network calls.
+  var body = document.body, CAP = 2888, WAVE = 500;
+  var state = body.getAttribute("data-state") || "pre";
+  var sold = Math.max(0, Math.min(CAP, parseInt(body.getAttribute("data-sold"), 10) || 0));
+  var wave = parseInt(body.getAttribute("data-wave"), 10) || 1;
+  var left = Math.max(0, Math.min(WAVE * wave, CAP) - sold);
+  var labels = {
+    pre: "Wave " + wave + ", 500 seats, opens soon.",
+    open: "Wave " + wave + " is open: " + left.toLocaleString("en-US") + " seats left in this wave.",
+    "wave-out": "Wave " + wave + " is sold out. The next wave date is shown here first.",
+    "sold-out": "All 2,888 seats are taken. The founding year is closed; the annual auction follows."
+  };
+  var num = document.querySelector("[data-sold-out]"), meter = document.querySelector("[data-meter]"),
+      label = document.querySelector("[data-state-label]");
+  if (num) num.textContent = sold.toLocaleString("en-US");
+  if (meter) meter.style.width = (sold / CAP * 100).toFixed(1) + "%";
+  if (label) label.textContent = labels[state] || labels.pre;
+})();
+</script>
+<script src="/contact-guard.js" defer></script>
+</body>
+</html>
