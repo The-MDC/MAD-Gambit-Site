@@ -93,7 +93,7 @@
   <section class="figs" aria-label="MAD Gambit in four numbers">
     <div class="wrap figs__grid">
       <p><b>1.88%</b><span>flat rake, every market, every surface</span></p>
-      <p><b>28.8 → 40%</b><span>creator share on their own markets</span></p>
+      <p><b>28.8 / 40%</b><span>creator share on their own markets, 40% at 25K+ followers</span></p>
       <p><b>15,000</b><span>people on the pre-launch list</span></p>
       <p><b>992</b><span>cards in MADHAT’s Gambit</span></p>
     </div>
@@ -592,7 +592,7 @@
         <article class="why__row">
           <h3>For creators</h3>
           <p>You are paid from the first trade on a market you made, with your share written into the fee split and computable before you start.</p>
-          <p class="why__n"><b>28.8 → 40%</b><span>creator share of the rake on their own markets</span></p>
+          <p class="why__n"><b>28.8 / 40 / 60%</b><span>creator share of the rake on their own markets</span></p>
         </article>
         <article class="why__row">
           <h3>For the truth</h3>
@@ -616,7 +616,7 @@
       <div class="rake__cols">
         <div>
           <h3>The creator is paid first</h3>
-          <p>On the markets they make, creators climb a ladder from 28.8% to a 40% standard maximum of the fee. A 60% share is offered by invitation only, to a small number of VIP creators.</p>
+          <p>On the markets they make, creators earn 28.8% of the fee, and 40% once they have a following of 25,000 or more. VIP seats and Triple 8 Golden Ticket holders take 60%.</p>
         </div>
         <div>
           <h3>The community shares the rest</h3>
@@ -642,7 +642,7 @@
           <input id="vol" type="number" inputmode="decimal" min="0" step="any" value="10000">
           <label for="rung">Who made the market</label>
           <select id="rung"></select>
-          <p class="calc__fine">The invitation-only 60% VIP share is not modelled here.</p>
+          <p class="calc__fine">The 60% share for VIP seats and Triple 8 Golden Ticket holders is in the calculator above.</p>
         </div>
         <div class="calc__panel" aria-live="polite">
           <p class="calc__big" id="out-gross">$188.00</p>
@@ -656,12 +656,12 @@
         </div>
         <div class="calc__panel calc__panel--hub" aria-live="polite">
           <div class="hub__who"><picture class="pic"><source type="image/webp" srcset="/landing/assets/madhat-hat.webp"><img src="/landing/assets/madhat-hat.png" width="48" height="48" alt="" loading="lazy"></picture><b>@yourhandle</b><span class="state state--plan">Illustrative</span></div>
-          <p class="hub__rung" id="rung-name">Starting rung</p>
+          <p class="hub__rung" id="rung-name">Everyone</p>
           <p class="calc__big" id="rung-share">28.8%</p>
           <div class="hub__meter" role="progressbar" aria-label="Progress to the 40% rung" aria-valuemin="0" aria-valuemax="12" aria-valuenow="4"><i id="rung-bar"></i></div>
-          <p class="calc__fine" id="rung-next">8 more tractioned markets to the 40% rung</p>
-          <label for="tm">Tractioned markets you’ve created: <output id="tm-out">4</output></label>
-          <input id="tm" type="range" min="0" max="20" value="4">
+          <p class="calc__fine" id="rung-next">15,000 more followers to the 40% share</p>
+          <label for="tm">Your following: <output id="tm-out">10,000</output></label>
+          <input id="tm" type="range" min="0" max="50000" step="1000" value="10000">
           <label for="cv">Volume across your markets (USD)</label>
           <input id="cv" type="number" inputmode="decimal" min="0" step="any" value="25000">
           <ul class="calc__legend">
@@ -670,7 +670,7 @@
           </ul>
         </div>
       </div>
-      <p class="calc__fine">Illustrative arithmetic from the engine, not a forecast or a promise of earnings. A market counts as tractioned once its total conviction reaches 1,200 $MADx and it has paid out at least once.</p>
+      <p class="calc__fine">Illustrative arithmetic from the engine, not a forecast or a promise of earnings. Everyone earns 28.8% of the fee on the markets they create; a following of 25,000 or more lifts it to 40%.</p>
     </div>
   </section>
 
