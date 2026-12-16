@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-15",
+  "source": "juan/8fundraising (folder not yet located; documents are added here once it is)",
+  "sections": [
+    { "id": "overview", "title": "Overview", "summary": "What MAD Gambit is, the raise, and the key figures.", "docs": [] },
+    { "id": "deck", "title": "Pitch deck", "summary": "The current investor deck.", "docs": [] },
+    { "id": "financials", "title": "Financials and model", "summary": "Financial model, projections and use of funds.", "docs": [] },
+    { "id": "tokenomics", "title": "Tokenomics and maths engine", "summary": "Token design, fee split and the market engine.", "docs": [] },
+    { "id": "legal", "title": "Legal and entity", "summary": "Entity documents, IP and terms.", "docs": [] },
+    { "id": "team", "title": "Team", "summary": "Founder and team.", "docs": [] },
+    { "id": "roadmap", "title": "Roadmap", "summary": "Milestones and delivery plan.", "docs": [] }
+  ]
+}
