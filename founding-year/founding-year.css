@@ -1,0 +1,91 @@
+/* getmadg.com/founding-year — the Triple 8 Golden Ticket drop page (draft).
+   Builds on /landing/landing.css (tokens, bar, buttons, frame, footer, .display).
+   Old-device notes, as /founder: no clamp() (max/min only), grid gap with a grid-gap fallback. */
+
+.fy main { padding-top: 64px; }
+
+.fy-narrow { max-width: 46rem; }
+.fy-sec { padding: max(3rem, min(7vw, 6rem)) 0; border-top: 1px solid rgba(214, 157, 65, .18); }
+.fy-h2 { font-size: var(--t-xl); font-weight: 800; margin: 0 0 1.5rem; }
+.fy-body { font-size: 1.125rem; line-height: 1.75; color: var(--bone); max-width: 40em; }
+.fy-fine { font-size: var(--t-sm); color: var(--bone-dim); max-width: 46em; margin-top: 1.25rem; }
+
+/* Hero */
+.fy-hero { padding: max(3.5rem, min(8vw, 6.5rem)) 0 max(3rem, min(6vw, 5rem)); }
+.fy-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-gap: max(2rem, min(5vw, 4.5rem)); gap: max(2rem, min(5vw, 4.5rem)); align-items: center; }
+.fy-hero__art { margin: 0; }
+.fy-hero__art .frame { max-width: 360px; margin-left: auto; -webkit-transform: rotate(2deg); transform: rotate(2deg); }
+.fy-eyebrow { font-family: var(--mono); font-size: var(--t-sm); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 1.25rem; }
+.fy-lede { margin: 1.5rem 0 0; font-size: var(--t-md); line-height: 1.45; max-width: 30ch; }
+
+.fy-counter { margin: 2.5rem 0 2rem; max-width: 34rem; border-top: 2px solid var(--rule); padding-top: 1.25rem; }
+.fy-counter__num { font-family: var(--mono); font-size: var(--t-xl); font-weight: 500; color: var(--gold-text); line-height: 1; }
+.fy-counter__of { font-size: .42em; color: var(--bone-dim); margin-left: .6em; }
+.fy-meter { height: 6px; margin-top: 1rem; background: var(--card); border: 1px solid rgba(214, 157, 65, .25); border-radius: 999px; overflow: hidden; }
+.fy-meter__fill { height: 100%; width: 0; background: var(--gold-chisel); transition: width .6s ease; }
+.fy-counter__label { margin: .75rem 0 0; font-size: var(--t-sm); color: var(--bone-dim); }
+
+.fy-actions { display: flex; flex-wrap: wrap; margin: -.375rem; }
+.fy-actions .btn { margin: .375rem; }
+.fy-trust { margin-top: 2rem; max-width: 40em; font-size: var(--t-sm); color: var(--bone-dim); border-left: 3px solid var(--gold); padding-left: 1rem; }
+
+/* What it gets you: a numbered list, not a paragraph */
+.fy-gets { list-style: none; counter-reset: gets; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 1px; gap: 1px; background: rgba(214, 157, 65, .22); border: 1px solid rgba(214, 157, 65, .22); border-radius: var(--radius); overflow: hidden; }
+.fy-gets li { counter-increment: gets; background: var(--panel); padding: 1.25rem 1.25rem 1.25rem 3.5rem; position: relative; color: var(--bone-dim); line-height: 1.55; }
+.fy-gets li::before { content: counter(gets, decimal-leading-zero); position: absolute; left: 1.25rem; top: 1.3rem; font-family: var(--mono); font-size: var(--t-sm); color: var(--gold-text); }
+.fy-gets b { color: var(--bone); }
+
+/* The numbers: boring and precise on purpose */
+.fy-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-gap: max(2rem, min(5vw, 4rem)); gap: max(2rem, min(5vw, 4rem)); align-items: start; }
+.fy-table { width: 100%; border-collapse: collapse; }
+.fy-table th, .fy-table td { padding: .9rem 0; border-bottom: 1px solid rgba(214, 157, 65, .22); text-align: left; font-size: 1.0625rem; }
+.fy-table th { color: var(--bone-dim); font-weight: 400; }
+.fy-table td { text-align: right; font-family: var(--mono); color: var(--bone); }
+
+/* How the release works */
+.fy-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 1.5rem; gap: 1.5rem; }
+.fy-steps li { border-top: 2px solid var(--rule); padding-top: 1rem; }
+.fy-step { font-family: var(--mono); font-size: var(--t-sm); color: var(--gold-text); }
+.fy-steps h3 { font-size: 1.15rem; margin: .5rem 0 .5rem; }
+.fy-steps p { color: var(--bone-dim); margin: 0; }
+.fy-closed { margin-top: 2.5rem; padding: 1.25rem 1.5rem; background: var(--card); border: 1px solid rgba(232, 198, 106, .45); border-radius: var(--radius); max-width: 46rem; }
+.fy-closed p { margin: 0; }
+
+/* Price and terms: price prominent, terms in the same block, never behind a link */
+.fy-price { font-family: var(--mono); font-size: var(--t-2xl); font-weight: 500; color: var(--gold-text); line-height: 1; margin: 0 0 1.5rem; }
+.fy-price span { font-family: var(--font); font-size: .25em; color: var(--bone-dim); margin-left: .5em; letter-spacing: .02em; }
+.fy-terms { border-left: 3px solid var(--gold); padding-left: 1.5rem; }
+.fy-terms p { font-size: 1.0625rem; line-height: 1.7; }
+
+/* Redemption */
+.fy-redeem { margin: 0; }
+.fy-redeem div { border-top: 2px solid var(--rule); padding: 1rem 0 1.5rem; }
+.fy-redeem dt { font-weight: 700; color: var(--gold-text); margin-bottom: .4rem; }
+.fy-redeem dd { margin: 0; color: var(--bone-dim); line-height: 1.65; }
+
+/* FAQ */
+.fy-faq details { border-top: 1px solid rgba(214, 157, 65, .22); padding: 1.1rem 0; }
+.fy-faq details:last-child { border-bottom: 1px solid rgba(214, 157, 65, .22); }
+.fy-faq summary { cursor: pointer; list-style: none; font-size: 1.125rem; font-weight: 600; display: flex; justify-content: space-between; min-height: 44px; align-items: center; }
+.fy-faq summary::-webkit-details-marker { display: none; }
+.fy-faq summary::after { content: "+"; color: var(--gold-text); font-family: var(--mono); font-size: 1.4rem; margin-left: 1rem; }
+.fy-faq details[open] summary::after { content: "\2212"; }
+.fy-faq details p { color: var(--bone-dim); margin: .75rem 0 0; max-width: 40em; }
+
+.fy-foot-links a { color: var(--gold-text); }
+
+@media (max-width: 960px) {
+  .fy-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .fy-hero__grid, .fy-split { grid-template-columns: 1fr; }
+  .fy-hero__art { -webkit-box-ordinal-group: 0; order: -1; }
+  .fy-hero__art .frame { max-width: 240px; margin: 0; }
+  .fy-gets { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .fy-steps { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fy-meter__fill { transition: none; }
+}
