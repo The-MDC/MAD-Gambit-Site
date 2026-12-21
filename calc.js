@@ -13,11 +13,13 @@
  */
 export const FEE_BPS = 188;
 export const COMMUNITY_SHARE_BPS = 2880;
-/** The two public rungs. 60% is a limited, invitation-only VIP share and is not offered here. */
+/** Profit share, founder 2026-12-15: 28.8% for everyone, 40% for creators with a following of 25K+,
+ *  60% for VIP seats and Triple 8 Golden Ticket holders (two separate grants). */
 export const CREATOR_RUNGS = [
   { id: "platform", label: "Platform-run market", bps: 0 },
-  { id: "user", label: "Creator-made, starting rung", bps: 2880 },
-  { id: "minor", label: "Creator-made, top public rung", bps: 4000 },
+  { id: "user", label: "Creator-made, everyone (28.8%)", bps: 2880 },
+  { id: "minor", label: "Creator-made, 25K+ following (40%)", bps: 4000 },
+  { id: "vip", label: "Creator-made, VIP or Triple 8 (60%)", bps: 6000 },
 ];
 
 const bpsToPct = (bps) => bps / 10_000;

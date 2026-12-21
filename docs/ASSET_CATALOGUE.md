@@ -13,13 +13,13 @@ Cut to transparent 256 px files.
 | Symbol | File in the app (`verify/public/brand/…`) | Meaning | App: section | App: tier | Website |
 |---|---|---|---|---|---|
 | Silver crystal ball | `sym-prediction.png` (= `card-epi.png`) | Foresight · Prediction | Perpetual Epiphanies; "Prediction" class tab | **User** | Prediction (trio) |
-| Scales | `sym-conviction.png` (= `card-zeit.png`) | Judgement · Conviction | **The Floor**; Zeitgeist; "Conviction" class tab | **Minor Creator** | Conviction (trio) |
+| Scales | `sym-conviction.png` (= `card-zeit.png`) | Judgement · Conviction | **The Floor**; Zeitgeist; "Conviction" class tab | **Creator** (25K+ following) | Conviction (trio) |
 | Cracked heart | `sym-affliction.png` (= `card-faces.png`) | Affliction | Five Faces | — | Affliction (trio) |
 | Thorned heart | `card-gossip.png` | Deep affliction | Gossip-Cop | — | — |
 | Lightning bolt | `card-scandal.png` | Scandal velocity | **Casino**; Scandal; "Perps" class tab | — | — |
 | Target | `card-zliar.png` | Precision | **Logic**; Z-Liar | — | — |
 | Coins | `symbols/coins.webp` **new** | Capital | **Packs** | **VIP** | — |
-| Gavel | `symbols/gavel.webp` **new** | Authority | **Arena** | **CR8TR** | — |
+| Gavel | `symbols/gavel.webp` **new** | Authority | **Arena** | **Triple 8** (Golden Ticket, 60%) | — |
 | Broken chain | `symbols/chain.webp` **new** | Links and bridges | **Portal** | — | — |
 | Purple crystal ball | `symbols/ball-purple.webp` **new** | Rare foresight | **NFT Saga**; "Certain-UnCertainty" class tab | **Creator VIP** | — |
 
@@ -29,7 +29,7 @@ standalone files if the app should use the logo's own trio.
 
 **Where the app shows them:** platform tabs on `/preview`, the `/mpp2.23` tab bar and the platform explorer (one per
 room); the open-markets class tabs; the Account button (your tier); the **Your standing** ladder on `/profile`
-(User → Minor Creator → CR8TR → VIP → Creator VIP). Tiers derive from the engine's `CREATOR_LADDER`;
+(User → Creator → VIP → Creator VIP · Triple 8; founder 2026-12-15). Tiers derive from the engine's `CREATOR_LADDER`;
 `verify/lib/brand-symbols.test.ts` pins them.
 
 ## 2 · MAD Gambit marks and character
