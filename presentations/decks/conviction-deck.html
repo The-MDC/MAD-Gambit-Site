@@ -271,8 +271,8 @@
       <h1>Eight market types. <em>Six of them continuous.</em></h1>
       <p class="lede"><code>market-classifier.ts</code> exports <code>MarketType</code>, eight types: progression, saga, Z-Liar, perpetual, Gossip-Cop, Five Faces, Zeitgeist and Epiphany. Everything after Saga is a continuous family; four are detailed below. Deterministic and heuristic — a priority cascade, no ML. The first rule that matches wins, which is why a 540-day gossip perpetual can never be filed as a Saga. <span class="ev impl">Implemented</span></p>
       <div class="grid g2">
-        <div class="thin"><div class="card"><div class="n">Family one · type zliar</div><div class="t">Z-Liar Meter</div><p>The only family whose subject is a <b>claim</b> rather than a storyline. LieScore runs continuously; each leg resolves on independent corroboration inside 45 days and the next leg opens on the same subject — so the meter never stops. Gate: LieScore ≥ 60 &amp; dopamine. <span class="ev impl">Implemented</span></p></div></div>
-        <div class="thin"><div class="card"><div class="n">Family two · type gossipcop · v1.2</div><div class="t">Gossip-Cop</div><p>Celebrity, tabloid and hearsay sagas with no clean binary end — positions roll while the circus stays live. Satirical layer on the same maths: roast titles, ChaosMeter, card evolution. Gate: perpEligible &amp; ≥365d &amp; isGossip. <span class="ev impl">Implemented</span></p></div></div>
+        <div class="thin"><div class="card"><div class="n">Family one · type zliar</div><div class="t">Z-Liar Meter</div><p>The only family whose subject is a <b>claim</b> rather than a storyline. LieScore runs continuously; each leg resolves on independent corroboration inside 45 days and the next leg opens on the same subject — so the meter never stops. Gate: LieScore above its threshold &amp; dopamine. <span class="ev impl">Implemented</span></p></div></div>
+        <div class="thin"><div class="card"><div class="n">Family two · type gossipcop · v1.2</div><div class="t">Gossip-Cop</div><p>Celebrity, tabloid and hearsay sagas with no clean binary end — positions roll while the circus stays live. Satirical layer on the same maths: roast titles, ChaosMeter, card evolution. Gate: perpEligible &amp; long horizon &amp; isGossip. <span class="ev impl">Implemented</span></p></div></div>
         <div class="thin"><div class="card"><div class="n">Family three · Epiphany type · v1.1</div><div class="t">Perpetual Epiphanies</div><p>Continuous conviction on mental models, adages and urban legends — Murphy, Peter, Hofstadter, Littlewood; Sai Weng Shi Ma, Nana korobi ya oki, "no smoke without fire." <b>They resolve never, by construction.</b> Gate: perpEligible &amp; !isGossip. <span class="ev impl">Implemented</span></p></div></div>
         <div class="thin"><div class="card"><div class="n">Family four · newest</div><div class="t">Open-Market Perpetual</div><p>The newest family in the perpetuals line. Shares the gdelt trigger, the DL-LMSR maker, the Shield, the optimistic oracle and the roll mechanic — what differs is the gate and the leg length. <b>Spec pending:</b> gate condition, leg length, enum treatment, and whether it files under the perpetual type or earns its own value. <span class="ev new">New · not yet in the code taxonomy</span></p></div></div>
       </div>
@@ -310,26 +310,22 @@
       <div class="kicker"><span>06 · The engine</span><span>20 sections of maths · the code is the authority</span></div>
       <h1>The economics are <em>enforced in the contract</em>, built on sound mathematics &mdash; not asserted simply in a deck.</h1>
       <div class="grid g2">
-        <div class="thin"><div class="card"><div class="n">§2 · Conviction — Cobb-Douglas</div>
-          <div class="eq" style="font-size:11.2px">M = t^a · c^b · d^c · ψ^d
-    · (1+π^e) · m_meme · satire
-    · liar · garch_amp</div>
-          <p style="margin-top:9px">How much a position <b>means</b>, not how large it is. Exponents fixed by canon; proprietary coefficients stay server-side. <span class="ev impl">Implemented</span></p></div></div>
-        <div class="thin"><div class="card"><div class="n">§2 · Volatility — GARCH(1,1)</div>
+        <div class="thin"><div class="card"><div class="n">Conviction — Cobb-Douglas form</div>
+          <div class="eq" style="font-size:11.2px">Y = A · Π xᵢ^wᵢ
+ln Y = ln A + Σ wᵢ · ln xᵢ</div>
+          <p style="margin-top:9px">How much a position <b>means</b>, not how large it is. Shown in textbook form; the factors, weights and amplifiers are in the data room. <span class="ev impl">Implemented</span></p></div></div>
+        <div class="thin"><div class="card"><div class="n">Volatility — GARCH(1,1)</div>
           <div class="eq" style="font-size:11.2px">σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁
-ω > 0 · α, β ≥ 0 · α + β < 1
-soft bound σ_min ≤ σ ≤ σ_max
-garch_amp = 1 + κσ</div>
-          <p style="margin-top:9px"><b>The bound is the IP.</b> σ is bounded softly inside [σ_min, σ_max], with no hard edge. Below the floor a market is inert; above the ceiling it is a casino. Conviction gets amplified, never detonated. <span class="ev impl">Implemented</span></p></div></div>
-        <div class="thin"><div class="card"><div class="n">§2 · Market maker — DL-LMSR</div>
+ω &gt; 0 · α, β ≥ 0 · α + β &lt; 1</div>
+          <p style="margin-top:9px">Yesterday&rsquo;s turbulence informs today&rsquo;s, with a soft bound so conviction is amplified, never detonated. Calibration and bound values are in the data room. <span class="ev impl">Implemented</span></p></div></div>
+        <div class="thin"><div class="card"><div class="n">Market maker — LMSR</div>
           <div class="eq" style="font-size:11.2px">C(q) = b·ln Σ e^(qᵢ/b)
-P(i) = e^(qᵢ/b) / Σ e^(qⱼ/b)</div>
-          <p style="margin-top:9px">A continuous book — buying moves price along a curve instead of matching an order. Liquidity <code>b</code> scales with volume. Half-Kelly default with position cap and δ-limit. <span class="ev impl">Implemented</span></p></div></div>
-        <div class="thin"><div class="card"><div class="n">§4 · The layer that can say "do nothing"</div>
-          <div class="eq" style="font-size:11.2px">propagateTree → voiEstimate
-→ computeEdge → shouldAct
-→ Kelly f* → position cap</div>
-          <p style="margin-top:9px">Log-odds beliefs fan out; value-of-information prices each branch. <b>Kelly is never called on a branch the tree has not cleared.</b> <span class="ev impl">Implemented</span></p></div></div>
+pᵢ = e^(qᵢ/b) / Σ e^(qⱼ/b)</div>
+          <p style="margin-top:9px">A continuous book &mdash; buying moves price along a curve instead of matching an order. Sizing follows the Kelly criterion, f* = (bp &minus; q)/b, scaled down. <span class="ev impl">Implemented</span></p></div></div>
+        <div class="thin"><div class="card"><div class="n">The layer that can say "do nothing"</div>
+          <div class="eq" style="font-size:11.2px">EVPI = E[maxₐ U] − maxₐ E[U]
+act only if the gain beats the cost</div>
+          <p style="margin-top:9px">Beliefs update by Bayes&rsquo; rule; value-of-information decides whether acting is worth it. <b>Sizing is never called on a branch the tree has not cleared.</b> <span class="ev impl">Implemented</span></p></div></div>
       </div>
       <h2>Contract architecture &mdash; built on the Morpho pattern</h2>
       <p class="lede">The contracts follow <strong>Morpho Blue's design discipline</strong>: a minimal immutable core, permissionless market creation, and <strong>risk isolated per market</strong> rather than pooled across the protocol. A Morpho market is defined by five fixed parameters &mdash; collateral asset, loan asset, LLTV, oracle, interest-rate model &mdash; and once deployed, the rules never change. <span class="ev val">Morpho docs, verified</span></p>
@@ -447,7 +443,7 @@ P(i) = e^(qᵢ/b) / Σ e^(qⱼ/b)</div>
           <tr><td class="now">Who is the counterparty?</td><td>Other traders + MMs</td><td>The house</td><td class="num">The book · creator earns 28.8%, 40% at 25K+, 60% VIP · Triple 8</td></tr>
           <tr><td class="now">Can the subject be a belief?</td><td>No</td><td>No</td><td class="num">Yes — Epiphanies</td></tr>
           <tr><td class="now">Can the system decline to act?</td><td>n/a</td><td>n/a</td><td class="num">Yes — VoI gate</td></tr>
-          <tr><td class="now">Is loss mitigation priced off the book?</td><td>No</td><td>No</td><td class="num">Yes — P(win)·√σ</td></tr>
+          <tr><td class="now">Is loss mitigation priced off the book?</td><td>No</td><td>No</td><td class="num">Yes — priced off the book</td></tr>
           <tr><td class="now">Is classification auditable?</td><td>Manual</td><td>Manual</td><td class="num">Deterministic cascade</td></tr>
         </tbody>
       </table></div>
@@ -469,8 +465,8 @@ P(i) = e^(qᵢ/b) / Σ e^(qⱼ/b)</div>
           </ul></div></div>
       </div>
       <h2>MAD Shield — the mechanism, stated precisely</h2>
-      <div class="eq">Premium = Stake × P(win) × √Volatility × SafetyMargin      clamped into the 2–4% band
-recovery 28.8% standard · 40% MAXIMUM stop-loss · φ = 1.618033988749895</div>
+      <div class="eq">premium = (1 + θ) · E[loss]      textbook form · capped to the 2–4% band
+recovery 28.8% standard · 40% MAXIMUM stop-loss</div>
       <p class="lede" style="margin-top:14px">Opt-in, fee-funded loss mitigation. <strong>The price of protection moves with the market it protects</strong> — that is the differentiator, not the existence of a pool. <span class="ev impl">Premium maths implemented</span> <span class="ev demo">Vault + Foundry tests</span></p>
       <div class="stop"><b>Language that must never appear.</b> "Insurance" · "rug protection" · "no counterparty risk" · "regulatory-safe" · "industry's first" · "SEC compliant". Each is a legal conclusion you have not paid for or a claim you cannot evidence. <span class="ev fix">Removed from prior decks</span></div>
       <div class="warn"><b>Name the tension before they find it.</b> Shield recovery protects capital <em>and</em> flattens the felt range of an outcome — at the 40% maximum recovery, up to two-fifths of the loss signal is removed. That is why recovery runs from 28.8% to a 40% maximum, not 100%. The mechanism is deliberately not universal, and saying so is worth more than the mechanism.</div>
@@ -758,7 +754,7 @@ supply     0      (nothing minted)</div>
           <tr><td class="num">32</td><td class="was">Three perpetual families</td><td class="now"><b style="color:#2fd98a">Four</b> — Open-Market Perpetual added. Gate, leg length and enum treatment pending</td><td>Founder update · 4 Sep 2026</td></tr>
                   <tr><td class="num">33</td><td class="was">Creator share a flat 40%; platform a flat 60% split 35/25/10/30</td><td class="now"><b>CREATOR_LADDER</b> &mdash; creator 28.8% default / 40% at a 25K+ following, of the gross fee, on creator-made markets only; 60% for VIP seats (4,888) and Triple 8 Golden Ticket holders (founder 2026-12-15; the 12-market and CR8TR traction rungs are retired). Community+DAO takes 28.8% of platform net, after the creator cut. Per 10,000 volume at the 40% rung: gross 188.00 · creator 75.20 · platform net 112.80 · community 32.4864 · protocol 80.3136</td><td>Founder canon &middot; Engine Room §13 items 08 and 11</td></tr>
           <tr><td class="num">34</td><td class="was">28.8% of gross, held flat at $5.41 (CREATOR_LADDER table and <code>#splitFee</code>)</td><td class="now"><b>Settled 2026-08-27: platform net.</b> Community takes 28.8% of platform net, after the creator cut — never of gross, so it is not flat across rungs. The $5.41-flat reading is retired. The 35/25/10/30 platform allocation is an open founder decision (item 12)</td><td>Engine Room §13 item 08 &middot; founder ruling 2026-08-27</td></tr>
-          <tr><td class="num">35</td><td class="was">GARCH &sigma; described as living across [σ_min, σ_max]</td><td class="now">Unconditional &sigma; from (&omega;, &alpha;, &beta;) sits <b>below the floor</b>. The bound&rsquo;s floor is <b>binding at rest</b> (a soft bound, no hard edge); &sigma; sits at the floor absent shocks and garch_amp spans a bounded range</td><td>Derived &middot; &omega;/(1&minus;&alpha;&minus;&beta;)</td></tr>
+          <tr><td class="num">35</td><td class="was">GARCH &sigma; described as living across [σ_min, σ_max]</td><td class="now">σ is softly bounded, with no hard edge. The calibration and where σ rests against the bound are in the data room</td><td>Data room &middot; engine formulas</td></tr>
           <tr><td class="num">36</td><td class="was">Shield recovery 28.8% / 40% shielded / <b>60% Whale</b></td><td class="now"><b>28.8% standard rising to a 40% MAXIMUM stop-loss</b> &mdash; caps 28.8 / 32.8 / 36.8 / 40 by stake tier. There is no 60% Shield tier: engine spec S26 (PR 294, 2026-12-15) removed the 60% rung from the code too</td><td>Engine Room §13 item 10 &middot; Founder canon &middot; 4 Sep 2026</td></tr>
           <tr><td class="num">37</td><td class="was">Creator 60% as a traction rung anyone reaches</td><td class="now">Creator share is <b>28.8%, 40% at a 25K+ following</b>, of the gross fee. 60% goes to VIP seats (4,888) and to Triple 8 Golden Ticket holders &mdash; separate grants, not traction rungs</td><td>Engine Room §13 item 11 &middot; Founder canon &middot; 15 Dec 2026</td></tr>
           <tr><td class="num">38</td><td class="was">&sect;12b brand-move and ad-revenue-loss projections listed as roadmap</td><td class="now"><b>Retired at the surface.</b> Both require a named entity; the statement-only rule forbids one. Internal telemetry or category-level index only &mdash; never against a named company or person</td><td>Founder canon &middot; 4 Sep 2026</td></tr>
@@ -800,109 +796,43 @@ supply     0      (nothing minted)</div>
 
     <!-- ===== APPENDIX C ===== -->
     <section class="slide"><div class="pad">
-      <div class="kicker"><span>Appendix C · from the Engine Room (single maths source)</span><span>Maths</span></div>
-      <h1>The raw maths, <em>one source</em>.</h1>
-      <h2>§2 · Conviction &amp; continuous markets</h2>
-      <div class="eq"><b>MADConv</b>       M = t^a · c^b · d^c · ψ^d · (1+π^e) · m_meme · satire · liar · garch_amp
-                  gambit-game-math.ts#calculateConviction · safe wrapper #calculateConvictionSafe
-
-<b>GARCH(1,1)</b>    σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁          garch_amp = 1 + κσ
-                  ω > 0 · α, β ≥ 0 · α + β < 1 · softly bounded σ_min ≤ σ ≤ σ_max · #garchUpdate
-
-<b>DL-LMSR</b>       C(q) = b·ln Σ e^(qᵢ/b)               P(i) = e^(qᵢ/b) / Σ e^(qⱼ/b)
-                  #calculateDLLMSRCost · #calculateDLLMSRPrice · b via #calculateVolumeScalingAlpha
-
-<b>Kelly</b>         f* = (p·(b+1) − 1) / b               half-Kelly default, scale 0.5
-                  #kellyFraction · cap #calculateDeltaLimit(multiplier, convictionStake)</div>
-      <h2>§3–§5 · Liar meter, Bayesian layer, Shield</h2>
-      <div class="eq"><b>LieScore</b>      Σ wᵢ·(LinguisticDeception, ContextualContradiction, SentimentShift, VocalAnomaly)
-<b>LieImpact</b>     LieScore × EconMult × ψ_agg × VolAmp
-<b>Perp trigger</b>  P = 1 − exp(−k · matches · themeWeight · (1+velocity))          bounded 0..1
-                  emotion weights: shame > anger > disgust > fear > sadness > 0 > joy
-
-<b>Hybrid</b>        madconvHybridUpdate = M^γ · (1 + β·bayes)
-                  propagateTree (depth 64) · voiEstimate · computeEdge · shouldAct · brierScore / logScore
-
-<b>Shield</b>        Premium = Stake × P(win) × √Volatility × SafetyMargin      clamped 2–4%
-                  recovery 28.8% standard · 40% shielded · φ = 1.618033988749895</div>
-      <h2>§6–§12 · Fee, yield, governance, temporal</h2>
-      <div class="eq"><b>Fee</b>           grossFee     = volume · 1.88%                       FEE_BPS 188
-                  creatorCut   = isCreator ? grossFee · 40% : 0
-                  communityCut = (grossFee − creatorCut) · 28.8%   ← platform net, settled 2026-08-27
-                  furnace burn ≤ 4.9% / 30d · #calculateFurnaceBurnPercent
-
-<b>Yield</b>         yield = baseTierAPY × (1 + clout / 200)      clout 0–200 · APY cap 68%
-<b>Governance</b>    quadraticMatch = (Σ √cᵢ)²   ·   voting power = √stake, cap 24×
-                  Threshold = baseThreshold · (1 + governanceWeight / G)
-<b>Temporal</b>      phase = ((t − t₀) mod T_syn) / T_syn
-                  illumination = (1 − cos 2π·phase) / 2   ·   multiplier = 1 + k · illumination</div>
-      <h2>§12b · spec only — not in code</h2>
-      <div class="eq" style="color:#9aa3bd;border-color:rgba(154,163,189,.4);background:rgba(154,163,189,.05)">ProjectedStockMove_t = LieScore · σ_t · k_category            k > 0   ← RETIRED AT SURFACE
-AdRevenueLoss_t      = LieScore · σ_t · k₂ ($M)            conf a + b·LieScore  ← RETIRED AT SURFACE
-
-    Both require a named entity to mean anything. Under the statement-only disclosure rule they
-    cannot be published. Keep as internal risk telemetry, or recast at CATEGORY level — k_category
-    already carries a category coefficient, so the output can be a category impact index with no
-    identified subject. Never surface either against a named company or person.
-dI/dt                = β · E_agg(t) · (M − I(t)) · (1 + η · Conv̄(t))
-t_eff                = ∫₀ᵀ a(u) · e^(−λ(T−u)) du
-
-Unimplemented. The virality ODE and effective-time integral ship only as discrete
-approximations — #viralityIndex, #attentionDecay, #temporalDecay, #stochasticDecay.</div>
-      <p class="foot" style="text-align:left;padding-top:22px">Sourced from MADdegen/MAD-MPP-2.23 @ main — docs/maths/MAD_GAMBIT_MATHS_ENGINE.html §1–§20, cross-checked against verify/lib/gambit-game-math.ts. On-chain read via Blockscout, Arbitrum One, 4 September 2026. EWOR figures from public sources, September 2026.</p>
+      <div class="kicker"><span>Appendix C · the textbook maths</span><span>Maths</span></div>
+      <h1>The maths, <em>in general form</em>.</h1>
+      <p class="lede">Each line is the standard published form of one piece of the engine. MAD Gambit&rsquo;s own composition, parameters, bounds and reserve rules are shared with invited investors in the data room at madg.fun/dataroom.</p>
+      <h2>Pricing and volatility</h2>
+      <div class="eq"><b>LMSR</b>          C(q) = b·ln Σ e^(qᵢ/b)        pᵢ = e^(qᵢ/b) / Σ e^(qⱼ/b)        worst case ≤ b·ln n      Hanson 2003
+<b>GARCH(1,1)</b>    σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁    ω &gt; 0 · α, β ≥ 0 · α + β &lt; 1             Bollerslev 1986
+<b>TWAP</b>          (1/T) ∫ p(t) dt over a window T                                          standard</div>
+      <h2>Conviction, sizing and belief</h2>
+      <div class="eq"><b>Cobb-Douglas</b>  Y = A · Π xᵢ^wᵢ                                                         Cobb &amp; Douglas 1928
+<b>Kelly</b>         f* = (b·p − q) / b,  fractional f = λ·f*                                Kelly 1956
+<b>Bayes</b>         logit(p′) = logit(p) + ln LR                                            Bayes 1763
+<b>VoI</b>           EVPI = E[maxₐ U] − maxₐ E[U]                                            Raiffa &amp; Schlaifer 1961
+<b>Scoring</b>       Brier = (1/N) Σ (f − o)²   ·   log score = (1/N) Σ ln f                Brier 1950 · Good 1952</div>
+      <h2>Signals, protection, fees and governance</h2>
+      <div class="eq"><b>Signal</b>        S = Σ wᵢ·xᵢ   ·   p = 1 / (1 + e^(−S))                               standard
+<b>Trigger</b>       P(≥ 1 event in t) = 1 − e^(−λt)                                          Poisson
+<b>Protection</b>    premium = (1 + θ) · E[loss]                                              actuarial
+<b>Reserve</b>       R ≥ max over outcomes of loss  ·  ES_α = E[loss | loss ≥ VaR_α]          Artzner et al. 1999
+<b>Fee</b>           fee = volume · 1.88%                                                     canon
+<b>Rewards</b>       Rᵤ = Y · wᵤ / Σ wⱼ                                                      pro rata
+<b>Governance</b>    match = (Σ √cᵢ)² − Σ cᵢ   ·   cost of v votes = v²                       Buterin, Hitzig &amp; Weyl 2019
+<b>Diffusion</b>     dN/dt = (p + q·N/M) · (M − N)                                            Bass 1969</div>
+      <p class="foot" style="text-align:left;padding-top:22px">General forms only. The production formulas, constants and the engine specification are in the data room.</p>
     </div></section>
 
     <!-- ===== APPENDIX D · VALIDATION ===== -->
     <section class="slide"><div class="pad">
-      <div class="kicker"><span style="color:#2fd98a">Appendix D &middot; validation pass</span><span>Every number re-derived &middot; 4 Sep 2026</span></div>
-      <h1>Independently checked. <em>Nineteen findings.</em></h1>
-      <p class="lede">Every arithmetic claim in this deck re-derived from first principles and cross-referenced against the Engine Room &sect;1&ndash;&sect;13, the CREATOR_LADDER, and an on-chain read. <span class="ev val">Verified</span> means the number reproduces. <span class="ev block">Finding</span> means it does not, or cannot be checked.</p>
-      <div class="scroll"><table>
-        <thead><tr><th>#</th><th>Claim</th><th>Check</th><th>Result</th></tr></thead>
-        <tbody>
-          <tr><td class="num">V1</td><td class="now">Creator ladder residuals</td><td class="mono">gross − creator − community</td><td><span class="ev fix">Superseded</span> Settled 2026-08-27 and 2026-12-15: creator is 28.8% / 40% (25K+) / 60% (VIP · Triple 8) of gross; community is 28.8% of platform net, after the creator cut. The published table&rsquo;s gross base for the creator share is correct. Per 10,000 at the 40% rung: creator 75.20 · community 32.4864 · protocol 80.3136</td></tr>
-          <tr><td class="num">V2</td><td class="now">Community+DAO constant across rungs</td><td class="mono">28.8% &times; platform net</td><td><span class="ev fix">Superseded</span> Community+DAO is 28.8% of platform net, not of gross, so it is not constant across rungs (32.4864 per 10,000 at the 40% rung). The $5.41-flat reading is retired</td></tr>
-          <tr><td class="num">V3</td><td class="now">GARCH stationarity</td><td class="mono">&alpha;+&beta; &lt; 1</td><td><span class="ev val">Verified</span> stationary and well-formed</td></tr>
-          <tr><td class="num">V4</td><td class="now">GARCH resting volatility</td><td class="mono">&sigma; = &radic;(&omega;/(1&minus;&alpha;&minus;&beta;))</td><td><span class="ev block">Finding</span> Resting &sigma; sits <b>below the floor</b>. The floor binds at rest &mdash; &sigma; only leaves it on a shock</td></tr>
-          <tr><td class="num">V5</td><td class="now">garch_amp effective range</td><td class="mono">1 + &kappa;&sigma; over the bound</td><td><span class="ev val">Verified</span> Bounded swing, far narrower than the equation suggests at first glance</td></tr>
-          <tr><td class="num">V6</td><td class="now">Kelly formula</td><td class="mono">f* = (p(b+1)&minus;1)/b</td><td><span class="ev val">Verified</span> algebraically identical to (bp&minus;q)/b. Correct</td></tr>
-          <tr><td class="num">V7</td><td class="now">Perp trigger saturation</td><td class="mono">P = 1 &minus; e<sup>&minus;k&middot;n</sup></td><td><span class="ev val">Verified</span> bounded 0..1 and concave in matches. "Past a handful of matches, more coverage buys almost nothing" holds</td></tr>
-          <tr><td class="num">V8</td><td class="now">Lunar cycle constant</td><td class="mono">synodic month in ms</td><td><span class="ev val">Verified</span> matches the true synodic month</td></tr>
-          <tr><td class="num">V9</td><td class="now">Lunar epoch</td><td class="mono">reference new moon</td><td><span class="ev val">Verified</span> matches the documented reference date</td></tr>
-          <tr><td class="num">V10</td><td class="now">&phi; constant</td><td class="mono">(1+&radic;5)/2</td><td><span class="ev val">Verified</span> 1.618033988749895 &mdash; correct to all 15 places</td></tr>
-          <tr><td class="num">V20</td><td class="now">Deck size</td><td class="mono">TOTAL_DECK_SIZE</td><td><span class="ev val">Verified in source</span> 992. Card Bible decomposition 112 + 784 + 56 + 32 + 8 sums to the same figure (784 = 112 × 7) — Bible and code agree</td></tr>
-          <tr><td class="num">V21</td><td class="now">Pack drop weights</td><td class="mono">Σ RARITY_DROP_WEIGHTS</td><td><span class="ev val">Verified</span> = exactly <b>1,000</b> (568/236/120/60/10/6). Integer math, no float drift. Mythic excluded from packs</td></tr>
-          <tr><td class="num">V22</td><td class="now">Tournament prize ladder</td><td class="mono">Σ TOURNAMENT_PRIZES_BPS</td><td><span class="ev block">Finding</span> = <b>9,200 bps (92%)</b>. <b>800 bps unallocated.</b> The table does not close</td></tr>
-          <tr><td class="num">V23</td><td class="now">Card staking APY ceiling</td><td class="mono">RARITY_TABLE.stakingApy</td><td><span class="ev fix">Corrected</span> caps at <b>88% (Mythic)</b>, not 68%. 68% is Golden Hand. Prior drafts were wrong</td></tr>
-          <tr><td class="num">V24</td><td class="now">Shield recovery ceiling</td><td class="mono">shieldRecovery() · SHIELD_RECOVERY_WHALE_PCT</td><td><span class="ev fix">Fixed</span> engine spec S26 (PR 294, 2026-12-15) removed the 60% rung; code and canon now both cap the Shield at 40%. <code>shieldPhiRatio()</code> still multiplies a 0.6 base for VIP and is open</td></tr>
-          <tr><td class="num">V25</td><td class="now">$MADx staking ladder in code</td><td class="mono">STAKING_TIERS</td><td><span class="ev block">Confirmed stale</span> code ships Gold 2,500/28 &middot; Platinum 10,000/42 &middot; Diamond 50,000/58 &mdash; the retired mastersheet set. The Engine Room canon (the eights ladder) has not been applied to the code</td></tr>
-          <tr><td class="num">V26</td><td class="now">Card contract test coverage</td><td class="mono">contracts/test/</td><td><span class="ev val">Stale claim retired</span> MADCard1155.t.sol (155 lines) and MADCard721.t.sol (105) exist. "Zero coverage" is out of date</td></tr>
-          <tr><td class="num">V27</td><td class="now">MADStaking.sol</td><td class="mono">contracts/src/</td><td><span class="ev block">Confirmed absent</span> only FounderRegistry, MADCard1155, MADCard721, MADShieldVault. Staking is TypeScript only</td></tr>
-          <tr><td class="num">V11</td><td class="now">Fibonacci VRS triggers</td><td class="mono">[5,8,13,21,34]</td><td><span class="ev val">Verified</span> consecutive Fibonacci</td></tr>
-          <tr><td class="num">V12</td><td class="now">Loss aversion</td><td class="mono">&lambda; vs Kahneman&ndash;Tversky</td><td><span class="ev val">Verified</span> "slightly above the literature" is accurate</td></tr>
-          <tr><td class="num">V13</td><td class="now">Furnace cap 4.9% / 30d</td><td class="mono">(1&minus;0.049)&sup1;&sup2;</td><td><span class="ev block">Finding</span> compounds to <b>45.3% of supply per year</b> at the cap. A ceiling, not a target &mdash; but a very high one. State it as a governance limit, never as a burn rate</td></tr>
-          <tr><td class="num">V14</td><td class="now">Y3 revenue vs volume</td><td class="mono">$121.4M &divide; $3,000M</td><td><span class="ev fix">Retired</span> $121.4M is retired, not canon (it implied a 4.05% blended take against a 1.88% rake; $65.0M was unexplained). No single Year-3 figure is canon. The modelled gross fees run 0.46 / 2.32 / 7.12 / 16.46 US$M for Years 1&ndash;4 &mdash; a model, not a forecast</td></tr>
-          <tr><td class="num">V15</td><td class="now">Revenue growth shape</td><td class="mono">Y1&rarr;Y2, Y2&rarr;Y3</td><td><span class="ev fix">Retired</span> Checked the old 9.6 / 48 / 121.4 shape (5.0&times; then 2.53&times;). The modelled base case replaces it and has not been re-checked here</td></tr>
-          <tr><td class="num">V16</td><td class="now">Protocol take at each rung</td><td class="mono">28.8% of platform net</td><td><span class="ev fix">Superseded</span> Net is defined: community is 28.8% of platform net, after the creator cut. Protocol take per 10,000 at the 40% rung is 80.3136 of a 188.00 gross fee. The old 11.2% VIP-rung residual was a gross-basis figure and is retired</td></tr>
-          <tr><td class="num">V17</td><td class="now">Seed equity at $12M pre</td><td class="mono">r &divide; (12+r)</td><td><span class="ev val">Verified</span> canon $1.48M &rarr; 10.98%, $2.24M &rarr; 15.73%. The OV deck's $2.888M for 30% implies a <b>$6.74M pre</b>, not $12M</td></tr>
-          <tr><td class="num">V18</td><td class="now">Staking ladder</td><td class="mono">three conflicting sets in one document</td><td><span class="ev block">Finding</span> two retired sets &mdash; the mastersheet (Gold 2,500/28, Platinum 10K/42, Diamond 50K/58) and the old &sect;13 set (Gold 2K/26, Diamond 10K/35, Obsidian 50K/50) &mdash; and the shipped code all differ from canon. Canon is the eights ladder in the Engine Room (Bronze 88/8.8, Silver 888/18.8, Gold 8,888/28.8, MAD Tier 88,888/38.8). Platinum disappears in canon. The code must move</td></tr>
-          <tr><td class="num">V19</td><td class="now">$MADx contract</td><td class="mono">Blockscout, Arbitrum One + Nova</td><td><span class="ev fix">Corrected</span> 0xB61&hellip; resolves to &ldquo;Serpentine Orkain&rdquo; ORKx &mdash; a different token (unverified, 60.07 supply, 2 holders, zero transfers), not $MADx. The real $MADx is 0x6972370e1caAA3624F37D7e87C28e1089D00151f (founder-confirmed 2026-10-26): contract exists and is verified; nothing minted, total supply reads 0 on-chain</td></tr>
-        </tbody>
-      </table></div>
-      <h2>Claims that cannot be validated from any source available</h2>
+      <div class="kicker"><span style="color:#2fd98a">Appendix D &middot; validation pass</span><span>Data room</span></div>
+      <h1>Independently checked. <em>Shared in the data room.</em></h1>
+      <p class="lede">Every arithmetic claim in this deck was re-derived from first principles and cross-referenced against the engine and an on-chain read. Because the pass reproduces the engine&rsquo;s own constants, it sits with the full maths in the data room at madg.fun/dataroom.</p>
+      <h2>Canon checks that stay public</h2>
       <ul class="tight">
-        <li><b>TAM $192.1B and $167B+</b> &mdash; neither carries a citation. Two different numbers, no source for either</li>
-        <li><b>SAM $500M / SOM $50M</b> &mdash; unsourced, retired with the TAM slide</li>
-        <li><b>"3x founder, 1 exit"</b> &mdash; the exit is unnamed and therefore uncheckable</li>
-        <li><b>15,000 pre-registered</b> &mdash; collection method and date not documented</li>
-        <li><b>Absorption 82&ndash;85%</b> (staking) &mdash; appears in the Engine Room with no derivation</li>
-        <li><b>"Liquidity bond"</b> &mdash; named in the moat, absent from code and the Engine Room</li>
-        <li><b>Open-Market Perpetual</b> &mdash; gate, leg length and enum treatment not yet specified</li>
-        <li><b>De-identification test</b> &mdash; the statement-only rule has no implemented check that a quote plus context does not identify the speaker</li>
-        <li><b>Gossip-Cop disclosure policy</b> &mdash; the family that names people has no equivalent rule</li>
-        <li><b>Monte Carlo Shield solvency</b> &mdash; referenced as "in the data room"; assumptions and sample size not published</li>
+        <li><b>Seed equity at $12M pre</b> &mdash; r &divide; (12 + r): $1.48M &rarr; 10.98%, $2.24M &rarr; 15.73%</li>
+        <li><b>Fee</b> &mdash; 1.88% of volume on every market; community 28.8% of platform net, after the creator cut</li>
+        <li><b>Creator share</b> &mdash; 28.8% for everyone, 40% at a 25K+ following, 60% for VIP seats and Triple 8 Golden Ticket holders, on creator-made markets only</li>
+        <li><b>MAD Shield</b> &mdash; recovery 28.8% standard, 40% maximum</li>
       </ul>
-      <div class="new"><b>What this pass is worth in the room.</b> Twelve of nineteen checks reproduce exactly &mdash; including every constant in the temporal and behavioural layers, which is unusual and worth pointing at. The seven findings are all <em>disclosable</em>: each has a one-sentence honest answer, and none of them is fatal. What would be fatal is being shown one of them by a stranger.</div>
     </div></section>
 
     <!-- ===== APPENDIX E · VC DILIGENCE PACK ===== -->
