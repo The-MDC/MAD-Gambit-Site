@@ -36,7 +36,7 @@ Sources: **Brief** = *MAD-Gambit-Infographic-Exec-Brief-& IP-Hotheet.pdf* (Drive
 
 ## Left out on purpose
 
-- **Investment terms** (the $15–20K, $360–500K and $1.48M–$2.24M asks; the first-investor 2× token offer; valuation). The Deck itself says
+- **Investment terms** (the $15–20K, $350K–$600K and $1.48M–$2.24M asks; the first-investor 2× token offer; valuation). The Deck itself says
   structure is "to be confirmed with counsel". A public page is not the place for an offer. They go in the data room.
 - **Proprietary values**: GARCH ω α β, Cobb-Douglas weights, emotion weights, Z-Liar weights, DL-LMSR `b`. The Brief says these are NDA.
 - **Year-3 revenue and category statistics** (the model's $121.4M, $3.03B volume, $52.9B/month category volume, incumbent valuations).
