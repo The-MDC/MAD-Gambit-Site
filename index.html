@@ -120,7 +120,7 @@
     <div class="head rv">
       <p class="eyebrow">The live maths engine</p>
       <h2>Six steps from <span class="gold">headline to price.</span></h2>
-      <p class="lede">Every claim carries a state: <span class="chip s-impl">Implemented</span> in code, <span class="chip s-design">In design</span>, <span class="chip s-plan">Planned</span>. The code is the implementation authority. Equations are shown in general form; coefficients and weights stay server-side.</p>
+      <p class="lede">Every claim carries a state: <span class="chip s-impl">Implemented</span> in code, <span class="chip s-design">In design</span>, <span class="chip s-plan">Planned</span>. The code is the implementation authority. Equations are shown in their textbook form; MAD Gambit&rsquo;s own formulas, coefficients and weights are shared in the data room.</p>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Engine steps" data-tabs="engine">
@@ -153,8 +153,8 @@
     <div class="panel" role="tabpanel" id="p-vol" aria-labelledby="t-vol" hidden>
       <div class="row"><h3>Volatility</h3><span class="chip s-impl">Implemented</span></div>
       <p>GARCH(1,1) lets yesterday's turbulence inform today's. A soft bound keeps a market interesting without turning it into a casino: conviction is amplified, never detonated.</p>
-      <div class="eq">σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁ &nbsp;·&nbsp; σ softly bounded to [0.09, 0.68]</div>
-      <p class="fine" style="margin-top:10px">The floor sits above the unconditional level, so the bound applies even at rest. It is soft, with no hard edge.</p>
+      <div class="eq">σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁ &nbsp;·&nbsp; α + β &lt; 1</div>
+      <p class="fine" style="margin-top:10px">σ is softly bounded, with no hard edge. The calibration and bound values are shared in the data room.</p>
     </div>
     <div class="panel" role="tabpanel" id="p-prc" aria-labelledby="t-prc" hidden>
       <div class="row"><h3>Price</h3><span class="chip s-impl">Implemented</span></div>
@@ -165,7 +165,7 @@
     <div class="panel" role="tabpanel" id="p-shd" aria-labelledby="t-shd" hidden>
       <div class="row"><h3>Protect</h3><span class="chip s-impl">Implemented</span></div>
       <p>MAD Shield is opt-in, fee-funded loss mitigation with capped recovery. Its premium is priced off the same book as the bet, so protection costs more where the market is more volatile. It is not insurance and it is not a guarantee.</p>
-      <div class="eq">premium ∝ stake × P(win) × σ × K &nbsp;·&nbsp; clamped to 2–4% of stake<br>recovery: 28.8% standard, rising to a 40% maximum</div>
+      <div class="eq">premium = (1 + θ) · E[loss] &nbsp;·&nbsp; capped to 2–4% of stake<br>recovery: 28.8% standard, rising to a 40% maximum</div>
       <p class="fine" style="margin-top:10px">Shield solvency modelling is not yet published.</p>
     </div>
   </div>

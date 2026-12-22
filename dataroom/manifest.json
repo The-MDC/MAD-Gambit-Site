@@ -1,13 +1,55 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-22",
   "source": "juan/8fundraising (folder not yet located; documents are added here once it is)",
   "sections": [
-    { "id": "overview", "title": "Overview", "summary": "What MAD Gambit is, the raise, and the key figures.", "docs": [] },
-    { "id": "deck", "title": "Pitch deck", "summary": "The current investor deck.", "docs": [] },
-    { "id": "financials", "title": "Financials and model", "summary": "Financial model, projections and use of funds.", "docs": [] },
-    { "id": "tokenomics", "title": "Tokenomics and maths engine", "summary": "Token design, fee split and the market engine.", "docs": [] },
-    { "id": "legal", "title": "Legal and entity", "summary": "Entity documents, IP and terms.", "docs": [] },
-    { "id": "team", "title": "Team", "summary": "Founder and team.", "docs": [] },
-    { "id": "roadmap", "title": "Roadmap", "summary": "Milestones and delivery plan.", "docs": [] }
+    {
+      "id": "overview",
+      "title": "Overview",
+      "summary": "What MAD Gambit is, the raise, and the key figures.",
+      "docs": []
+    },
+    {
+      "id": "deck",
+      "title": "Pitch deck",
+      "summary": "The current investor deck.",
+      "docs": []
+    },
+    {
+      "id": "financials",
+      "title": "Financials and model",
+      "summary": "Financial model, projections and use of funds.",
+      "docs": []
+    },
+    {
+      "id": "tokenomics",
+      "title": "Tokenomics and maths engine",
+      "summary": "Token design, fee split and the market engine. MAD Gambit's own formulas and parameters live here only.",
+      "docs": [
+        {
+          "title": "Engine Room, full interactive edition",
+          "file": "/dataroom/docs/engine-room.html",
+          "type": "Interactive deck",
+          "note": "The complete §1–§20 engine room wired to the shipped constants. Moved here from the public presentations."
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "title": "Legal and entity",
+      "summary": "Entity documents, IP and terms.",
+      "docs": []
+    },
+    {
+      "id": "team",
+      "title": "Team",
+      "summary": "Founder and team.",
+      "docs": []
+    },
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "summary": "Milestones and delivery plan.",
+      "docs": []
+    }
   ]
 }

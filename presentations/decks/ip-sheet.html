@@ -199,7 +199,7 @@
       <tr><td class="nm">Perp trigger</td><td>Prices the probability a storyline has no clean terminal date, from GDELT match count, theme weight and emotion-weighted scandal velocity</td><td class="mn">gdelt.ts · sentiment.ts<br>VADER lexicon, not a transformer</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Open-Market Perp</td><td>Fourth perpetual family. Shares the gdelt trigger, DL-LMSR maker, Shield, optimistic oracle and roll mechanic &mdash; gate, leg length and enum treatment pending</td><td class="mn">In design</td><td><span class="ev vl" style="color:#2fd98a;border-color:rgba(47,217,138,.5);background:rgba(47,217,138,.1)">New</span></td></tr>
       <tr><td class="nm">Market classifier</td><td>Deterministic cascade into eight types: progression · saga · zliar · perp · gossipcop · faces · zeitgeist · epiphany. Writes the market title and resolution criteria</td><td class="mn">market-classifier.ts</td><td><span class="ev im">Implemented</span></td></tr>
-      <tr><td class="nm">MAD Shield</td><td>Opt-in, fee-funded stop-loss. Premium clamped to a 2–4% band; recovery 28.8% standard rising to a 40% maximum; φ-weighted ratio</td><td class="mn">#calculateShieldPremium<br>Shield vault + Foundry tests</td><td><span class="ev im">Maths</span> <span class="ev dm">Vault</span></td></tr>
+      <tr><td class="nm">MAD Shield</td><td>Opt-in, fee-funded stop-loss. Premium clamped to a 2–4% band; recovery 28.8% standard rising to a 40% maximum</td><td class="mn">#calculateShieldPremium<br>Shield vault + Foundry tests</td><td><span class="ev im">Maths</span> <span class="ev dm">Vault</span></td></tr>
       <tr><td class="nm">Fee architecture</td><td>1.88% global rake; creator takes 28.8% of the gross on creator-made markets, 40% at a 25K+ following, 60% for VIP and Triple 8; community treasury takes 28.8% of platform net; protocol keeps the rest, with the allocation of the protocol's remainder (operations, Shield pool, burn) to be set. Furnace burns up to 4.9% of supply per 30 days at most — a cap, subject to change and market conditions</td><td class="mn">#splitFee<br>revenue-engine.ts</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Morpho-pattern contracts</td><td>Minimal immutable core, permissionless market creation, <b>risk isolated per market rather than pooled</b> — so one manipulated market cannot reach the rest of the venue</td><td class="mn">Architecture pattern · Morpho Blue</td><td><span class="ev cn">Design</span></td></tr>
       <tr><td class="nm">Market+ / P2P escrow</td><td>Venue for all digital assets, and a decentralised non-custodial escrow for token and digital-asset swaps — both on the same 1.88% rake</td><td class="mn">Planned</td><td><span class="ev cn">Planned</span></td></tr>
@@ -208,8 +208,8 @@
       <tr><td class="nm">Card loop</td><td>Rarity Common 88 → Mythic 99,999 one-of-one (1,136× span); Dutch-decay booster pricing at 4.88 $MADx / 5 cards; wear accrual per rarity; <b>Affliction on a loss, Golden Aura on a win</b> — outcome-driven evolution</td><td class="mn">Pricing + evolution in code</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Card staking</td><td><code>yield = baseTierAPY × (1 + clout/200)</code> — clout 0–200, multiplier 1.00×–2.00×, base APY 8.8% to 38.8% by tier (77.6% at full clout). Rewards from a separately funded reserve; a stake never funds another's</td><td class="mn">#calculateStakingYield · MADStaking.sol mirrors the ladder on-chain</td><td><span class="ev im">TS only</span></td></tr>
       <tr><td class="nm">Staking ladder</td><td>Four stake-amount conviction tiers (the eights ladder, Bronze 8.8% to MAD Tier 38.8%), clout multiplier 1 + clout/200. Rewards from a separately-funded reserve</td><td class="mn">#calculateStakingYield</td><td><span class="ev im">Implemented</span></td></tr>
-      <tr><td class="nm">Governance</td><td>Quadratic funding (Σ√cᵢ)²; voting power √stake capped 24×; futarchy pools execute above 80% pass probability sustained 24h. The rake and creator share are never on the board. Built and tested as maths; ships live with the DAO phase</td><td class="mn">mpp-math.ts<br>#calculateGovernanceThreshold</td><td><span class="ev im">Maths</span> <span class="ev cn">Planned: DAO phase</span></td></tr>
-      <tr><td class="nm">Temporal layer</td><td>Lunar-phase multiplier (a small lunacy tilt on the thematic layer only, never the fee or the Shield); φ-weighted shield ratio; EigenTrust across the graph</td><td class="mn">#getLunarPhaseMultiplier<br>#assignTrustScore</td><td><span class="ev im">Implemented</span></td></tr>
+      <tr><td class="nm">Governance</td><td>Quadratic funding (Σ√cᵢ)² and square-root voting power, with caps and a futarchy execution rule detailed in the data room. The rake and creator share are never on the board. Built and tested as maths; ships live with the DAO phase</td><td class="mn">mpp-math.ts<br>#calculateGovernanceThreshold</td><td><span class="ev im">Maths</span> <span class="ev cn">Planned: DAO phase</span></td></tr>
+      <tr><td class="nm">Temporal layer</td><td>A small lunar-phase tilt on the thematic layer only, never the fee or the Shield; EigenTrust across the graph</td><td class="mn">#getLunarPhaseMultiplier<br>#assignTrustScore</td><td><span class="ev im">Implemented</span></td></tr>
       <tr><td class="nm">Triple-Threat Oracle</td><td>Proposed settlement for subjective markets — social scan, staked delegate vote, creator veto under slashing</td><td class="mn">Specification only</td><td><span class="ev cn">Conceptual</span></td></tr>
       <tr><td class="nm">Statement-only disclosure</td><td>The Z-Liar Meter prices <b>the claim, never the claimant</b> — no name, handle, photo or identifying descriptor anywhere &mdash; market, resolution record or settlement event &mdash; even where the speaker is known. Corroboration is stored as a source pointer plus a content hash</td><td class="mn">Policy · enforcement test not yet in market-classifier.ts</td><td><span class="ev vl">Canon</span></td></tr>
       <tr><td class="nm">Virality &amp; decay</td><td>Virality ODE and effective-time integral — ship as discrete approximations; the closed forms are unimplemented</td><td class="mn">#viralityIndex · #attentionDecay</td><td><span class="ev cn">Spec only</span></td></tr>
@@ -264,21 +264,23 @@
   </div>
   <div class="sheetno">Sheet 2 of 2 — the proof</div>
 
-  <h2>The engine in five equations <i>plain English beneath each</i></h2>
-  <div class="eq"><b>Conviction</b>   M = t^a · c^b · d^c · ψ^d · (1+π^e) · m_meme · satire · liar · garch_amp
-             How much a position means, not how large it is. Exponents fixed by canon; coefficients server-side.
+  <h2>The engine in five equations <i>textbook form · plain English beneath each</i></h2>
+  <div class="eq"><b>Conviction</b>   Y = A · Π xᵢ^wᵢ                                   Cobb-Douglas form
+             How much a position means, not how large it is. Factors and weights are in the data room.
 
-<b>Volatility</b>   σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁      ω > 0 · α, β ≥ 0 · α + β < 1 · soft bound σ_min ≤ σ ≤ σ_max
-             Today's turbulence from yesterday's. The soft bound keeps a market interesting without becoming a casino.
+<b>Volatility</b>   σ²ₜ = ω + α·ε²ₜ₋₁ + β·σ²ₜ₋₁      ω &gt; 0 · α, β ≥ 0 · α + β &lt; 1
+             Today's turbulence from yesterday's. A soft bound keeps a market interesting without becoming a casino.
 
 <b>Price</b>        C(q) = b·ln Σ e^(qᵢ/b)      P(i) = e^(qᵢ/b) / Σ e^(qⱼ/b)
              A continuous book. Buying moves the price along a curve instead of matching an order.
 
-<b>Trigger</b>      P = 1 − e^(−k · matches · themeWeight · (1+velocity))     joy weighted negative
+<b>Trigger</b>      P(≥ 1 event in t) = 1 − e^(−λt)                    Poisson arrival
              The odds a story never ends. Above the gate it opens as a perpetual, not a binary.
 
-<b>Protection</b>   Premium = Stake × P(win) × √Volatility × SafetyMargin        clamped 2–4%
-             What loss mitigation costs, priced off the same book that prices the bet.</div>
+<b>Protection</b>   premium = (1 + θ) · E[loss]                         capped to the 2–4% band
+             What loss mitigation costs, priced off the same book that prices the bet.
+
+             General forms only. MAD Gambit's production formulas and parameters are in the data room at madg.fun/dataroom.</div>
 
   <h2>Milestones <i>owners and measurable outputs · from 4 Sep 2026</i></h2>
   <div class="three">
@@ -338,14 +340,13 @@
   <div class="two" style="margin-bottom:4px">
     <ul class="t">
       <li><b>Ladder residuals</b> reconcile to the cent at all four tiers ✓ — protocol keeps 42.4 / 31.2 / 11.2 / 71.2%</li>
-      <li><b>GARCH</b> stationary, α+β < 1 ✓ — but unconditional σ sits <b>below the floor</b>: the bound is soft, with no hard edge, and applies at rest</li>
-      <li><b>garch_amp</b> effective range bounded ✓</li>
+      <li><b>Volatility model</b> stationary and well-formed ✓ — calibration checks are in the data room</li>
       <li><b>Perp trigger</b> saturates as claimed — P → 1 as matches grow ✓</li>
-      <li><b>Lunar</b> cycle 29.530588854 d and epoch 1979-12-08 both exact ✓</li>
+      <li><b>Engine constants</b> re-derived from source ✓ — the full list is in the data room</li>
     </ul>
     <ul class="t">
-      <li><b>φ</b> correct to 15 places · <b>VRS</b> [5,8,13,21,34] consecutive Fibonacci ✓</li>
-      <li><b>Kelly</b> f* = (p(b+1)−1)/b algebraically correct ✓</li>
+      <li><b>VRS</b> [5,8,13,21,34] consecutive Fibonacci ✓</li>
+      <li><b>Kelly</b> sizing matches the textbook (bp − q)/b ✓</li>
       <li><b>Furnace cap</b> 4.9%/30d compounds to <b>45.3%/yr</b> — a governance ceiling, never a rate</li>
       <li><b>Y3 model</b> (not canon) implies a 4.05% blended take vs a 1.88% rake — <b>$65.0M unexplained</b></li>
       <li><b>Staking</b> three conflicting ladders in one document; Engine Room §13 item 04 canon wins</li>
